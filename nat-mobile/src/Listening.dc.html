@@ -37,8 +37,7 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </div>
 </nav>
 
-<header style="padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid #E5E5E5">
-<span title="{{sectionName}}" style="font-size: 16px; line-height: 24px; font-weight: 600; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sectionName}}</span>
+<header style="padding: 16px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid #E5E5E5">
 <div style="display: flex; align-items: center; gap: 16px">
 <button onClick="{{openMap}}" aria-label="All questions" title="All questions" style="flex: none; width: 40px; height: 40px; padding: 0; border-radius: 8px; border: 1px solid #D4D4D4; background: #FFFFFF; color: #404040; display: flex; align-items: center; justify-content: center; box-sizing: border-box; box-shadow: 0 1px 2px rgba(0,0,0,0.05)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM13 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM20 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM20 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM20 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg></button>
 <div style="position: relative; flex: none">
@@ -60,10 +59,11 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </div>
 </header>
 
-<main style="flex: 1; overflow-y: auto; background: #FFFFFF; padding: 20px 16px; display: flex; flex-direction: column; gap: 20px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; align-items: center; justify-content: space-between">
-<span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #525252">Question {{qNum}} of 25</span>
+<main style="flex: 1; overflow-y: auto; background: #FFFFFF; padding: 24px 16px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span title="{{sectionName}}" style="flex: 1; min-width: 0; font-size: 14px; line-height: 20px; font-weight: 600; color: #171717; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sectionName}}</span>
+<span aria-label="Question {{qNum}} of 25" style="flex: none; height: 28px; padding: 0 10px; border-radius: 8px; background: #F5F5F5; color: #171717; display: flex; align-items: center; font-size: 14px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; box-sizing: border-box">{{qNum}} of 25</span>
 </div>
 <p style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: #171717">{{question}}</p>
 </div>
@@ -89,7 +89,7 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <sc-if value="{{muted}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; line-height: 20px; color: #991B1B; background: #FEF2F2; border-radius: 8px; padding: 8px 10px">Sound is off. Turn it on before you play, so you don't waste a play.</span></sc-if>
 </div>
 <p style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: #525252">Select one answer</p>
-<div role="radiogroup" aria-label="Your answer" style="display: flex; flex-direction: column; gap: 8px">
+<div role="radiogroup" aria-label="Your answer" style="display: flex; flex-direction: column; gap: 12px">
 <sc-for list="{{options}}" as="o" hint-placeholder-count="3">
 <button role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}" style="{{o.style}}">
 <span style="{{o.ring}}"></span>
