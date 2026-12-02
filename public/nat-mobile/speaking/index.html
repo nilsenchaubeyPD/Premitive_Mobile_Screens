@@ -51,9 +51,10 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 
 </button>
 <sc-if value="{{showNudge}}" hint-placeholder-val="{{ false }}">
-<div role="status" style="position: absolute; top: calc(100% + 10px); left: 0; z-index: 30; width: 232px; padding: 10px 12px; border-radius: 8px; background: #171717; color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.18)">
+<div role="status" style="position: absolute; top: calc(100% + 10px); left: 0; z-index: 30; width: 248px; padding: 10px 6px 10px 12px; border-radius: 8px; background: #171717; color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.18); display: flex; align-items: flex-start; gap: 4px">
 <span aria-hidden="true" style="position: absolute; top: -5px; left: 24px; width: 10px; height: 10px; background: #171717; transform: rotate(45deg)"></span>
-{{nudgeText}}
+<span style="flex: 1; min-width: 0">{{nudgeText}}</span>
+<button onClick="{{closeNudge}}" aria-label="Close" style="flex: none; width: 24px; height: 24px; margin-top: -2px; padding: 0; border: none; border-radius: 6px; background: transparent; color: #D4D4D4; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18"></path></svg></button>
 </div>
 </sc-if>
 </div>
@@ -99,12 +100,9 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </main>
 
 <sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
-<div role="status" style="position: absolute; left: 16px; right: 16px; bottom: 88px; z-index: 20; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; background: #171717; color: #FFFFFF; box-shadow: 0 8px 24px rgba(0,0,0,0.18); animation: up .2s cubic-bezier(.2,.8,.2,1)">
-<span style="{{toastIconStyle}}"><sc-if value="{{toastIsMark}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></sc-if><sc-if value="{{toastIsSave}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17L4 12"></path></svg></sc-if></span>
-<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<div role="status" style="position: absolute; left: 50%; bottom: 88px; z-index: 20; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E5E5E5; color: #171717; box-shadow: 0 8px 24px rgba(0,0,0,0.12); white-space: nowrap; animation: fade .2s ease-out">
+<span style="{{toastIconStyle}}"><sc-if value="{{toastIsMark}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></sc-if><sc-if value="{{toastIsSave}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17L4 12"></path></svg></sc-if></span>
 <span style="font-size: 14px; line-height: 20px; font-weight: 600">{{toastTitle}}</span>
-<sc-if value="{{toastSub}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; line-height: 20px; color: #D4D4D4">{{toastSub}}</span></sc-if>
-</span>
 </div>
 </sc-if>
 
@@ -378,7 +376,7 @@ class Component extends DCLogic {
   flash(title, sub, kind) {
     clearTimeout(this.tt);
     this.setState({ toast: { title: title, sub: sub || "", kind: kind } });
-    this.tt = setTimeout(() => this.setState({ toast: false }), 2600);
+    this.tt = setTimeout(() => this.setState({ toast: false }), 3000);
   }
   commit() {
     var d = this.state.draft, cur = this.state.cur;
@@ -452,6 +450,7 @@ class Component extends DCLogic {
       timerIcon: urgent ? "#DC2626" : warn ? "#D97706" : "#16A34A",
       showNudge: !!st.nudge,
       nudgeText: st.nudge || "",
+      closeNudge: () => { clearTimeout(this.nt); this.setState({ nudge: null }); },
       tapTimer: () => this.state.nudge ? this.setState({ nudge: null }) : this.showNudge(urgent ? mm + " min left. Save your answers and wrap up." : warn ? mm + " min left. Keep a steady pace." : mm + " min left. Plenty of time, stay focused."),
       timerShown: true,
       timerHidden: !!st.timerHidden && !warn,
@@ -500,7 +499,7 @@ class Component extends DCLogic {
       toastSub: st.toast ? st.toast.sub : "",
       toastIsMark: !!st.toast && st.toast.kind === "mark",
       toastIsSave: !!st.toast && st.toast.kind !== "mark",
-      toastIconStyle: "flex: none; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: " + (st.toast && st.toast.kind === "mark" ? "#F59E0B" : "#16A34A")
+      toastIconStyle: "flex: none; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: " + (st.toast && st.toast.kind === "mark" ? "#F59E0B" : "#16A34A")
     });
   }
 }
