@@ -71,7 +71,6 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </div>
 <p style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: #171717">{{question}}</p>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: #525252">Select all that apply · {{selCount}}</p>
 <div role="group" aria-label="Your answers" style="display: flex; flex-direction: column; gap: 8px">
 <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
 <button role="checkbox" aria-checked="{{o.checked}}" onClick="{{o.pick}}" style="{{o.style}}">

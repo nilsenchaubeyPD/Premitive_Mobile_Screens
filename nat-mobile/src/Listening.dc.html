@@ -71,7 +71,6 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 12px; background: #F5F5F5">
 <div style="display: flex; align-items: center; justify-content: space-between">
 <span style="display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 500"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#525252" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17V13C22 7.47715 17.5228 3 12 3C6.47715 3 2 7.47715 2 13V17M7.5 21C6.11929 21 5 19.8807 5 18.5V15.5C5 14.1193 6.11929 13 7.5 13C8.88071 13 10 14.1193 10 15.5V18.5C10 19.8807 8.88071 21 7.5 21ZM16.5 21C15.1193 21 14 19.8807 14 18.5V15.5C14 14.1193 15.1193 13 16.5 13C17.8807 13 19 14.1193 19 15.5V18.5C19 19.8807 17.8807 21 16.5 21Z"></path></svg>Listen carefully</span>
-<span style="{{playsStyle}}">{{playsText}}</span>
 </div>
 <div style="display: flex; align-items: center; gap: 12px">
 <button onClick="{{togglePlay}}" disabled="{{noPlays}}" aria-label="{{playLabel}}" style="{{playBtnStyle}}">
@@ -89,7 +88,6 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </div>
 <sc-if value="{{muted}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; line-height: 20px; color: #991B1B; background: #FEF2F2; border-radius: 8px; padding: 8px 10px">Sound is off. Turn it on before you play, so you don't waste a play.</span></sc-if>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: #525252">Select one answer</p>
 <div role="radiogroup" aria-label="Your answer" style="display: flex; flex-direction: column; gap: 12px">
 <sc-for list="{{options}}" as="o" hint-placeholder-count="3">
 <button role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}" style="{{o.style}}">

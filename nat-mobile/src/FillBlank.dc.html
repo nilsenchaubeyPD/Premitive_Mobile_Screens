@@ -68,9 +68,7 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </div>
 <p style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: #171717">{{question}}</p>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: #525252">Type your answer in each blank</p>
 <p style="margin: 0; font-size: 20px; line-height: 44px; font-weight: 500; color: #171717">{{pa}} <input aria-label="Blank 1" value="{{v1}}" onChange="{{on1}}" placeholder="1" style="{{in1}}"> {{pb}} <input aria-label="Blank 2" value="{{v2}}" onChange="{{on2}}" placeholder="2" style="{{in2}}">{{pc}}</p>
-<span style="font-size: 14px; line-height: 20px; color: #525252">Spelling counts. Answers are not case-sensitive.</span>
 <sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button onClick="{{clearResp}}" style="align-self: flex-start; height: 32px; margin-left: -8px; padding: 0 8px; border: none; border-radius: 8px; background: transparent; color: #525252; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">Clear answer</button></sc-if>
 </main>
 
