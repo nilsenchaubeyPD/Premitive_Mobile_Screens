@@ -91,7 +91,7 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </div>
 </sc-if>
 
-<footer style="padding: 16px; display: flex; gap: 8px; border-top: 1px solid #E5E5E5; background: #FFFFFF">
+<footer style="padding: 16px; display: flex; gap: 16px; border-top: 1px solid #E5E5E5; background: #FFFFFF">
 <button onClick="{{prev}}" disabled="{{isFirst}}" aria-label="Previous question" style="{{prevStyle}}">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18L9 12L15 6"></path></svg>
 </button>
@@ -99,9 +99,8 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <svg width="20" height="20" viewBox="0 0 24 24" fill="{{flagFill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg>
 {{markLabel}}
 </button>
-<button onClick="{{next}}" style="flex: 1; min-width: 0; white-space: nowrap; height: 40px; border: none; border-radius: 8px; background: #3166DF; color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 12px 0 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.05)">
+<button onClick="{{next}}" style="flex: 1; min-width: 0; white-space: nowrap; height: 40px; border: none; border-radius: 8px; background: #3166DF; color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.05)">
 <span style="flex: none; display: block">{{nextLabel}}</span>
-<svg style="flex: none; display: block" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18L15 12L9 6"></path></svg>
 </button>
 </footer>
 
@@ -597,7 +596,7 @@ class Component extends DCLogic {
       segs: segs, tiles: tiles,
       isMarked: isMarked, isFirst: isFirst,
       flagFill: isMarked ? "currentColor" : "none",
-      prevStyle: "flex: none; width: 40px; height: 40px; padding: 0; border-radius: 8px; border: 1px solid #D4D4D4; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.05); color: " + (isFirst ? "#D4D4D4" : "#404040"),
+      prevStyle: "margin-right: 8px; flex: none; width: 40px; height: 40px; padding: 0; border-radius: 8px; border: 1px solid #D4D4D4; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.05); color: " + (isFirst ? "#D4D4D4" : "#404040"),
       markLabel: isMarked ? "Marked for Review" : "Mark for Review",
       markStyle: "flex: none; height: 40px; padding: 0 14px 0 10px; white-space: nowrap; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05); background: " + (isMarked ? "#FFFBEB" : "#FFFFFF") + "; color: " + (isMarked ? "#92400E" : "#404040") + "; border: 1px solid " + (isMarked ? "#FCD34D" : "#D4D4D4"),
       nextLabel: isLast ? (dirty ? "Save & Review" : "Review") : (dirty ? "Save & Next" : "Next"),
