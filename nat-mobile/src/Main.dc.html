@@ -61,10 +61,8 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <main style="flex: 1; overflow-y: auto; background: #FFFFFF; padding: 24px 16px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<span title="{{sectionName}}" style="font-size: 14px; line-height: 20px; font-weight: 600; color: #171717; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sectionName}}</span>
-<span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #525252">Question {{qNum}} of 25</span>
-</div>
+<span title="{{sectionName}}" style="flex: 1; min-width: 0; font-size: 14px; line-height: 20px; font-weight: 600; color: #171717; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sectionName}}</span>
+<span aria-label="Question {{qNum}} of 25" style="flex: none; height: 28px; padding: 0 10px; border-radius: 8px; background: #F5F5F5; color: #171717; display: flex; align-items: center; font-size: 14px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; box-sizing: border-box">{{qNum}} of 25</span>
 </div>
 <p style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: #171717">{{question}}</p>
 </div>
