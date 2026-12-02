@@ -13,14 +13,14 @@ They sit beside the Topin SEB Exit PIN app and don't touch it. Vite copies `publ
 
 ## Making changes
 
-1. Edit the source in `nat-mobile/src/` (e.g. `MCQGrouped.dc.html`).
+1. Edit the source in `nat-mobile/src/` (e.g. `Main.dc.html`).
 2. Rebuild the page from the repo root:
 
    ```
-   python3 nat-mobile/build.py nat-mobile/src/MCQGrouped.dc.html public/nat-mobile/mcq/index.html
+   python3 nat-mobile/build.py nat-mobile/src/Main.dc.html public/nat-mobile/mcq/index.html
    ```
 
-   Source → page: `MCQGrouped → mcq`, `Main → mcq-option-a`, `MMCQ → mmcq`, `Listening → listening`, `Speaking → speaking`, `Textual → textual`, `FillBlank → fill-blank`.
+   Source → page: `Main → mcq`, `MMCQ → mmcq`, `Listening → listening`, `Speaking → speaking`, `Textual → textual`, `FillBlank → fill-blank`.
 3. Commit and push; the deploy picks it up.
 
 ## Design rules
