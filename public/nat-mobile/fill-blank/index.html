@@ -485,7 +485,7 @@ class Component extends DCLogic {
       next: () => {
         var saved = this.commit();
         var p = Object.assign({}, this.state.pending || {}); delete p[cur];
-        if (dirty) this.flash("Question " + (cur + 1) + " saved", "", "save");
+        if (dirty) this.flash("Q" + (cur + 1) + " answered and saved", "", "save");
         if (isLast) this.setState({ ans: saved, pending: p, draft: null, sheet: "review" });
         else this.go(cur + 1, { ans: saved }, p);
       },
@@ -493,13 +493,13 @@ class Component extends DCLogic {
         var m = Object.assign({}, this.state.marked);
         m[cur] = !m[cur];
         if (m[cur]) {
-          this.flash("Question " + (cur + 1) + " marked for review", "", "mark");
+          this.flash(dirty ? "Q" + (cur + 1) + " marked · pick not saved yet" : ans[cur] !== undefined ? "Q" + (cur + 1) + " saved and marked for review" : "Q" + (cur + 1) + " marked · come back anytime", "", "mark");
           var p = Object.assign({}, this.state.pending || {});
           if (this.state.draft !== null) p[cur] = this.state.draft;
           if (isLast) this.setState({ marked: m, pending: p }); else this.go(cur + 1, { marked: m }, p);
         } else {
           this.setState({ marked: m });
-          this.flash("Question " + (cur + 1) + " removed from review", "", "mark");
+          this.flash(dirty ? "Q" + (cur + 1) + " unmarked · tap Save & Next to save" : "Q" + (cur + 1) + " no longer marked for review", "", "mark");
         }
       },
       openMap: () => this.setState({ sheet: "map" }),
