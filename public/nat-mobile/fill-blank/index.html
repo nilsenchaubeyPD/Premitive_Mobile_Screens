@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFFFFF">
+<title>NAT · Question screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default}
+a{color:#3166DF}a:hover{color:#2952CC}
+@keyframes up{from{transform:translateY(32px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+[role=dialog]{animation:up .24s cubic-bezier(.2,.8,.2,1)}
+.scrim{animation:fade .18s ease-out}
+button:active:not(:disabled){transform:scale(.98)}
+button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow .15s}
+</style>
+<style>html,body{height:100%;background:#FFFFFF;overscroll-behavior:none}#app{min-height:100%}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="width: 100%; max-width: 480px; margin: 0 auto; height: 100vh; height: 100dvh; box-sizing: border-box; position: relative; display: flex; flex-direction: column; background: #FFFFFF; font-family: Manrope, system-ui, sans-serif; color: #171717; overflow: hidden">
+
+<nav aria-label="Top bar" style="flex: none; height: 52px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #E5E5E5">
+<div role="img" aria-label="Brightpath logo" style="display: flex; align-items: center; gap: 8px">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#3166DF"></rect><path d="M8 19L14 8L20 19" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="14" cy="19" r="2" fill="#FFFFFF"></circle></svg>
+<span style="font-size: 15px; line-height: 20px; font-weight: 700; letter-spacing: -0.01em">Brightpath</span>
+</div>
+<div style="display: flex; align-items: center; gap: 4px">
+<button aria-label="Report an issue" style="height: 32px; padding: 0 10px 0 8px; border-radius: 8px; border: 1px solid #D4D4D4; background: #FFFFFF; color: #525252; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 600; box-sizing: border-box; box-shadow: 0 1px 2px rgba(0,0,0,0.05)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V12M12 16H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"></path></svg>Report</button>
+<span role="status" aria-label="Network: Good" title="Network: Good" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; color: #16A34A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5H12.01M22.8064 8.70076C19.9595 6.09199 16.1656 4.5 11.9999 4.5C7.83414 4.5 4.04023 6.09199 1.19336 8.70076M4.73193 12.243C6.67006 10.5357 9.21407 9.5 12 9.5C14.7859 9.5 17.3299 10.5357 19.268 12.243M15.6983 15.7751C14.6792 14.9763 13.3952 14.5 11.9999 14.5C10.5835 14.5 9.28172 14.9908 8.25537 15.8116"></path></svg></span>
+<button aria-label="Profile: Ridima" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; border: none; border-radius: 50%; background: #F0F6FE; color: #2952CC; font-size: 14px; font-weight: 600">R</button>
+</div>
+</nav>
+
+<header style="padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid #E5E5E5">
+<span title="{{sectionName}}" style="font-size: 16px; line-height: 24px; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere">{{sectionName}}</span>
+<div style="display: flex; align-items: center; gap: 16px">
+<button onClick="{{openMap}}" aria-label="All questions" title="All questions" style="flex: none; width: 40px; height: 40px; padding: 0; border-radius: 8px; border: 1px solid #D4D4D4; background: #FFFFFF; color: #404040; display: flex; align-items: center; justify-content: center; box-sizing: border-box; box-shadow: 0 1px 2px rgba(0,0,0,0.05)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM13 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM20 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM20 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM20 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg></button>
+<div style="position: relative; flex: none">
+<button onClick="{{tapTimer}}" aria-label="Time left {{timeText}}" style="{{timerStyle}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{timerIcon}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9.5V13.5L14.5 15M12 5C7.30558 5 3.5 8.80558 3.5 13.5C3.5 18.1944 7.30558 22 12 22C16.6944 22 20.5 18.1944 20.5 13.5C20.5 8.80558 16.6944 5 12 5ZM12 5V2M10 2H14M20.329 5.59204L18.829 4.09204L19.579 4.84204M3.67102 5.59204L5.17102 4.09204L4.42102 4.84204"></path></svg>
+<sc-if value="{{timerShown}}" hint-placeholder-val="{{ true }}"><span role="timer" aria-label="Time left {{timeText}}" style="font-size: 16px; line-height: 24px; font-weight: 600; min-width: 46px">{{timeText}}</span></sc-if>
+
+</button>
+<sc-if value="{{showNudge}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; top: calc(100% + 10px); left: 0; z-index: 30; width: 232px; padding: 10px 12px; border-radius: 8px; background: #171717; color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.18)">
+<span aria-hidden="true" style="position: absolute; top: -5px; left: 24px; width: 10px; height: 10px; background: #171717; transform: rotate(45deg)"></span>
+{{nudgeText}}
+</div>
+</sc-if>
+</div>
+<div style="flex: 1"></div>
+<button onClick="{{openReview}}" style="height: 40px; padding: 0 10px 0 8px; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 600; box-sizing: border-box; box-shadow: 0 1px 2px rgba(0,0,0,0.05); padding: 0 10px; border: 1px solid #FCA5A5; background: #FFFFFF; color: #DC2626">Submit Section</button>
+</div>
+</header>
+
+<main style="flex: 1; overflow-y: auto; background: #FFFFFF; padding: 20px 16px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #525252">Question {{qNum}} of 25</span>
+</div>
+<p style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: #171717">{{question}}</p>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: #525252">Type your answer in each blank</p>
+<p style="margin: 0; font-size: 20px; line-height: 44px; font-weight: 500; color: #171717">{{pa}} <input aria-label="Blank 1" value="{{v1}}" onChange="{{on1}}" placeholder="1" style="{{in1}}"> {{pb}} <input aria-label="Blank 2" value="{{v2}}" onChange="{{on2}}" placeholder="2" style="{{in2}}">{{pc}}</p>
+<span style="font-size: 14px; line-height: 20px; color: #525252">Spelling counts. Answers are not case-sensitive.</span>
+<sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button onClick="{{clearResp}}" style="align-self: flex-start; height: 32px; margin-left: -8px; padding: 0 8px; border: none; border-radius: 8px; background: transparent; color: #525252; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">Clear response</button></sc-if>
+</main>
+
+<sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; left: 50%; bottom: 88px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #171717; color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 500">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17L4 12"></path></svg>
+Saved
+</div>
+</sc-if>
+
+<footer style="padding: 16px; display: flex; gap: 8px; border-top: 1px solid #E5E5E5; background: #FFFFFF">
+<button onClick="{{prev}}" disabled="{{isFirst}}" aria-label="Previous question" style="{{prevStyle}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18L9 12L15 6"></path></svg>
+</button>
+<button onClick="{{toggleMark}}" aria-pressed="{{isMarked}}" style="{{markStyle}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="{{flagFill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg>
+{{markLabel}}
+</button>
+<button onClick="{{next}}" style="flex: 1; min-width: 0; white-space: nowrap; height: 40px; border: none; border-radius: 8px; background: #3166DF; color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 12px 0 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.05)">
+<span style="flex: none; display: block">{{nextLabel}}</span>
+<svg style="flex: none; display: block" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18L15 12L9 6"></path></svg>
+</button>
+</footer>
+
+<sc-if value="{{showMap}}" hint-placeholder-val="{{ false }}">
+<div class="scrim" style="position: absolute; inset: 0; background: rgba(10,10,10,0.5); display: flex; flex-direction: column; justify-content: flex-end">
+<button onClick="{{closeAll}}" aria-label="Close" style="flex: 1; border: none; background: transparent; padding: 0"></button>
+<div role="dialog" aria-label="All questions" style="background: #FFFFFF; border-radius: 20px 20px 0 0; padding: 24px 20px 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="font-size: 18px; line-height: 24px; font-weight: 600">All Questions</span>
+<span aria-label="25 questions" style="height: 24px; min-width: 24px; padding: 0 8px; border-radius: 999px; background: #F5F5F5; color: #404040; font-size: 14px; line-height: 24px; font-weight: 600; box-sizing: border-box; text-align: center">25</span>
+</div>
+<button onClick="{{closeAll}}" aria-label="Close" style="flex: none; width: 32px; height: 32px; padding: 0; border: none; border-radius: 8px; background: #F5F5F5; color: #525252; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18"></path></svg></button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="25">
+<button onClick="{{t.go}}" aria-label="{{t.label}}" style="{{t.style}}"><sc-if value="{{t.onlyMarked}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="#D97706" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; top: 5px; right: 5px"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></sc-if>{{t.n}}<sc-if value="{{t.both}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%; background: #F59E0B; border: 2px solid #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="9" height="9" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></span></sc-if></button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; font-size: 14px; line-height: 20px; color: #525252">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 5px; box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #F0F6FE; border: 2px solid #3166DF"></span>Current</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 5px; box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #F0FDF4; border: 1px solid #16A34A"></span>Saved</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 5px; box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #FFFBEB; border: 1px solid #F59E0B"><svg width="10" height="10" viewBox="0 0 24 24" fill="#D97706" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></span>Marked for review</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 5px; box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #F0FDF4; border: 1px solid #16A34A"><span style="position: absolute; top: -5px; right: -5px; width: 13px; height: 13px; border-radius: 50%; background: #F59E0B; border: 1.5px solid #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="7" height="7" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></span></span>Saved &amp; marked</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 5px; box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid #D4D4D4"></span>Not answered</span>
+</div>
+<div style="border-top: 1px solid #E5E5E5; margin: 0 -20px"></div>
+<button onClick="{{openMapInfo}}" style="display: flex; align-items: center; gap: 12px; width: 100%; height: 48px; padding: 0; border: none; background: transparent; color: #171717; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500; text-align: left; margin: -8px 0 -8px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#525252" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="10"></circle><path d="M12 16V12M12 8H12.01"></path></svg>
+<span style="flex: 1">Instructions</span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#525252" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 18L15 12L9 6"></path></svg>
+</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showInfo}}" hint-placeholder-val="{{ false }}">
+<div class="scrim" style="position: absolute; inset: 0; background: rgba(10,10,10,0.5); display: flex; flex-direction: column; justify-content: flex-end">
+<button onClick="{{closeAll}}" aria-label="Close" style="flex: 1; border: none; background: transparent; padding: 0"></button>
+<div role="dialog" aria-label="Instructions" style="background: #FFFFFF; border-radius: 20px 20px 0 0; padding: 28px 20px 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: flex-start; gap: 12px">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 20px; line-height: 28px; font-weight: 600">Instructions</span>
+<span style="font-size: 14px; line-height: 20px; color: #525252">{{sectionName}} · 25 questions · 30 min</span>
+</div>
+<button onClick="{{closeAll}}" aria-label="Close" style="flex: none; width: 32px; height: 32px; padding: 0; border: none; border-radius: 8px; background: #F5F5F5; color: #525252; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18"></path></svg></button>
+</div>
+<div style="display: flex; gap: 12px; padding: 16px; border-radius: 12px; background: #FEF2F2; color: #991B1B; font-size: 14px; line-height: 20px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 8V12M12 16H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"></path></svg>
+<span><b style="font-weight: 600">Stay on this tab.</b> Switching tabs will end your test.</span>
+</div>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 20px; color: #171717">
+<li>Type your answer in each blank. Spelling counts.</li>
+<li>No negative marking.</li>
+<li>Change any answer until you submit the section.</li>
+<li>Not sure? Tap Mark for Review to come back to it later.</li>
+</ul>
+<button onClick="{{openMap}}" style="height: 40px; border-radius: 8px; border: 1px solid #D4D4D4; background: #FFFFFF; color: #404040; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05)">Back</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showReview}}" hint-placeholder-val="{{ false }}">
+<div class="scrim" style="position: absolute; inset: 0; background: rgba(10,10,10,0.5); display: flex; flex-direction: column; justify-content: flex-end">
+<div role="dialog" aria-label="Submit Section" style="background: #FFFFFF; border-radius: 20px 20px 0 0; padding: 28px 20px 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 20px; line-height: 28px; font-weight: 600">Submit Section?</span>
+<span style="font-size: 14px; line-height: 20px; color: #525252">You can't change answers after this.</span>
+</div>
+<div style="display: flex; border: 1px solid #E5E5E5; border-radius: 12px">
+<div style="flex: 1; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 20px; line-height: 28px; font-weight: 600">{{answeredCount}}</span><span style="font-size: 14px; line-height: 20px; color: #525252">Saved</span></div>
+<div style="flex: 1; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid #E5E5E5"><span style="font-size: 20px; line-height: 28px; font-weight: 600">{{markedCount}}</span><span style="font-size: 14px; line-height: 20px; color: #525252">For review</span></div>
+<div style="flex: 1; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid #E5E5E5"><span style="font-size: 20px; line-height: 28px; font-weight: 600">{{unansweredCount}}</span><span style="font-size: 14px; line-height: 20px; color: #525252">Not answered</span></div>
+</div>
+<div style="display: flex; gap: 8px">
+<button onClick="{{closeAll}}" style="flex: 1; height: 40px; border-radius: 8px; border: 1px solid #D4D4D4; background: #FFFFFF; color: #525252; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05)">Go Back</button>
+<button onClick="{{closeAll}}" style="flex: 1; height: 40px; border-radius: 8px; border: none; background: #DC2626; color: #FFFFFF; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05)">Submit Section</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</template>
+<script>
+(function(){
+var HOLE=/\{\{\s*([\w.$]+)\s*\}\}/g, ONE=/^\{\{\s*([\w.$]+)\s*\}\}$/;
+var BOOL={disabled:1,checked:1,hidden:1,readonly:1,selected:1};
+function look(path,scope){var p=path.split('.'),v=(p[0] in scope)?scope[p[0]]:undefined;
+ if(p[0]==='true')return true;if(p[0]==='false')return false;
+ for(var i=1;i<p.length&&v!=null;i++)v=v[p[i]];return v;}
+function expand(node,scope,outArr){
+ if(node.nodeType===3){var t=node.data.replace(HOLE,function(_,k){var v=look(k,scope);return v==null?'':String(v)});outArr.push(document.createTextNode(t));return;}
+ if(node.nodeType!==1)return;
+ var tag=node.localName;
+ if(tag==='sc-if'){var m=(node.getAttribute('value')||'').match(ONE);if(m&&look(m[1],scope))kids(node,scope,outArr);return;}
+ if(tag==='sc-for'){var m2=(node.getAttribute('list')||'').match(ONE),as=node.getAttribute('as')||'item',list=m2?look(m2[1],scope):[];
+  (list||[]).forEach(function(it,i){var s=Object.create(scope);s[as]=it;s.$index=i;kids(node,s,outArr)});return;}
+ var el=node.cloneNode(false);el.__ev={};
+ Array.prototype.slice.call(node.attributes).forEach(function(a){
+  var n=a.name;if(n.indexOf('hint-')===0){el.removeAttribute(n);return;}
+  if(a.value.indexOf('{{')<0)return;
+  var one=a.value.match(ONE);
+  if(/^on[a-z]+$/i.test(n)){el.removeAttribute(n);var f=one&&look(one[1],scope);if(typeof f==='function'){var ev=n.slice(2).toLowerCase();if(ev==='change'&&/^(input|textarea)$/i.test(tag))ev='input';el.__ev[ev]=f;}return;}
+  if(one){var v=look(one[1],scope);
+   if(BOOL[n.toLowerCase()]){if(v)el.setAttribute(n,'');else el.removeAttribute(n);return;}
+   if(v==null||v===false&&n.indexOf('aria-')!==0){el.removeAttribute(n);return;}
+   el.setAttribute(n,String(v));if(n==='value')el.__val=String(v);return;}
+  el.setAttribute(n,a.value.replace(HOLE,function(_,k){var v=look(k,scope);return v==null?'':String(v)}));
+ });
+ var c=[];kids(node,scope,c);c.forEach(function(x){el.appendChild(x)});outArr.push(el);
+}
+function kids(node,scope,outArr){var src=node.localName==='template'?node.content:node;Array.prototype.forEach.call(src.childNodes,function(ch){expand(ch,scope,outArr)});}
+function bind(el){if(el.nodeType!==1)return;el.__live=el.__live||{};
+ Object.keys(el.__ev||{}).forEach(function(t){if(!el.__live[t]){el.__live[t]=1;el.addEventListener(t,function(e){var f=el.__ev[t];if(f)f(e)})}});
+ Array.prototype.forEach.call(el.childNodes,bind);}
+function patchKids(a,list){
+ var old=Array.prototype.slice.call(a.childNodes);
+ for(var i=0;i<Math.max(old.length,list.length);i++){
+  var o=old[i],n=list[i];
+  if(!n){a.removeChild(o);continue;}
+  if(!o){a.appendChild(n);bind(n);continue;}
+  patch(o,n);
+ }}
+function patch(o,n){
+ if(o.nodeType!==n.nodeType||o.nodeName!==n.nodeName){o.parentNode.replaceChild(n,o);bind(n);return;}
+ if(o.nodeType===3){if(o.data!==n.data)o.data=n.data;return;}
+ if(o.nodeType!==1)return;
+ Array.prototype.slice.call(o.attributes).forEach(function(a){if(!n.hasAttribute(a.name))o.removeAttribute(a.name)});
+ Array.prototype.forEach.call(n.attributes,function(a){if(o.getAttribute(a.name)!==a.value)o.setAttribute(a.name,a.value)});
+ if(n.__val!==undefined&&o.value!==n.__val)o.value=n.__val;
+ o.__ev=n.__ev;bind(o);
+ patchKids(o,Array.prototype.slice.call(n.childNodes));
+}
+var comp,queued=false,app=document.getElementById('app'),tpl=document.getElementById('tpl');
+function render(){queued=false;var vals=comp.renderVals(),scope=Object.assign(Object.create(null),vals),out=[];kids(tpl,scope,out);
+ out=out.filter(function(x){return !(x.nodeType===3&&!x.data.trim())});patchKids(app,out);}
+window.DCLogic=function(props){this.props=props||{};this.state={};};
+DCLogic.prototype.setState=function(p){if(typeof p==='function')p=p(this.state);Object.assign(this.state,p);if(!queued){queued=true;requestAnimationFrame(render);}};
+window.__mount=function(C){comp=new C({});render();if(comp.componentDidMount)comp.componentDidMount();};
+})();
+</script>
+<script>
+
+var QS = [
+  {
+    "a": "To underline text in HTML, use the CSS",
+    "b": "property with the value",
+    "c": "."
+  },
+  {
+    "a": "In Python, the function",
+    "b": "prints output, and",
+    "c": "reads input from the user."
+  },
+  {
+    "a": "The binary number 1010 equals",
+    "b": "in decimal, and 1111 equals",
+    "c": "."
+  },
+  {
+    "a": "To underline text in HTML, use the CSS",
+    "b": "property with the value",
+    "c": "."
+  },
+  {
+    "a": "In Python, the function",
+    "b": "prints output, and",
+    "c": "reads input from the user."
+  },
+  {
+    "a": "The binary number 1010 equals",
+    "b": "in decimal, and 1111 equals",
+    "c": "."
+  },
+  {
+    "a": "To underline text in HTML, use the CSS",
+    "b": "property with the value",
+    "c": "."
+  },
+  {
+    "a": "In Python, the function",
+    "b": "prints output, and",
+    "c": "reads input from the user."
+  },
+  {
+    "a": "The binary number 1010 equals",
+    "b": "in decimal, and 1111 equals",
+    "c": "."
+  },
+  {
+    "a": "To underline text in HTML, use the CSS",
+    "b": "property with the value",
+    "c": "."
+  },
+  {
+    "a": "In Python, the function",
+    "b": "prints output, and",
+    "c": "reads input from the user."
+  },
+  {
+    "a": "The binary number 1010 equals",
+    "b": "in decimal, and 1111 equals",
+    "c": "."
+  },
+  {
+    "a": "To underline text in HTML, use the CSS",
+    "b": "property with the value",
+    "c": "."
+  },
+  {
+    "a": "In Python, the function",
+    "b": "prints output, and",
+    "c": "reads input from the user."
+  },
+  {
+    "a": "The binary number 1010 equals",
+    "b": "in decimal, and 1111 equals",
+    "c": "."
+  },
+  {
+    "a": "To underline text in HTML, use the CSS",
+    "b": "property with the value",
+    "c": "."
+  },
+  {
+    "a": "In Python, the function",
+    "b": "prints output, and",
+    "c": "reads input from the user."
+  },
+  {
+    "a": "The binary number 1010 equals",
+    "b": "in decimal, and 1111 equals",
+    "c": "."
+  },
+  {
+    "a": "To underline text in HTML, use the CSS",
+    "b": "property with the value",
+    "c": "."
+  },
+  {
+    "a": "In Python, the function",
+    "b": "prints output, and",
+    "c": "reads input from the user."
+  },
+  {
+    "a": "The binary number 1010 equals",
+    "b": "in decimal, and 1111 equals",
+    "c": "."
+  },
+  {
+    "a": "To underline text in HTML, use the CSS",
+    "b": "property with the value",
+    "c": "."
+  },
+  {
+    "a": "In Python, the function",
+    "b": "prints output, and",
+    "c": "reads input from the user."
+  },
+  {
+    "a": "The binary number 1010 equals",
+    "b": "in decimal, and 1111 equals",
+    "c": "."
+  },
+  {
+    "a": "To underline text in HTML, use the CSS",
+    "b": "property with the value",
+    "c": "."
+  }
+];
+var PRIMARY = "#3166DF", WARN = "#F59E0B";
+var NUDGES = { 1200: "20 min left. You're on track, keep going!", 600: "10 min left. Time to check your marked questions.", 300: "5 min left. Save your answers now.", 60: "1 min left. Final check, then submit." };
+
+class Component extends DCLogic {
+  constructor() {
+    super(...arguments);
+    this.state = { cur: 3, ans: { 0: { b1: "text-decoration", b2: "underline" }, 1: { b1: "print()", b2: "input()" } }, marked: { 1: true, 6: true }, secs: 1208, nudge: null, sheet: null, toast: false, draft: null, timerHidden: false };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      var s = this.state.secs;
+      if (s > 0) {
+        var n = s - 1;
+        this.setState({ secs: n });
+        if (NUDGES[n]) this.showNudge(NUDGES[n]);
+      }
+    }, 1000);
+  }
+  showNudge(msg) {
+    clearTimeout(this.nt);
+    this.setState({ nudge: msg });
+    this.nt = setTimeout(() => this.setState({ nudge: null }), 5000);
+  }
+  componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.tt); clearTimeout(this.nt); clearInterval(this.media); }
+
+  go(i) { if (this.onGo) this.onGo(); this.setState({ cur: Math.max(0, Math.min(24, i)), sheet: null, draft: null }); }
+  commit() {
+    var d = this.state.draft, cur = this.state.cur;
+    if (d === null || JSON.stringify(d) === JSON.stringify(this.state.ans[cur])) return this.state.ans;
+    var next = Object.assign({}, this.state.ans);
+    next[cur] = d;
+    clearTimeout(this.tt);
+    this.tt = setTimeout(() => this.setState({ toast: false }), 1200);
+    return next;
+  }
+
+  renderVals() {
+    var st = this.state, cur = st.cur, ans = st.ans, marked = st.marked;
+    var answeredCount = Object.keys(ans).length;
+    var markedCount = Object.keys(marked).filter(function (k) { return marked[k]; }).length;
+    var mm = Math.floor(st.secs / 60), ss = st.secs % 60, warn = st.secs <= 1200 && st.secs > 600, urgent = st.secs <= 600;
+    var isMarked = !!marked[cur], isFirst = cur === 0, isLast = cur === 24;
+    var shown = st.draft !== null ? st.draft : ans[cur];
+    var dirty = st.draft !== null && JSON.stringify(st.draft) !== JSON.stringify(ans[cur]);
+
+    var segs = QS.map(function (q, i) {
+      var c = marked[i] ? WARN : ans[i] !== undefined ? PRIMARY : "#E5E5E5";
+      var cut = i === cur ? "box-shadow: 0 0 0 1.5px #FFFFFF, 0 0 0 3px #171717;" : "";
+      return { style: "flex: 1; border-radius: 2px; background: " + c + ";" + cut };
+    });
+
+    var tiles = QS.map((q, i) => {
+      var a = ans[i] !== undefined, m = !!marked[i], c = i === cur;
+      var both = m && a;
+      var bg = c ? "#F0F6FE" : a ? "#F0FDF4" : m ? "#FFFBEB" : "#FFFFFF";
+      var fg = c ? PRIMARY : a ? "#166534" : m ? "#92400E" : "#525252";
+      var bd = c ? "2px solid " + PRIMARY : a ? "1px solid #16A34A" : m ? "1px solid #F59E0B" : "1px solid #D4D4D4";
+      var ring = c ? "; font-weight: 700" : "";
+      return {
+        n: i + 1,
+        label: "Question " + (i + 1) + (a ? ", saved" : ", not answered") + (m ? ", marked for review" : ""),
+        both: both, onlyMarked: m && !a,
+        style: "position: relative; height: 48px; border-radius: 8px; padding: 0; font-size: 14px; font-weight: 500; background: " + bg + "; color: " + fg + "; border: " + bd + ring,
+        go: () => this.go(i)
+      };
+    });
+
+    var extra = {};
+    var cq = QS[cur];
+    extra.question = "Fill in the blanks.";
+    extra.pa = cq.a; extra.pb = cq.b; extra.pc = cq.c;
+    var v = (shown && typeof shown === "object") ? shown : { b1: "", b2: "" };
+    extra.v1 = v.b1 || ""; extra.v2 = v.b2 || "";
+    var inp = (val) => "width: 120px; height: 40px; box-sizing: border-box; padding: 0 10px; margin: 0 2px; border-radius: 8px; vertical-align: middle; font-family: inherit; font-size: 16px; font-weight: 500; color: #171717; background: " + (val ? "#F0F6FE" : "#FFFFFF") + "; border: 1.5px " + (val ? "solid " + PRIMARY : "dashed #A3A3A3") + "; outline-color: " + PRIMARY;
+    extra.in1 = inp(extra.v1); extra.in2 = inp(extra.v2);
+    var setB = (k, e) => { var base = this.state.draft !== null ? this.state.draft : (this.state.ans[cur] || { b1: "", b2: "" }); var nv = Object.assign({}, base); nv[k] = e.target.value; this.setState({ draft: nv }); };
+    extra.on1 = (e) => setB("b1", e); extra.on2 = (e) => setB("b2", e);
+    extra.canClear = !!(v.b1 || v.b2);
+    extra.clearResp = () => { var a = Object.assign({}, this.state.ans); delete a[cur]; this.setState({ ans: a, draft: null }); };
+
+    return Object.assign(extra, {
+      sectionName: this.props.sectionName ?? "Web Fundamentals",
+      qNum: cur + 1,
+      answeredCount: answeredCount,
+      markedCount: markedCount,
+      unansweredCount: 25 - answeredCount,
+      timeText: (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss,
+      timerStyle: "flex: none; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px 0 10px; border-radius: 8px; box-sizing: border-box; font-family: inherit; cursor: pointer; font-variant-numeric: tabular-nums; white-space: nowrap; " + "background: #F5F5F5; color: #171717; border: none",
+      timerIcon: urgent ? "#DC2626" : warn ? "#D97706" : "#16A34A",
+      showNudge: !!st.nudge,
+      nudgeText: st.nudge || "",
+      tapTimer: () => this.state.nudge ? this.setState({ nudge: null }) : this.showNudge(urgent ? mm + " min left. Save your answers and wrap up." : warn ? mm + " min left. Keep a steady pace." : mm + " min left. Plenty of time, stay focused."),
+      timerShown: true,
+      timerHidden: !!st.timerHidden && !warn,
+      timerToggleLabel: (st.timerHidden && !warn) ? "Show timer" : "Hide timer",
+      toggleTimer: () => this.setState({ timerHidden: !this.state.timerHidden }),
+      progressStyle: "height: 4px; background: " + PRIMARY + "; width: " + (answeredCount / 25 * 100) + "%; transition: width 200ms ease",
+      segs: segs, tiles: tiles,
+      isMarked: isMarked, isFirst: isFirst,
+      flagFill: isMarked ? "currentColor" : "none",
+      prevStyle: "flex: none; width: 40px; height: 40px; padding: 0; border-radius: 8px; border: 1px solid #D4D4D4; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.05); color: " + (isFirst ? "#D4D4D4" : "#404040"),
+      markLabel: isMarked ? "Marked for Review" : "Mark for Review",
+      markStyle: "flex: none; height: 40px; padding: 0 14px 0 10px; white-space: nowrap; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05); background: " + (isMarked ? "#FFFBEB" : "#FFFFFF") + "; color: " + (isMarked ? "#92400E" : "#404040") + "; border: 1px solid " + (isMarked ? "#FCD34D" : "#D4D4D4"),
+      nextLabel: isLast ? (dirty ? "Save & Review" : "Review") : (dirty ? "Save & Next" : "Next"),
+      prev: () => this.go(cur - 1),
+      next: () => {
+        var saved = this.commit();
+        this.setState({ ans: saved, toast: dirty, draft: null, cur: isLast ? cur : cur + 1, sheet: isLast ? "review" : null });
+      },
+      toggleMark: () => {
+        var m = Object.assign({}, this.state.marked);
+        m[cur] = !m[cur];
+        var advance = m[cur] && !isLast;
+        var saved = this.commit();
+        this.setState({ marked: m, ans: saved, toast: m[cur] && dirty, draft: advance ? null : this.state.draft, cur: advance ? cur + 1 : cur });
+      },
+      openMap: () => this.setState({ sheet: "map" }),
+      openInfo: () => this.setState({ sheet: "info" }),
+      openReview: () => this.setState({ sheet: "review" }),
+      showInfo: st.sheet === "info" || st.sheet === "mapInfo",
+      showBack: st.sheet === "mapInfo",
+      openMapInfo: () => this.setState({ sheet: "mapInfo" }),
+      closeAll: () => this.setState({ sheet: null }),
+      showMap: st.sheet === "map",
+      showReview: st.sheet === "review",
+      showToast: st.toast
+    });
+  }
+}
+
+__mount(Component);
+</script>
+</body>
+</html>
