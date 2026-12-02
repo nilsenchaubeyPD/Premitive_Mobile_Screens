@@ -76,7 +76,7 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <span style="{{wordStyle}}">{{wordText}}</span>
 </div>
 </div>
-<sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button onClick="{{clearResp}}" style="align-self: flex-start; height: 32px; margin-left: -8px; padding: 0 8px; border: none; border-radius: 8px; background: transparent; color: #525252; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">Clear response</button></sc-if>
+<sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button onClick="{{clearResp}}" style="align-self: flex-start; height: 32px; margin-left: -8px; padding: 0 8px; border: none; border-radius: 8px; background: transparent; color: #525252; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">Clear answer</button></sc-if>
 </main>
 
 <sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
@@ -348,7 +348,7 @@ class Component extends DCLogic {
     extra.draftStyle = "color: " + (dirty ? "#525252" : "#16A34A");
     extra.onType = (e) => this.setState({ draft: e.target.value });
     extra.canClear = shown !== undefined && shown !== null && !(Array.isArray(shown) && shown.length === 0) && shown !== "";
-    extra.clearResp = () => { var a = Object.assign({}, this.state.ans); delete a[cur]; this.setState({ ans: a, draft: null }); };
+    extra.clearResp = () => { var a = Object.assign({}, this.state.ans); delete a[cur]; var pd = Object.assign({}, this.state.pending || {}); delete pd[cur]; this.setState({ ans: a, draft: null, pending: pd }); };
 
     return Object.assign(extra, {
       sectionName: this.props.sectionName ?? "Written Communication",

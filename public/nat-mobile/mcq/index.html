@@ -78,6 +78,7 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </button>
 </sc-for>
 </div>
+<sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button onClick="{{clearResp}}" style="align-self: flex-start; height: 32px; margin-left: -8px; padding: 0 8px; border: none; border-radius: 8px; background: transparent; color: #525252; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">Clear answer</button></sc-if>
 </main>
 
 <sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
@@ -377,6 +378,8 @@ class Component extends DCLogic {
       toggleTimer: () => this.setState({ timerHidden: !this.state.timerHidden }),
       progressStyle: "height: 4px; background: " + PRIMARY + "; width: " + (answeredCount / 25 * 100) + "%; transition: width 200ms ease",
       segs: segs, tiles: tiles, options: options,
+      canClear: shown !== undefined && shown !== null,
+      clearResp: () => { var a = Object.assign({}, this.state.ans); delete a[cur]; var pd = Object.assign({}, this.state.pending || {}); delete pd[cur]; this.setState({ ans: a, draft: null, pending: pd }); },
       isMarked: isMarked, isFirst: isFirst,
       flagFill: isMarked ? "currentColor" : "none",
       prevStyle: "margin-right: 8px; flex: none; width: 40px; height: 40px; padding: 0; border-radius: 8px; border: 1px solid #D4D4D4; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.05); color: " + (isFirst ? "#D4D4D4" : "#404040"),
