@@ -23,6 +23,8 @@ They sit beside the Topin SEB Exit PIN app and don't touch it. Vite copies `publ
    Source → page: `Main → mcq`, `MMCQ → mmcq`, `Listening → listening`, `Speaking → speaking`, `Textual → textual`, `FillBlank → fill-blank`.
 3. Commit and push; the deploy picks it up.
 
+On any screen, tapping the Brightpath logo goes back to the screen list (`/nat-mobile/`).
+
 ## Design rules
 
 - Wavekit Design System, Topin-Tech theme: brand #3166DF, text #171717 / #525252, borders #D4D4D4 / #E5E5E5, font Manrope.

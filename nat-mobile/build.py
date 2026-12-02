@@ -85,6 +85,8 @@ html=f'''<!doctype html>
 <script>
 {code}
 __mount(Component);
+// Prototype nav: tap the logo to go back to the screen list
+document.addEventListener('click',function(e){{if(e.target.closest&&e.target.closest('[aria-label="Brightpath logo"]'))location.href='../';}});
 </script>
 </body>
 </html>
