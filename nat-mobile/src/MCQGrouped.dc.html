@@ -54,7 +54,7 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </sc-if>
 </div>
 <div style="flex: 1"></div>
-<button onClick="{{openReview}}" style="height: 40px; padding: 0 10px 0 8px; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 600; box-sizing: border-box; box-shadow: 0 1px 2px rgba(0,0,0,0.05); padding: 0 10px; border: 1px solid #FCA5A5; background: #FFFFFF; color: #DC2626">Submit Section</button>
+<button onClick="{{openReview}}" style="height: 40px; padding: 0 10px 0 8px; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 600; box-sizing: border-box; box-shadow: 0 1px 2px rgba(0,0,0,0.05); padding: 0 10px; border: 1px solid #D4D4D4; background: #FFFFFF; color: #404040">Submit Section</button>
 </div>
 </header>
 
@@ -62,7 +62,7 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<span title="{{sectionName}}" style="font-size: 14px; line-height: 20px; font-weight: 600; color: #171717; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere">{{sectionName}}</span>
+<span title="{{sectionName}}" style="font-size: 14px; line-height: 20px; font-weight: 600; color: #171717; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sectionName}}</span>
 <span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #525252">Question {{qNum}} of 25</span>
 </div>
 </div>
@@ -79,9 +79,12 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </main>
 
 <sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
-<div role="status" style="position: absolute; left: 50%; bottom: 88px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #171717; color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 500">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17L4 12"></path></svg>
-Saved
+<div role="status" style="position: absolute; left: 16px; right: 16px; bottom: 88px; z-index: 20; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; background: #171717; color: #FFFFFF; box-shadow: 0 8px 24px rgba(0,0,0,0.18); animation: up .2s cubic-bezier(.2,.8,.2,1)">
+<span style="{{toastIconStyle}}"><sc-if value="{{toastIsMark}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></sc-if><sc-if value="{{toastIsSave}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17L4 12"></path></svg></sc-if></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 14px; line-height: 20px; font-weight: 600">{{toastTitle}}</span>
+<sc-if value="{{toastSub}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; line-height: 20px; color: #D4D4D4">{{toastSub}}</span></sc-if>
+</span>
 </div>
 </sc-if>
 
@@ -112,7 +115,7 @@ Saved
 </div>
 <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
 <sc-for list="{{tiles}}" as="t" hint-placeholder-count="25">
-<button onClick="{{t.go}}" aria-label="{{t.label}}" style="{{t.style}}"><sc-if value="{{t.onlyMarked}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="#D97706" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; top: 5px; right: 5px"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></sc-if>{{t.n}}<sc-if value="{{t.both}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%; background: #F59E0B; border: 2px solid #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="9" height="9" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></span></sc-if></button>
+<button onClick="{{t.go}}" aria-label="{{t.label}}" style="{{t.style}}"><sc-if value="{{t.onlyMarked}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="#D97706" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; top: 5px; right: 5px"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></sc-if>{{t.n}}<sc-if value="{{t.both}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; border-radius: 50%; background: #F59E0B; border: 2px solid #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></span></sc-if></button>
 </sc-for>
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; font-size: 14px; line-height: 20px; color: #525252">
@@ -213,7 +216,7 @@ var NUDGES = { 1200: "20 min left. You're on track, keep going!", 600: "10 min l
 class Component extends DCLogic {
   constructor() {
     super(...arguments);
-    this.state = { cur: 3, ans: { 0: 2, 1: 1, 2: 3 }, marked: { 1: true, 6: true }, secs: 1208, nudge: null, sheet: null, toast: false, draft: null, timerHidden: false };
+    this.state = { cur: 3, ans: { 0: 2, 1: 1, 2: 3 }, marked: { 1: true, 6: true }, secs: 1208, nudge: null, sheet: null, toast: false, draft: null, pending: {}, timerHidden: false };
   }
   componentDidMount() {
     this.timer = setInterval(() => {
@@ -232,14 +235,26 @@ class Component extends DCLogic {
   }
   componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.tt); clearTimeout(this.nt); }
 
-  go(i) { this.setState({ cur: Math.max(0, Math.min(24, i)), sheet: null, draft: null }); }
+  park() {
+    var st = this.state, p = Object.assign({}, st.pending || {});
+    if (st.marked[st.cur] && st.draft !== null) p[st.cur] = st.draft; else delete p[st.cur];
+    return p;
+  }
+  go(i, extra, pend) {
+    var to = Math.max(0, Math.min(24, i)), p = pend || this.park();
+    var d = p[to] !== undefined ? p[to] : null;
+    this.setState(Object.assign({ cur: to, sheet: null, draft: d, pending: p }, extra || {}));
+  }
+  flash(title, sub, kind) {
+    clearTimeout(this.tt);
+    this.setState({ toast: { title: title, sub: sub || "", kind: kind } });
+    this.tt = setTimeout(() => this.setState({ toast: false }), 2600);
+  }
   commit() {
     var d = this.state.draft, cur = this.state.cur;
     if (d === null || d === this.state.ans[cur]) return this.state.ans;
     var next = Object.assign({}, this.state.ans);
     next[cur] = d;
-    clearTimeout(this.tt);
-    this.tt = setTimeout(() => this.setState({ toast: false }), 1200);
     return next;
   }
 
@@ -313,14 +328,23 @@ class Component extends DCLogic {
       prev: () => this.go(cur - 1),
       next: () => {
         var saved = this.commit();
-        this.setState({ ans: saved, toast: dirty, draft: null, cur: isLast ? cur : cur + 1, sheet: isLast ? "review" : null });
+        var p = Object.assign({}, this.state.pending || {}); delete p[cur];
+        if (dirty) this.flash("Answer saved", "", "save");
+        if (isLast) this.setState({ ans: saved, pending: p, draft: null, sheet: "review" });
+        else this.go(cur + 1, { ans: saved }, p);
       },
       toggleMark: () => {
         var m = Object.assign({}, this.state.marked);
         m[cur] = !m[cur];
-        var advance = m[cur] && !isLast;
-        var saved = this.commit();
-        this.setState({ marked: m, ans: saved, toast: m[cur] && dirty, draft: advance ? null : this.state.draft, cur: advance ? cur + 1 : cur });
+        if (m[cur]) {
+          this.flash("Marked for review", dirty ? "Answer not saved yet. Come back and tap Save & Next." : "Find it in All questions.", "mark");
+          var p = Object.assign({}, this.state.pending || {});
+          if (this.state.draft !== null) p[cur] = this.state.draft;
+          if (isLast) this.setState({ marked: m, pending: p }); else this.go(cur + 1, { marked: m }, p);
+        } else {
+          this.setState({ marked: m });
+          this.flash("Removed from review", dirty ? "Tap Save & Next to save your answer." : "", "mark");
+        }
       },
       openMap: () => this.setState({ sheet: "map" }),
       openInfo: () => this.setState({ sheet: "info" }),
@@ -331,7 +355,12 @@ class Component extends DCLogic {
       closeAll: () => this.setState({ sheet: null }),
       showMap: st.sheet === "map",
       showReview: st.sheet === "review",
-      showToast: st.toast
+      showToast: !!st.toast,
+      toastTitle: st.toast ? st.toast.title : "",
+      toastSub: st.toast ? st.toast.sub : "",
+      toastIsMark: !!st.toast && st.toast.kind === "mark",
+      toastIsSave: !!st.toast && st.toast.kind !== "mark",
+      toastIconStyle: "flex: none; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: " + (st.toast && st.toast.kind === "mark" ? "#F59E0B" : "#16A34A")
     };
   }
 }
