@@ -8,12 +8,12 @@
 <meta name="theme-color" content="#FFFFFF">
 <title>NAT · Question screen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:disabled{cursor:default}
-a{color:#3166DF}a:hover{color:#2952CC}
+a{color:#2563EB}a:hover{color:#1D4ED8}
 @keyframes up{from{transform:translateY(32px);opacity:0}to{transform:none;opacity:1}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes snackUp{from{transform:translate(-50%,16px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
@@ -27,23 +27,23 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <body>
 <div id="app"></div>
 <template id="tpl">
-<div style="width: 100%; max-width: 480px; margin: 0 auto; height: 100vh; height: 100dvh; box-sizing: border-box; position: relative; display: flex; flex-direction: column; background: #FFFFFF; font-family: Manrope, system-ui, sans-serif; color: #171717; overflow: hidden">
+<div style="width: 100%; max-width: 480px; margin: 0 auto; height: 100vh; height: 100dvh; box-sizing: border-box; position: relative; display: flex; flex-direction: column; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #0F172A; overflow: hidden">
 
-<nav aria-label="Top bar" style="flex: none; height: 52px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #E5E5E5">
+<nav aria-label="Top bar" style="flex: none; height: 52px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #E2E8F0">
 <div role="img" aria-label="Brightpath logo" style="display: flex; align-items: center; gap: 8px">
-<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#3166DF"></rect><path d="M8 19L14 8L20 19" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="14" cy="19" r="2" fill="#FFFFFF"></circle></svg>
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#2563EB"></rect><path d="M8 19L14 8L20 19" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="14" cy="19" r="2" fill="#FFFFFF"></circle></svg>
 <span style="font-size: 15px; line-height: 20px; font-weight: 700; letter-spacing: -0.01em">Brightpath</span>
 </div>
 <div style="display: flex; align-items: center; gap: 4px">
-<button aria-label="Report an issue" style="height: 32px; padding: 0 8px; border-radius: 8px; border: none; background: transparent; color: #525252; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 500; box-sizing: border-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V12M12 16H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"></path></svg>Report</button>
+<button aria-label="Report an issue" style="height: 32px; padding: 0 8px; border-radius: 8px; border: none; background: transparent; color: #475569; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 500; box-sizing: border-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V12M12 16H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"></path></svg>Report</button>
 <span role="status" aria-label="Network: Good" title="Network: Good" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; color: #16A34A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5H12.01M22.8064 8.70076C19.9595 6.09199 16.1656 4.5 11.9999 4.5C7.83414 4.5 4.04023 6.09199 1.19336 8.70076M4.73193 12.243C6.67006 10.5357 9.21407 9.5 12 9.5C14.7859 9.5 17.3299 10.5357 19.268 12.243M15.6983 15.7751C14.6792 14.9763 13.3952 14.5 11.9999 14.5C10.5835 14.5 9.28172 14.9908 8.25537 15.8116"></path></svg></span>
-<button aria-label="Profile: Ridima" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; border: none; border-radius: 50%; background: #F0F6FE; color: #2952CC; font-size: 14px; font-weight: 600">R</button>
+<button aria-label="Profile: Ridima" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; border: none; border-radius: 50%; background: #EFF6FF; color: #1D4ED8; font-size: 14px; font-weight: 600">R</button>
 </div>
 </nav>
 
-<header style="padding: 16px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid #E5E5E5">
+<header style="padding: 16px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid #E2E8F0">
 <div style="display: flex; align-items: center; gap: 16px">
-<button onClick="{{openMap}}" aria-label="All questions" title="All questions" style="flex: none; width: 40px; height: 40px; padding: 0; border-radius: 8px; border: 1px solid #D4D4D4; background: #FFFFFF; color: #404040; display: flex; align-items: center; justify-content: center; box-sizing: border-box; box-shadow: 0 1px 2px rgba(0,0,0,0.05)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM13 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM20 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM20 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM20 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg></button>
+<button onClick="{{openMap}}" aria-label="All questions" title="All questions" style="flex: none; width: 36px; height: 36px; padding: 0; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; display: flex; align-items: center; justify-content: center; box-sizing: border-box; box-shadow: 0 1px 2px rgba(0,0,0,0.08)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM13 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM20 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM20 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM20 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg></button>
 <div style="position: relative; flex: none">
 <button onClick="{{tapTimer}}" aria-label="Time left {{timeText}}" style="{{timerStyle}}">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{timerIcon}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9.5V13.5L14.5 15M12 5C7.30558 5 3.5 8.80558 3.5 13.5C3.5 18.1944 7.30558 22 12 22C16.6944 22 20.5 18.1944 20.5 13.5C20.5 8.80558 16.6944 5 12 5ZM12 5V2M10 2H14M20.329 5.59204L18.829 4.09204L19.579 4.84204M3.67102 5.59204L5.17102 4.09204L4.42102 4.84204"></path></svg>
@@ -51,25 +51,25 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 
 </button>
 <sc-if value="{{showNudge}}" hint-placeholder-val="{{ false }}">
-<div role="status" style="position: absolute; top: calc(100% + 10px); left: 0; z-index: 30; width: 248px; padding: 10px 6px 10px 12px; border-radius: 8px; background: #171717; color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.18); display: flex; align-items: flex-start; gap: 4px">
-<span aria-hidden="true" style="position: absolute; top: -5px; left: 24px; width: 10px; height: 10px; background: #171717; transform: rotate(45deg)"></span>
+<div role="status" style="position: absolute; top: calc(100% + 10px); left: 0; z-index: 30; width: 248px; padding: 10px 6px 10px 12px; border-radius: 8px; background: #0F172A; color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.18); display: flex; align-items: flex-start; gap: 4px">
+<span aria-hidden="true" style="position: absolute; top: -5px; left: 24px; width: 10px; height: 10px; background: #0F172A; transform: rotate(45deg)"></span>
 <span style="flex: 1; min-width: 0">{{nudgeText}}</span>
-<button onClick="{{closeNudge}}" aria-label="Close" style="flex: none; width: 24px; height: 24px; margin-top: -2px; padding: 0; border: none; border-radius: 6px; background: transparent; color: #D4D4D4; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18"></path></svg></button>
+<button onClick="{{closeNudge}}" aria-label="Close" style="flex: none; width: 24px; height: 24px; margin-top: -2px; padding: 0; border: none; border-radius: 6px; background: transparent; color: #CBD5E1; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18"></path></svg></button>
 </div>
 </sc-if>
 </div>
 <div style="flex: 1"></div>
-<button onClick="{{openReview}}" style="height: 40px; padding: 0 10px 0 8px; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 600; box-sizing: border-box; box-shadow: 0 1px 2px rgba(0,0,0,0.05); padding: 0 10px; border: 1px solid #D4D4D4; background: #FFFFFF; color: #404040">Submit Section</button>
+<button onClick="{{openReview}}" style="height: 36px; padding: 0 10px 0 8px; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 600; box-sizing: border-box; box-shadow: 0 1px 2px rgba(0,0,0,0.08); padding: 0 10px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155">Submit Section</button>
 </div>
 </header>
 
 <main style="flex: 1; overflow-y: auto; background: #FFFFFF; padding: 24px 16px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<span title="{{sectionName}}" style="flex: 1; min-width: 0; font-size: 14px; line-height: 20px; font-weight: 600; color: #171717; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sectionName}}</span>
-<span aria-label="Question {{qNum}} of 25" style="flex: none; height: 28px; padding: 0 10px; border-radius: 8px; background: #F5F5F5; color: #171717; display: flex; align-items: center; font-size: 14px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; box-sizing: border-box">{{qNum}} of 25</span>
+<span title="{{sectionName}}" style="flex: 1; min-width: 0; font-size: 14px; line-height: 20px; font-weight: 600; color: #0F172A; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sectionName}}</span>
+<span aria-label="Question {{qNum}} of 25" style="flex: none; height: 28px; padding: 0 10px; border-radius: 8px; background: #F1F5F9; color: #0F172A; display: flex; align-items: center; font-size: 14px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; box-sizing: border-box">{{qNum}} of 25</span>
 </div>
-<p style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: #171717">{{question}}</p>
+<p style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: #0F172A">{{question}}</p>
 </div>
 <div role="group" aria-label="Your answers" style="display: flex; flex-direction: column; gap: 8px">
 <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
@@ -79,17 +79,17 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </button>
 </sc-for>
 </div>
-<sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button onClick="{{clearResp}}" style="align-self: flex-start; height: 32px; margin-left: -8px; padding: 0 8px; border: none; border-radius: 8px; background: transparent; color: #525252; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">Clear answer</button></sc-if>
+<sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button onClick="{{clearResp}}" style="align-self: flex-start; height: 32px; margin-left: -8px; padding: 0 8px; border: none; border-radius: 8px; background: transparent; color: #475569; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">Clear answer</button></sc-if>
 </main>
 
 <sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
-<div role="status" style="position: absolute; left: 50%; bottom: 88px; z-index: 20; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E5E5E5; color: #171717; box-shadow: 0 8px 24px rgba(0,0,0,0.12); white-space: nowrap; animation: snackUp .3s cubic-bezier(.2,.8,.2,1)">
+<div role="status" style="position: absolute; left: 50%; bottom: 88px; z-index: 20; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E2E8F0; color: #0F172A; box-shadow: 0 4px 6px -2px rgba(0,0,0,0.05), 0 10px 15px -3px rgba(0,0,0,0.1); white-space: nowrap; animation: snackUp .3s cubic-bezier(.2,.8,.2,1)">
 <span style="{{toastIconStyle}}"><sc-if value="{{toastIsMark}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></sc-if><sc-if value="{{toastIsSave}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17L4 12"></path></svg></sc-if></span>
 <span style="font-size: 14px; line-height: 20px; font-weight: 600">{{toastTitle}}</span>
 </div>
 </sc-if>
 
-<footer style="padding: 16px; display: flex; gap: 16px; border-top: 1px solid #E5E5E5; background: #FFFFFF">
+<footer style="padding: 16px; display: flex; gap: 16px; border-top: 1px solid #E2E8F0; background: #FFFFFF">
 <button onClick="{{prev}}" disabled="{{isFirst}}" aria-label="Previous question" style="{{prevStyle}}">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18L9 12L15 6"></path></svg>
 </button>
@@ -97,7 +97,7 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <svg width="20" height="20" viewBox="0 0 24 24" fill="{{flagFill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg>
 {{markLabel}}
 </button>
-<button onClick="{{next}}" style="flex: 1; min-width: 0; white-space: nowrap; height: 40px; border: none; border-radius: 8px; background: #3166DF; color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.05)">
+<button onClick="{{next}}" style="flex: 1; min-width: 0; white-space: nowrap; height: 44px; border: none; border-radius: 8px; background: #2563EB; color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 12px; box-shadow: inset 0 -1px 0 rgba(0,0,0,0.2), 0 1px 0 rgba(0,0,0,0.08)">
 <span style="flex: none; display: block">{{nextLabel}}</span>
 </button>
 </footer>
@@ -109,27 +109,27 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <div style="display: flex; align-items: center; justify-content: space-between">
 <div style="display: flex; align-items: center; gap: 8px">
 <span style="font-size: 18px; line-height: 24px; font-weight: 600">All Questions</span>
-<span aria-label="25 questions" style="height: 24px; min-width: 24px; padding: 0 8px; border-radius: 999px; background: #F5F5F5; color: #404040; font-size: 14px; line-height: 24px; font-weight: 600; box-sizing: border-box; text-align: center">25</span>
+<span aria-label="25 questions" style="height: 24px; min-width: 24px; padding: 0 8px; border-radius: 999px; background: #F1F5F9; color: #334155; font-size: 14px; line-height: 24px; font-weight: 600; box-sizing: border-box; text-align: center">25</span>
 </div>
-<button onClick="{{closeAll}}" aria-label="Close" style="flex: none; width: 32px; height: 32px; padding: 0; border: none; border-radius: 8px; background: #F5F5F5; color: #525252; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18"></path></svg></button>
+<button onClick="{{closeAll}}" aria-label="Close" style="flex: none; width: 32px; height: 32px; padding: 0; border: none; border-radius: 8px; background: #F1F5F9; color: #475569; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18"></path></svg></button>
 </div>
 <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
 <sc-for list="{{tiles}}" as="t" hint-placeholder-count="25">
 <button onClick="{{t.go}}" aria-label="{{t.label}}" style="{{t.style}}"><sc-if value="{{t.onlyMarked}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="#D97706" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; top: 5px; right: 5px"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></sc-if>{{t.n}}<sc-if value="{{t.both}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; border-radius: 50%; background: #F59E0B; border: 2px solid #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></span></sc-if></button>
 </sc-for>
 </div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; font-size: 14px; line-height: 20px; color: #525252">
-<span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 5px; box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #F0F6FE; border: 2px solid #3166DF"></span>Current</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; font-size: 14px; line-height: 20px; color: #475569">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 5px; box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #EFF6FF; border: 2px solid #2563EB"></span>Current</span>
 <span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 5px; box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #F0FDF4; border: 1px solid #16A34A"></span>Saved</span>
 <span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 5px; box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #FFFBEB; border: 1px solid #F59E0B"><svg width="10" height="10" viewBox="0 0 24 24" fill="#D97706" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></span>Marked for review</span>
 <span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 5px; box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #F0FDF4; border: 1px solid #16A34A"><span style="position: absolute; top: -5px; right: -5px; width: 13px; height: 13px; border-radius: 50%; background: #F59E0B; border: 1.5px solid #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="7" height="7" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></span></span>Saved &amp; marked</span>
-<span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 5px; box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid #D4D4D4"></span>Not answered</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 5px; box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid #CBD5E1"></span>Not answered</span>
 </div>
-<div style="border-top: 1px solid #E5E5E5; margin: 0 -20px"></div>
-<button onClick="{{openMapInfo}}" style="display: flex; align-items: center; gap: 12px; width: 100%; height: 48px; padding: 0; border: none; background: transparent; color: #171717; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500; text-align: left; margin: -8px 0 -8px">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#525252" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="10"></circle><path d="M12 16V12M12 8H12.01"></path></svg>
+<div style="border-top: 1px solid #E2E8F0; margin: 0 -20px"></div>
+<button onClick="{{openMapInfo}}" style="display: flex; align-items: center; gap: 12px; width: 100%; height: 48px; padding: 0; border: none; background: transparent; color: #0F172A; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500; text-align: left; margin: -8px 0 -8px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="10"></circle><path d="M12 16V12M12 8H12.01"></path></svg>
 <span style="flex: 1">Instructions</span>
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#525252" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 18L15 12L9 6"></path></svg>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 18L15 12L9 6"></path></svg>
 </button>
 </div>
 </div>
@@ -142,21 +142,21 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <div style="display: flex; align-items: flex-start; gap: 12px">
 <div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 20px; line-height: 28px; font-weight: 600">Instructions</span>
-<span style="font-size: 14px; line-height: 20px; color: #525252">{{sectionName}} · 25 questions · 30 min</span>
+<span style="font-size: 14px; line-height: 20px; color: #475569">{{sectionName}} · 25 questions · 30 min</span>
 </div>
-<button onClick="{{closeAll}}" aria-label="Close" style="flex: none; width: 32px; height: 32px; padding: 0; border: none; border-radius: 8px; background: #F5F5F5; color: #525252; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18"></path></svg></button>
+<button onClick="{{closeAll}}" aria-label="Close" style="flex: none; width: 32px; height: 32px; padding: 0; border: none; border-radius: 8px; background: #F1F5F9; color: #475569; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18"></path></svg></button>
 </div>
 <div style="display: flex; gap: 12px; padding: 16px; border-radius: 12px; background: #FEF2F2; color: #991B1B; font-size: 14px; line-height: 20px">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 8V12M12 16H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"></path></svg>
 <span><b style="font-weight: 600">Stay on this tab.</b> Switching tabs will end your test.</span>
 </div>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 20px; color: #171717">
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 20px; color: #0F172A">
 <li>More than one answer can be correct. Select all that apply.</li>
 <li>No negative marking.</li>
 <li>Change any answer until you submit the section.</li>
 <li>Not sure? Tap Mark for Review to come back to it later.</li>
 </ul>
-<button onClick="{{openMap}}" style="height: 40px; border-radius: 8px; border: 1px solid #D4D4D4; background: #FFFFFF; color: #404040; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05)">Back</button>
+<button onClick="{{openMap}}" style="height: 44px; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.08)">Back</button>
 </div>
 </div>
 </sc-if>
@@ -166,16 +166,16 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <div role="dialog" aria-label="Submit Section" style="background: #FFFFFF; border-radius: 20px 20px 0 0; padding: 28px 20px 32px; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 20px; line-height: 28px; font-weight: 600">Submit Section?</span>
-<span style="font-size: 14px; line-height: 20px; color: #525252">You can't change answers after this.</span>
+<span style="font-size: 14px; line-height: 20px; color: #475569">You can't change answers after this.</span>
 </div>
-<div style="display: flex; border: 1px solid #E5E5E5; border-radius: 12px">
-<div style="flex: 1; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 20px; line-height: 28px; font-weight: 600">{{answeredCount}}</span><span style="font-size: 14px; line-height: 20px; color: #525252">Saved</span></div>
-<div style="flex: 1; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid #E5E5E5"><span style="font-size: 20px; line-height: 28px; font-weight: 600">{{markedCount}}</span><span style="font-size: 14px; line-height: 20px; color: #525252">For review</span></div>
-<div style="flex: 1; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid #E5E5E5"><span style="font-size: 20px; line-height: 28px; font-weight: 600">{{unansweredCount}}</span><span style="font-size: 14px; line-height: 20px; color: #525252">Not answered</span></div>
+<div style="display: flex; border: 1px solid #E2E8F0; border-radius: 12px">
+<div style="flex: 1; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 20px; line-height: 28px; font-weight: 600">{{answeredCount}}</span><span style="font-size: 14px; line-height: 20px; color: #475569">Saved</span></div>
+<div style="flex: 1; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid #E2E8F0"><span style="font-size: 20px; line-height: 28px; font-weight: 600">{{markedCount}}</span><span style="font-size: 14px; line-height: 20px; color: #475569">For review</span></div>
+<div style="flex: 1; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid #E2E8F0"><span style="font-size: 20px; line-height: 28px; font-weight: 600">{{unansweredCount}}</span><span style="font-size: 14px; line-height: 20px; color: #475569">Not answered</span></div>
 </div>
 <div style="display: flex; gap: 16px">
-<button onClick="{{closeAll}}" style="flex: 1; height: 40px; border-radius: 8px; border: 1px solid #D4D4D4; background: #FFFFFF; color: #525252; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05)">Go Back</button>
-<button onClick="{{closeAll}}" style="flex: 1; height: 40px; border-radius: 8px; border: none; background: #DC2626; color: #FFFFFF; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05)">Submit Section</button>
+<button onClick="{{closeAll}}" style="flex: 1; height: 44px; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #475569; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.08)">Go Back</button>
+<button onClick="{{closeAll}}" style="flex: 1; height: 44px; border-radius: 8px; border: none; background: #DC2626; color: #FFFFFF; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.08)">Submit Section</button>
 </div>
 </div>
 </div>
@@ -479,7 +479,7 @@ var QS = [
     ]
   }
 ];
-var PRIMARY = "#3166DF", WARN = "#F59E0B";
+var PRIMARY = "#2563EB", WARN = "#F59E0B";
 var NUDGES = { 1200: "20 min left. You're on track, keep going!", 600: "10 min left. Time to check your marked questions.", 300: "5 min left. Save your answers now.", 60: "1 min left. Final check, then submit." };
 
 class Component extends DCLogic {
@@ -537,17 +537,17 @@ class Component extends DCLogic {
     var dirty = st.draft !== null && JSON.stringify(st.draft) !== JSON.stringify(ans[cur]);
 
     var segs = QS.map(function (q, i) {
-      var c = marked[i] ? WARN : ans[i] !== undefined ? PRIMARY : "#E5E5E5";
-      var cut = i === cur ? "box-shadow: 0 0 0 1.5px #FFFFFF, 0 0 0 3px #171717;" : "";
+      var c = marked[i] ? WARN : ans[i] !== undefined ? PRIMARY : "#E2E8F0";
+      var cut = i === cur ? "box-shadow: 0 0 0 1.5px #FFFFFF, 0 0 0 3px #0F172A;" : "";
       return { style: "flex: 1; border-radius: 2px; background: " + c + ";" + cut };
     });
 
     var tiles = QS.map((q, i) => {
       var a = ans[i] !== undefined, m = !!marked[i], c = i === cur;
       var both = m && a;
-      var bg = c ? "#F0F6FE" : a ? "#F0FDF4" : m ? "#FFFBEB" : "#FFFFFF";
-      var fg = c ? PRIMARY : a ? "#166534" : m ? "#92400E" : "#525252";
-      var bd = c ? "2px solid " + PRIMARY : a ? "1px solid #16A34A" : m ? "1px solid #F59E0B" : "1px solid #D4D4D4";
+      var bg = c ? "#EFF6FF" : a ? "#F0FDF4" : m ? "#FFFBEB" : "#FFFFFF";
+      var fg = c ? PRIMARY : a ? "#166534" : m ? "#92400E" : "#475569";
+      var bd = c ? "2px solid " + PRIMARY : a ? "1px solid #16A34A" : m ? "1px solid #F59E0B" : "1px solid #CBD5E1";
       var ring = c ? "; font-weight: 700" : "";
       return {
         n: i + 1,
@@ -566,8 +566,8 @@ class Component extends DCLogic {
       var on = sel.indexOf(i) >= 0;
       return {
         label: label, checked: on ? "true" : "false",
-        style: "width: 100%; min-height: 56px; padding: 0 16px; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 16px; line-height: 24px; font-weight: 500; color: #171717; border-radius: 12px; background: " + (on ? "#F0F6FE" : "#FFFFFF") + "; border: 1px solid " + (on ? PRIMARY : "#E5E5E5") + "; box-shadow: " + (on ? "0 0 0 1px " + PRIMARY : "0 1px 2px rgba(0,0,0,0.05)"),
-        box: "flex: none; width: 20px; height: 20px; border-radius: 6px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; " + (on ? "background: " + PRIMARY + "; border: 1px solid " + PRIMARY : "background: #FFFFFF; border: 1.5px solid #D4D4D4"),
+        style: "width: 100%; min-height: 56px; padding: 0 16px; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 16px; line-height: 24px; font-weight: 500; color: #0F172A; border-radius: 12px; background: " + (on ? "#EFF6FF" : "#FFFFFF") + "; border: 1px solid " + (on ? PRIMARY : "#E2E8F0") + "; box-shadow: " + (on ? "0 0 0 1px " + PRIMARY : "0 1px 2px rgba(0,0,0,0.05)"),
+        box: "flex: none; width: 20px; height: 20px; border-radius: 6px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; " + (on ? "background: " + PRIMARY + "; border: 1px solid " + PRIMARY : "background: #FFFFFF; border: 1.5px solid #CBD5E1"),
         pick: () => { var cur2 = (this.state.draft !== null ? this.state.draft : (this.state.ans[cur] || [])).slice(); var k = cur2.indexOf(i); if (k >= 0) cur2.splice(k, 1); else cur2.push(i); cur2.sort(); this.setState({ draft: cur2 }); }
       };
     });
@@ -581,7 +581,7 @@ class Component extends DCLogic {
       markedCount: markedCount,
       unansweredCount: 25 - answeredCount,
       timeText: (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss,
-      timerStyle: "flex: none; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px 0 10px; border-radius: 8px; box-sizing: border-box; font-family: inherit; cursor: pointer; font-variant-numeric: tabular-nums; white-space: nowrap; " + "background: #F5F5F5; color: #171717; border: none",
+      timerStyle: "flex: none; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px 0 10px; border-radius: 8px; box-sizing: border-box; font-family: inherit; cursor: pointer; font-variant-numeric: tabular-nums; white-space: nowrap; " + "background: #F1F5F9; color: #0F172A; border: none",
       timerIcon: urgent ? "#DC2626" : warn ? "#D97706" : "#16A34A",
       showNudge: !!st.nudge,
       nudgeText: st.nudge || "",
@@ -595,9 +595,9 @@ class Component extends DCLogic {
       segs: segs, tiles: tiles,
       isMarked: isMarked, isFirst: isFirst,
       flagFill: isMarked ? "currentColor" : "none",
-      prevStyle: "margin-right: 8px; flex: none; width: 40px; height: 40px; padding: 0; border-radius: 8px; border: 1px solid #D4D4D4; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.05); color: " + (isFirst ? "#D4D4D4" : "#404040"),
+      prevStyle: "margin-right: 8px; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.08); color: " + (isFirst ? "#CBD5E1" : "#334155"),
       markLabel: isMarked ? "Marked for Review" : "Mark for Review",
-      markStyle: "flex: none; height: 40px; padding: 0 14px 0 10px; white-space: nowrap; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05); background: " + (isMarked ? "#FFFBEB" : "#FFFFFF") + "; color: " + (isMarked ? "#92400E" : "#404040") + "; border: 1px solid " + (isMarked ? "#FCD34D" : "#D4D4D4"),
+      markStyle: "flex: none; height: 44px; padding: 0 12px 0 10px; white-space: nowrap; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.08); background: " + (isMarked ? "#FFFBEB" : "#FFFFFF") + "; color: " + (isMarked ? "#92400E" : "#334155") + "; border: 1px solid " + (isMarked ? "#FCD34D" : "#CBD5E1"),
       nextLabel: isLast ? (dirty ? "Save & Review" : "Review") : (dirty ? "Save & Next" : "Next"),
       prev: () => this.go(cur - 1),
       next: () => {

@@ -27,9 +27,10 @@ On any screen, tapping the Brightpath logo goes back to the screen list (`/nat-m
 
 ## Design rules
 
-- Wavekit Design System, Topin-Tech theme: brand #3166DF, text #171717 / #525252, borders #D4D4D4 / #E5E5E5, font Manrope.
+- TF Design System (Figma file SsE894RCUm67aXGd7bbisC): Tailwind palette, primary blue-600 #2563EB (hover #1D4ED8), text slate-900 #0F172A / slate-700 #334155 / slate-600 #475569, borders slate-300 #CBD5E1 / slate-200 #E2E8F0, font Inter.
+- Buttons: Medium 36px (header), Large 44px (footer and sheets), radius 8; primary shadow inset 0 -1px 0 rgba(0,0,0,.2), 0 1px 0 rgba(0,0,0,.08).
 - No text below 14px. CTA borders are always 1px.
-- Buttons 40px tall, radius 8. Phone width 390.
+- Phone width 390.
 - Answers save only on Save & Next (no API call per tap).
 - Tiles: current = light blue + 2px blue border; saved = light green; marked = light amber with flag.
 - Timer chip stays grey; only the icon colour changes (green > 20 min, orange 20–10, red ≤ 10).
