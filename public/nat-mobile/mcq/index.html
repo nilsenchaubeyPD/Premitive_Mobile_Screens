@@ -67,7 +67,7 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <span title="{{sectionName}}" style="flex: 1; min-width: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: #0F172A; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sectionName}}</span>
-<span aria-label="Question {{qNum}} of 25" style="flex: none; height: 28px; padding: 0 10px; border-radius: 8px; background: #F1F5F9; color: #0F172A; display: flex; align-items: center; font-size: 14px; line-height: 20px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; box-sizing: border-box">{{qNum}} of 25</span>
+<span aria-label="Question {{qNum}} of 25" style="flex: none; height: 28px; padding: 0 10px; border-radius: 8px; background: #F1F5F9; color: #0F172A; display: flex; align-items: center; font-size: 14px; line-height: 20px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; box-sizing: border-box">{{qCount}}</span>
 </div>
 <p style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 500; color: #0F172A">{{question}}</p>
 </div>
@@ -362,6 +362,7 @@ class Component extends DCLogic {
     return {
       sectionName: this.props.sectionName ?? "Logical and Analytical Reasoning",
       qNum: cur + 1,
+      qCount: (cur + 1) + "\u00a0of\u00a025",
       question: QS[cur],
       answeredCount: answeredCount,
       markedCount: markedCount,
