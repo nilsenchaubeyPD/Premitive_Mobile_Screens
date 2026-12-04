@@ -4,7 +4,7 @@ xdc=re.search(r'<x-dc>(.*)</x-dc>',src,re.S).group(1)
 helmet=re.search(r'<helmet>(.*?)</helmet>',xdc,re.S).group(1)
 tpl=xdc.replace('<helmet>'+helmet+'</helmet>','').strip()
 # fill the phone screen instead of a fixed 390x844 frame
-tpl=tpl.replace('width: 390px; height: 844px;','width: 100%; max-width: 480px; margin: 0 auto; height: 100vh; height: 100dvh;',1)
+tpl=re.sub(r'width: \d+px; height: 844px;','width: 100%; min-width: 360px; max-width: 480px; margin: 0 auto; height: 100vh; height: 100dvh;',tpl,count=1)
 code=re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>',src,re.S).group(1)
 runtime=r'''
 (function(){
