@@ -67,6 +67,35 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <span aria-label="Question {{qNum}} of 25" style="flex: none; height: 28px; padding: 0 10px; border-radius: 8px; background: #F1F5F9; color: #0F172A; display: flex; align-items: center; font-size: 14px; line-height: 20px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; box-sizing: border-box">{{qCount}}</span>
 </div>
 <p style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 500; color: #0F172A">{{question}}</p>
+<sc-if value="{{hasCode}}" hint-placeholder-val="{{ false }}">
+<div role="region" aria-label="Code" style="border: 1px solid #E2E8F0; border-radius: 12px; background: #F8FAFC; overflow: hidden">
+<div style="display: flex; align-items: center; height: 36px; padding: 0 12px; border-bottom: 1px solid #E2E8F0; background: #F1F5F9">
+<span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #475569">{{codeLang}}</span>
+</div>
+<div style="overflow-x: auto; padding: 12px 0; -webkit-overflow-scrolling: touch">
+<sc-for list="{{codeLines}}" as="l" hint-placeholder-count="6">
+<div style="display: flex; min-width: max-content; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; line-height: 22px; color: #0F172A">
+<span aria-hidden="true" style="flex: none; width: 36px; padding-right: 12px; text-align: right; color: #94A3B8; user-select: none; box-sizing: border-box">{{l.n}}</span>
+<span style="white-space: pre; padding-right: 16px">{{l.t}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{hasImage}}" hint-placeholder-val="{{ false }}">
+<figure style="margin: 0; position: relative; border: 1px solid #E2E8F0; border-radius: 12px; background: #F8FAFC; overflow: hidden">
+<svg role="img" aria-label="{{imageAlt}}" viewBox="0 0 358 120" width="100%" style="display: block">
+<circle cx="35" cy="60" r="20" fill="#2563EB"></circle>
+<rect x="75" y="40" width="40" height="40" rx="4" fill="#F59E0B"></rect>
+<path d="M155 40 L177 80 L133 80 Z" fill="#16A34A"></path>
+<circle cx="215" cy="60" r="20" fill="#2563EB"></circle>
+<rect x="255" y="40" width="40" height="40" rx="4" fill="#F59E0B"></rect>
+<rect x="305" y="38" width="44" height="44" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4 3"></rect>
+<text x="327" y="68" text-anchor="middle" font-size="22" font-family="Inter, sans-serif" fill="#475569">?</text>
+</svg>
+<button onClick="{{toggleZoom}}" aria-label="Enlarge image" style="position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; padding: 0; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.08)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></button>
+</figure>
+</sc-if>
 </div>
 <div role="radiogroup" aria-label="Your answer" style="display: flex; flex-direction: column; gap: 12px">
 <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
@@ -99,6 +128,24 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </button>
 </footer>
 
+<sc-if value="{{zoomed}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Image" style="position: absolute; inset: 0; z-index: 60; background: rgba(15,23,42,0.92); display: flex; flex-direction: column; animation: fade .2s ease-out">
+<div style="display: flex; justify-content: flex-end; padding: 16px">
+<button onClick="{{toggleZoom}}" aria-label="Close image" style="width: 36px; height: 36px; padding: 0; border-radius: 8px; border: none; background: rgba(255,255,255,0.12); color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18"></path></svg></button>
+</div>
+<div style="flex: 1; display: flex; align-items: center; justify-content: flex-start; padding: 16px; overflow: auto">
+<svg role="img" aria-label="{{imageAlt}}" viewBox="0 0 358 120" style="flex: none; width: 640px; background: #FFFFFF; border-radius: 12px">
+<circle cx="35" cy="60" r="20" fill="#2563EB"></circle>
+<rect x="75" y="40" width="40" height="40" rx="4" fill="#F59E0B"></rect>
+<path d="M155 40 L177 80 L133 80 Z" fill="#16A34A"></path>
+<circle cx="215" cy="60" r="20" fill="#2563EB"></circle>
+<rect x="255" y="40" width="40" height="40" rx="4" fill="#F59E0B"></rect>
+<rect x="305" y="38" width="44" height="44" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4 3"></rect>
+<text x="327" y="68" text-anchor="middle" font-size="22" font-family="Inter, sans-serif" fill="#475569">?</text>
+</svg>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{showMap}}" hint-placeholder-val="{{ false }}">
 <div class="scrim" style="position: absolute; inset: 0; background: rgba(10,10,10,0.5); display: flex; flex-direction: column; justify-content: flex-end">
 <button onClick="{{closeAll}}" aria-label="Close" style="flex: 1; border: none; background: transparent; padding: 0"></button>
@@ -184,8 +231,8 @@ var QS = [
   "I enjoy explaining ideas to people who are new to a topic.",
   "I finish tasks even when they get boring.",
   "I skip safety steps on the computer just to save time.",
-  "I ask for help when I am stuck on a problem.",
-  "I like to plan my week in advance.",
+  { q: "What will this code print?", lang: "Python", code: ["nums = [1, 2, 3, 4, 5, 6]", "total = 0", "for n in nums:", "    if n % 2 == 0:", "        total += n", "print(total)"], options: ["9", "12", "21", "Error"] },
+  { q: "Which shape comes next in the pattern?", image: "pattern", alt: "A row of shapes: circle, square, triangle, circle, square, then a question mark.", options: ["Circle", "Square", "Triangle", "Star"] },
   "I get along easily with people I have just met.",
   "I double-check my work before I hand it in.",
   "I feel comfortable speaking up in a group.",
@@ -240,7 +287,7 @@ class Component extends DCLogic {
   go(i, extra, pend) {
     var to = Math.max(0, Math.min(24, i)), p = pend || this.park();
     var d = p[to] !== undefined ? p[to] : null;
-    this.setState(Object.assign({ cur: to, sheet: null, draft: d, pending: p }, extra || {}));
+    this.setState(Object.assign({ cur: to, sheet: null, draft: d, pending: p, zoom: false }, extra || {}));
   }
   flash(title, sub, kind) {
     clearTimeout(this.tt);
@@ -286,12 +333,13 @@ class Component extends DCLogic {
       };
     });
 
-    var options = SCALE.map((label, i) => {
+    var Q = typeof QS[cur] === "string" ? { q: QS[cur] } : QS[cur];
+    var options = (Q.options || SCALE).map((label, i) => {
       var on = shown === i;
       return {
         label: label,
         checked: on ? "true" : "false",
-        style: "width: 100%; height: 56px; padding: 0 16px; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 16px; line-height: 24px; font-weight: 500; color: #0F172A; border-radius: 12px; background: " + (on ? "#EFF6FF" : "#FFFFFF") + "; border: 1px solid " + (on ? PRIMARY : "#E2E8F0") + "; box-shadow: " + (on ? "0 0 0 1px " + PRIMARY : "0 1px 2px rgba(0,0,0,0.05)"),
+        style: "width: 100%; min-height: 56px; padding: 14px 16px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 16px; line-height: 24px; font-weight: 500; color: #0F172A; border-radius: 12px; background: " + (on ? "#EFF6FF" : "#FFFFFF") + "; border: 1px solid " + (on ? PRIMARY : "#E2E8F0") + "; box-shadow: " + (on ? "0 0 0 1px " + PRIMARY : "0 1px 2px rgba(0,0,0,0.05)"),
         ring: "flex: none; width: 20px; height: 20px; border-radius: 50%; box-sizing: border-box; " + (on ? "border: 6px solid " + PRIMARY + "; background: #FFFFFF" : "border: 1.5px solid #CBD5E1"),
         pick: () => this.setState({ draft: i })
       };
@@ -301,7 +349,14 @@ class Component extends DCLogic {
       sectionName: this.props.sectionName ?? "Logical and Analytical Reasoning",
       qNum: cur + 1,
       qCount: (cur + 1) + "\u00a0of\u00a025",
-      question: QS[cur],
+      question: Q.q,
+      hasCode: !!Q.code,
+      codeLang: Q.lang || "Code",
+      codeLines: (Q.code || []).map((t, i) => ({ n: i + 1, t: t })),
+      hasImage: !!Q.image,
+      imageAlt: Q.alt || "",
+      zoomed: !!st.zoom,
+      toggleZoom: () => this.setState({ zoom: !this.state.zoom }),
       answeredCount: answeredCount,
       markedCount: markedCount,
       unansweredCount: 25 - answeredCount,
