@@ -109,7 +109,7 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </button>
 </sc-for>
 </div>
-<sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button onClick="{{clearResp}}" style="align-self: flex-start; height: 32px; margin-left: -8px; padding: 0 8px; border: none; border-radius: 8px; background: transparent; color: #475569; font-size: 14px; line-height: 20px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px">Clear answer</button></sc-if>
+<sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button onClick="{{clearResp}}" style="align-self: flex-start; height: 32px; margin-left: -8px; padding: 0 8px; border: none; border-radius: 8px; background: transparent; color: #475569; font-size: 14px; line-height: 20px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px">{{clearLabel}}</button></sc-if>
 <sc-if value="{{showLockChip}}" hint-placeholder-val="{{ false }}"><span role="status" aria-live="polite" style="{{lockChipStyle}}"><sc-if value="{{isLocked}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></sc-if>{{lockChipText}}</span></sc-if>
 </main>
 
@@ -435,11 +435,11 @@ class Component extends DCLogic {
       toggleTimer: () => this.setState({ timerHidden: !this.state.timerHidden }),
       progressStyle: "height: 4px; background: " + PRIMARY + "; width: " + (answeredCount / 25 * 100) + "%; transition: width 200ms ease",
       segs: segs, tiles: tiles, options: options,
-      canClear: !locked && shown !== undefined && shown !== null,
+      canClear: !locked && (ans[cur] === undefined ? (shown !== undefined && shown !== null) : dirty), clearLabel: ans[cur] !== undefined ? "Discard changes" : "Clear answer",
       showLockChip: lockOn && (locked || dirty), isLocked: locked,
       lockChipText: locked ? "Answered" : "Not saved",
       lockChipStyle: "align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 8px; box-sizing: border-box; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; " + (locked ? "color: #166534; background: #F0FDF4; border: 1px solid #BBF7D0" : "color: #92400E; background: #FFFBEB; border: 1px solid #FDE68A"),
-      clearResp: () => { var a = Object.assign({}, this.state.ans); delete a[cur]; var pd = Object.assign({}, this.state.pending || {}); delete pd[cur]; this.setState({ ans: a, draft: null, pending: pd }); },
+      clearResp: () => { var pd = Object.assign({}, this.state.pending || {}); delete pd[cur]; this.setState({ draft: null, pending: pd }); },
       isMarked: isMarked, isFirst: isFirst,
       flagFill: isMarked ? "currentColor" : "none",
       prevStyle: "margin-right: 8px; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.08); color: " + (isFirst ? "#CBD5E1" : "#334155"),

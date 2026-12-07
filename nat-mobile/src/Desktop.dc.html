@@ -132,7 +132,7 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 </sc-for>
 </div>
 <div style="display: flex; align-items: center; gap: 16px; min-height: 28px">
-<sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button class="link" onClick="{{clearResp}}">Clear answer</button></sc-if>
+<sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button class="link" onClick="{{clearResp}}">{{clearLabel}}</button></sc-if>
 <div style="flex: 1"></div>
 <span class="{{statusCls}}" role="status" aria-live="polite"><sc-if value="{{statusSaved}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17L4 12"></path></svg></sc-if><sc-if value="{{statusLocked}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></sc-if>{{statusText}}</span>
 </div>
@@ -356,8 +356,8 @@ class Component extends DCLogic {
       hasCode: !!Q.code, codeLang: Q.lang || "Code", codeLines: (Q.code || []).map((t, n) => ({ n: n + 1, t: t })),
       hasImage: !!Q.image, imageAlt: Q.alt || "", zoomed: !!st.zoom, toggleZoom: () => this.setState({ zoom: !this.state.zoom }),
       options: options, statusText: status[0], statusCls: status[1], statusSaved: status[2], statusLocked: locked, statusUnsaved: dirty,
-      canClear: !locked && shown !== undefined && shown !== null,
-      clearResp: () => { var a = Object.assign({}, this.state.ans); delete a[cur]; var p = Object.assign({}, this.state.pending); delete p[cur]; this.setState({ ans: a, draft: null, pending: p }); },
+      canClear: !locked && (saved === undefined ? (shown !== undefined && shown !== null) : dirty), clearLabel: saved !== undefined ? "Discard changes" : "Clear answer",
+      clearResp: () => { var p = Object.assign({}, this.state.pending); delete p[cur]; this.setState({ draft: null, pending: p }); },
       timeText: (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss,
       timerIcon: urgent ? "#DC2626" : warn ? "#D97706" : "#16A34A",
       showNudge: !!st.nudge, nudgeText: st.nudge || "",
