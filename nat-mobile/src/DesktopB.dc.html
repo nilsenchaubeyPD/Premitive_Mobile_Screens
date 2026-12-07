@@ -157,7 +157,7 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 </div>
 <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; min-height: 44px">
 <sc-for list="{{tiles}}" as="t" hint-placeholder-count="25">
-<button class="{{t.cls}}" aria-label="{{t.label}}" onClick="{{t.go}}">{{t.n}}<sc-if value="{{t.flag}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="{{t.flagStyle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="{{t.flagFill}}" stroke="{{t.flagFill}}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></span></sc-if></button>
+<button class="{{t.cls}}" aria-label="{{t.label}}" onClick="{{t.go}}">{{t.n}}<sc-if value="{{t.flag}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="{{t.flagStyle}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="{{t.flagFill}}" stroke="{{t.flagFill}}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></span></sc-if></button>
 </sc-for>
 </div>
 <sc-if value="{{tilesEmpty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #475569">Nothing here yet.</p></sc-if>
@@ -360,7 +360,7 @@ class Component extends DCLogic {
       var label = "Question " + (i + 1) + (k === "na" ? ", not answered" : k === "saved" ? ", saved" : k === "marked" ? ", marked for review" : ", saved and marked") + (c ? ", current" : "");
       var both = k === "both";
       return { n: i + 1, cls: cls, label: label, flag: k === "marked" || both, flagFill: both ? "#FFFFFF" : "#F59E0B",
-        flagStyle: both ? "position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; border-radius: 50%; background: #F59E0B; border: 2px solid #FFFFFF; display: flex; align-items: center; justify-content: center; box-sizing: border-box" : "position: absolute; top: 4px; right: 4px; display: flex",
+        flagStyle: both ? "position: absolute; top: -6px; right: -6px; width: 12px; height: 12px; padding: 4px; border-radius: 50%; background: #F59E0B; box-shadow: 0 0 0 2px #FFFFFF; display: flex; align-items: center; justify-content: center; box-sizing: content-box" : "position: absolute; top: 2px; right: 2px; padding: 4px; display: flex",
         go: () => this.go(i) };
     };
     var inFilter = (i) => { var k = stateOf(i); return st.filter === "all" || (st.filter === "na" && (k === "na" || k === "marked")) || (st.filter === "mk" && (k === "marked" || k === "both")); };
