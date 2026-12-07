@@ -304,14 +304,14 @@ class Component extends DCLogic {
   goNow(i, extra) {
     var st = this.state, p;
     if (extra && extra.pending) p = Object.assign({}, extra.pending);
-    else { p = Object.assign({}, st.pending); if (st.marked[st.cur] && st.draft !== null && st.draft !== st.ans[st.cur]) p[st.cur] = st.draft; else delete p[st.cur]; }
+    else { p = Object.assign({}, st.pending); delete p[st.cur]; }
     var to = Math.max(0, Math.min(QS.length - 1, i));
     this.setState(Object.assign({}, extra || {}, { cur: to, draft: p[to] !== undefined ? p[to] : null, pending: p, modal: null, leaveTo: null, zoom: false }));
   }
   go(i) {
     var st = this.state;
     if (i === st.cur) return;
-    if (this.dirty() && !st.marked[st.cur]) { this.setState({ modal: "leave", leaveTo: i }); return; }
+    if (this.dirty()) { this.setState({ modal: "leave", leaveTo: i }); return; }
     this.goNow(i);
   }
   save() {
@@ -367,7 +367,7 @@ class Component extends DCLogic {
       fAll: segCls("all"), fNa: segCls("na"), fMk: segCls("mk"),
       filterAll: () => this.setState({ filter: "all" }), filterNa: () => this.setState({ filter: "na" }), filterMk: () => this.setState({ filter: "mk" }),
       isFirst: cur === 0, isMarked: isMarked ? "true" : "false",
-      markLabel: isMarked ? "Marked for Review" : (isLast ? "Mark for Review" : "Mark for Review & Next"), flagFill: isMarked ? "currentColor" : "none",
+      markLabel: isMarked ? "Marked for Review" : "Mark for Review", flagFill: isMarked ? "currentColor" : "none",
       markStyle: isMarked ? "background: #FFFBEB; border-color: #F59E0B; color: #92400E" : "",
       nextLabel: dirty ? (isLast ? "Save & Review" : "Save & Next") : (isLast ? "Review" : "Next"),
       prev: () => this.go(cur - 1),
@@ -379,11 +379,7 @@ class Component extends DCLogic {
       },
       toggleMark: () => {
         var m = Object.assign({}, this.state.marked); m[cur] = !m[cur];
-        if (m[cur] && !isLast) {
-          var p = Object.assign({}, this.state.pending);
-          if (this.state.draft !== null && this.state.draft !== saved) p[cur] = this.state.draft; else delete p[cur];
-          this.goNow(cur + 1, { marked: m, pending: p });
-        } else this.setState({ marked: m });
+        this.setState({ marked: m });
       },
       showToast: !!st.toast, toastTitle: st.toast ? st.toast.title : "", toastIsMark: toastMark, toastIsSave: !!st.toast && !toastMark,
       toastIconStyle: "flex: none; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: " + (toastMark ? "#F59E0B" : "#16A34A"),

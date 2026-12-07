@@ -371,14 +371,14 @@ class Component extends DCLogic {
   goNow(i, extra) {
     var st = this.state, p;
     if (extra && extra.pending) p = Object.assign({}, extra.pending);
-    else { p = Object.assign({}, st.pending); if (st.marked[st.cur] && st.draft !== null && st.draft !== st.ans[st.cur]) p[st.cur] = st.draft; else delete p[st.cur]; }
+    else { p = Object.assign({}, st.pending); delete p[st.cur]; }
     var to = Math.max(0, Math.min(QS.length - 1, i));
     this.setState(Object.assign({}, extra || {}, { cur: to, draft: p[to] !== undefined ? p[to] : null, pending: p, modal: null, leaveTo: null, zoom: false }));
   }
   go(i) {
     var st = this.state;
     if (i === st.cur) return;
-    if (this.dirty() && !st.marked[st.cur]) { this.setState({ modal: "leave", leaveTo: i }); return; }
+    if (this.dirty()) { this.setState({ modal: "leave", leaveTo: i }); return; }
     this.goNow(i);
   }
   save() {

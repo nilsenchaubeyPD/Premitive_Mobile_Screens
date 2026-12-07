@@ -176,6 +176,21 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </div>
 </sc-if>
 
+<sc-if value="{{showLeave}}" hint-placeholder-val="{{ false }}">
+<div class="scrim" style="position: absolute; inset: 0; background: rgba(10,10,10,0.5); display: flex; flex-direction: column; justify-content: flex-end">
+<button onClick="{{closeAll}}" aria-label="Stay on this question" style="flex: 1; border: none; background: transparent; padding: 0"></button>
+<div role="alertdialog" aria-labelledby="lv-t" aria-describedby="lv-d" style="background: #FFFFFF; border-radius: 20px 20px 0 0; padding: 28px 20px 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span id="lv-t" style="font-size: 20px; line-height: 28px; font-weight: 500; color: #0F172A">Save your answer?</span>
+<span id="lv-d" style="font-size: 16px; line-height: 24px; color: #475569">You haven’t saved your answer yet. If you leave now, it won’t be recorded.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<button onClick="{{saveAndGo}}" style="height: 48px; border: 1px solid #2563EB; border-radius: 8px; background: #2563EB; color: #FFFFFF; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500">Save &amp; continue</button>
+<button onClick="{{leaveAnyway}}" style="height: 48px; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF; color: #334155; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500">Leave without saving</button>
+</div>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{showInfo}}" hint-placeholder-val="{{ false }}">
 <div class="scrim" style="position: absolute; inset: 0; background: rgba(10,10,10,0.5); display: flex; flex-direction: column; justify-content: flex-end">
 <button onClick="{{closeAll}}" aria-label="Close" style="flex: 1; border: none; background: transparent; padding: 0"></button>
@@ -278,10 +293,12 @@ class Component extends DCLogic {
 
   park() {
     var st = this.state, p = Object.assign({}, st.pending || {});
-    if (st.marked[st.cur] && st.draft !== null) p[st.cur] = st.draft; else delete p[st.cur];
+    delete p[st.cur];
     return p;
   }
   go(i, extra, pend) {
+    var st0 = this.state;
+    if (!pend && i !== st0.cur && st0.draft !== null && st0.draft !== st0.ans[st0.cur]) { this.setState({ sheet: "leave", leaveTo: i }); return; }
     var to = Math.max(0, Math.min(24, i)), p = pend || this.park();
     var d = p[to] !== undefined ? p[to] : null;
     this.setState(Object.assign({ cur: to, sheet: null, draft: d, pending: p, zoom: false }, extra || {}));
@@ -393,17 +410,8 @@ class Component extends DCLogic {
         else this.go(cur + 1, { ans: saved }, p);
       },
       toggleMark: () => {
-        var m = Object.assign({}, this.state.marked);
-        m[cur] = !m[cur];
-        if (m[cur]) {
-          this.flash(dirty ? "Q" + (cur + 1) + " marked · pick not saved yet" : ans[cur] !== undefined ? "Q" + (cur + 1) + " saved and marked for review" : "Q" + (cur + 1) + " marked · come back anytime", "", "mark");
-          var p = Object.assign({}, this.state.pending || {});
-          if (this.state.draft !== null) p[cur] = this.state.draft;
-          if (isLast) this.setState({ marked: m, pending: p }); else this.go(cur + 1, { marked: m }, p);
-        } else {
-          this.setState({ marked: m });
-          this.flash(dirty ? "Q" + (cur + 1) + " unmarked · tap Save & Next to save" : "Q" + (cur + 1) + " no longer marked for review", "", "mark");
-        }
+        var m = Object.assign({}, this.state.marked); m[cur] = !m[cur];
+        this.setState({ marked: m });
       },
       openMap: () => this.setState({ sheet: "map" }),
       openInfo: () => this.setState({ sheet: "info" }),
@@ -412,6 +420,9 @@ class Component extends DCLogic {
       showBack: st.sheet === "mapInfo",
       openMapInfo: () => this.setState({ sheet: "mapInfo" }),
       closeAll: () => this.setState({ sheet: null }),
+      showLeave: st.sheet === "leave",
+      leaveAnyway: () => { var p = Object.assign({}, this.state.pending || {}); delete p[cur]; this.go(this.state.leaveTo, null, p); },
+      saveAndGo: () => { var a = this.commit(), p = Object.assign({}, this.state.pending || {}); delete p[cur]; this.go(this.state.leaveTo, { ans: a }, p); },
       showMap: st.sheet === "map",
       showReview: st.sheet === "review",
       showToast: !!st.toast,
