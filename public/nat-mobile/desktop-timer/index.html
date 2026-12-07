@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
 <style>
+.save-wrap{position:relative;display:flex}.save-wrap .save-tip{display:none;position:absolute;bottom:calc(100% + 10px);right:0;z-index:40;white-space:nowrap;padding:8px 12px;border-radius:8px;background:#0F172A;color:#FFFFFF;font-size:14px;line-height:20px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,0.18)}.save-wrap .save-tip::after{content:"";position:absolute;top:100%;right:24px;border:5px solid transparent;border-top-color:#0F172A}.save-wrap:hover .save-tip{display:block}.save-wrap button:disabled{pointer-events:none}
+
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0F172A;background:#F8FAFC}
 button{font-family:inherit;cursor:pointer}
 button:disabled{cursor:default}
@@ -142,12 +144,12 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 </div>
 </div>
 <div style="flex: none; margin: 0 -24px; padding: 24px 24px 0; border-top: 1px solid #E2E8F0">
-<div style="display: flex; align-items: center; gap: 16px">
-<button class="btn" onClick="{{prev}}" disabled="{{isFirst}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18L9 12L15 6"></path></svg>Previous</button>
+<div style="display: flex; align-items: center; gap: 8px">
+<button class="btn" onClick="{{prev}}" disabled="{{isFirst}}" aria-label="Previous question" title="Previous question" style="width: 40px; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18L9 12L15 6"></path></svg></button>
+<button class="btn" onClick="{{goNext}}" aria-label="{{goNextLabel}}" title="{{goNextLabel}}" style="width: 40px; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18L15 12L9 6"></path></svg></button>
 <div style="flex: 1"></div>
 <button class="btn" style="{{markStyle}}" onClick="{{toggleMark}}" aria-pressed="{{isMarked}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="{{flagFill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg>{{markLabel}}</button>
-<button class="btn btn-p" style="min-width: 120px" disabled="{{saveDisabled}}" onClick="{{doSave}}">Save</button>
-<button class="btn" onClick="{{goNext}}">{{goNextLabel}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H19M13 6L19 12L13 18"></path></svg></button>
+<span class="save-wrap"><sc-if value="{{saveDisabled}}" hint-placeholder-val="{{ false }}"><span class="save-tip" role="tooltip">Please select an option to save.</span></sc-if><button class="btn btn-p" style="min-width: 120px" disabled="{{saveDisabled}}" onClick="{{doSave}}">Save</button></span>
 </div>
 </div>
 </div>
@@ -442,8 +444,8 @@ class Component extends DCLogic {
         } else if (isLast) this.setState({ modal: "review" }); else this.go(cur + 1);
       },
       saveDisabled: !dirty,
-      doSave: () => { var sv = this.save(); this.setState(Object.assign(sv, { draft: null })); },
-      goNextLabel: isLast ? "Review" : "Next",
+      doSave: () => { var sv = this.save(); if (isLast) this.setState(Object.assign(sv, { draft: null, modal: "review" })); else this.goNow(cur + 1, sv); },
+      goNextLabel: isLast ? "Review" : "Next question",
       goNext: () => { if (isLast) this.setState({ modal: "review" }); else this.go(cur + 1); },
       toggleMark: () => {
         var m = Object.assign({}, this.state.marked); m[cur] = !m[cur];
