@@ -103,13 +103,14 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </div>
 <div role="radiogroup" aria-label="Your answer" style="display: flex; flex-direction: column; gap: 12px">
 <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
-<button role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}" style="{{o.style}}">
+<button role="radio" aria-checked="{{o.checked}}" disabled="{{o.dis}}" onClick="{{o.pick}}" style="{{o.style}}">
 <span style="{{o.ring}}"></span>
 <span style="flex: 1">{{o.label}}</span>
 </button>
 </sc-for>
 </div>
 <sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button onClick="{{clearResp}}" style="align-self: flex-start; height: 32px; margin-left: -8px; padding: 0 8px; border: none; border-radius: 8px; background: transparent; color: #475569; font-size: 14px; line-height: 20px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px">Clear answer</button></sc-if>
+<sc-if value="{{showLockChip}}" hint-placeholder-val="{{ false }}"><span role="status" aria-live="polite" style="{{lockChipStyle}}"><sc-if value="{{isLocked}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></sc-if>{{lockChipText}}</span></sc-if>
 </main>
 
 <sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
@@ -373,6 +374,8 @@ class Component extends DCLogic {
     var isMarked = !!marked[cur], isFirst = cur === 0, isLast = cur === 24;
     var shown = st.draft !== null ? st.draft : ans[cur];
     var dirty = st.draft !== null && st.draft !== ans[cur];
+    var lockOn = (this.props.answerMode ?? "Final once saved") === "Final once saved";
+    var locked = lockOn && ans[cur] !== undefined;
 
     var segs = QS.map(function (q, i) {
       var c = marked[i] ? WARN : ans[i] !== undefined ? PRIMARY : "#E2E8F0";
@@ -402,9 +405,10 @@ class Component extends DCLogic {
       return {
         label: label,
         checked: on ? "true" : "false",
-        style: "width: 100%; min-height: 56px; padding: 14px 16px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 16px; line-height: 24px; font-weight: 500; color: #0F172A; border-radius: 12px; background: " + (on ? "#EFF6FF" : "#FFFFFF") + "; border: 1px solid " + (on ? PRIMARY : "#E2E8F0") + "; box-shadow: " + (on ? "0 0 0 1px " + PRIMARY : "0 1px 2px rgba(0,0,0,0.05)"),
-        ring: "flex: none; width: 20px; height: 20px; border-radius: 50%; box-sizing: border-box; " + (on ? "border: 6px solid " + PRIMARY + "; background: #FFFFFF" : "border: 1.5px solid #CBD5E1"),
-        pick: () => this.setState({ draft: i })
+        style: "width: 100%; min-height: 56px; padding: 14px 16px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 16px; line-height: 24px; font-weight: 500; color: #0F172A; border-radius: 12px; background: " + (on ? (locked ? "#F0FDF4" : "#EFF6FF") : (locked ? "#F8FAFC" : "#FFFFFF")) + "; border: 1px solid " + (on ? (locked ? "#16A34A" : PRIMARY) : "#E2E8F0") + "; box-shadow: " + (on ? "0 0 0 1px " + (locked ? "#16A34A" : PRIMARY) : locked ? "none" : "0 1px 2px rgba(0,0,0,0.05)"),
+        dis: locked,
+        ring: "flex: none; width: 20px; height: 20px; border-radius: 50%; box-sizing: border-box; " + (on ? "border: 6px solid " + (locked ? "#16A34A" : PRIMARY) + "; background: #FFFFFF" : "border: 1.5px solid #CBD5E1"),
+        pick: () => { if (!locked) this.setState({ draft: i }); }
       };
     });
 
@@ -436,7 +440,10 @@ class Component extends DCLogic {
       toggleTimer: () => this.setState({ timerHidden: !this.state.timerHidden }),
       progressStyle: "height: 4px; background: " + PRIMARY + "; width: " + (answeredCount / 25 * 100) + "%; transition: width 200ms ease",
       segs: segs, tiles: tiles, options: options,
-      canClear: shown !== undefined && shown !== null,
+      canClear: !locked && shown !== undefined && shown !== null,
+      showLockChip: lockOn && (locked || dirty), isLocked: locked,
+      lockChipText: locked ? "Saved · Locked" : "Not saved · locks on save",
+      lockChipStyle: "align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 8px; box-sizing: border-box; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; " + (locked ? "color: #166534; background: #F0FDF4; border: 1px solid #BBF7D0" : "color: #92400E; background: #FFFBEB; border: 1px solid #FDE68A"),
       clearResp: () => { var a = Object.assign({}, this.state.ans); delete a[cur]; var pd = Object.assign({}, this.state.pending || {}); delete pd[cur]; this.setState({ ans: a, draft: null, pending: pd }); },
       isMarked: isMarked, isFirst: isFirst,
       flagFill: isMarked ? "currentColor" : "none",
@@ -448,7 +455,7 @@ class Component extends DCLogic {
       next: () => {
         var saved = this.commit();
         var p = Object.assign({}, this.state.pending || {}); delete p[cur];
-        if (dirty) this.flash("Q" + (cur + 1) + " answered and saved", "", "save");
+        if (dirty) this.flash("Q" + (cur + 1) + (lockOn ? " saved and locked" : " answered and saved"), "", "save");
         if (isLast) this.setState({ ans: saved, pending: p, draft: null, sheet: "review" });
         else this.go(cur + 1, { ans: saved }, p);
       },

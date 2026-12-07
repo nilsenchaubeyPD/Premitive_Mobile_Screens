@@ -25,14 +25,19 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 .btn-p:hover:not(:disabled){background:#1D4ED8;border-color:#1D4ED8}
 .btn-p:disabled{background:#BFDBFE;border-color:#BFDBFE;color:#FFFFFF}
 .btn-red{background:#DC2626;border-color:#DC2626;color:#FFFFFF;box-shadow:inset 0 -1px 0 rgba(0,0,0,0.2),0 1px 0 rgba(0,0,0,0.08)}
-.btn-red:hover{background:#B91C1C}
+.btn-red:hover:not(:disabled){background:#B91C1C;border-color:#B91C1C;color:#FFFFFF}
 .btn-sm{height:36px;padding:0 14px}
 .ico{width:36px;height:36px;padding:0;border-radius:8px;border:1px solid #CBD5E1;background:#FFFFFF;color:#334155;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,0.08)}
 .opt{width:100%;min-height:56px;padding:14px 16px;box-sizing:border-box;display:flex;align-items:center;gap:14px;text-align:left;border-radius:12px;border:1px solid #E2E8F0;background:#FFFFFF;font-size:16px;line-height:24px;font-weight:400;color:#0F172A;transition:background-color .15s,border-color .15s}
 .opt:hover{border-color:#93C5FD}
 .opt.on{border:2px solid #2563EB;padding:13px 15px;background:#EFF6FF}
+.opt.lock{cursor:default;background:#F8FAFC;color:#475569}
+.opt.lock:hover{border-color:#E2E8F0}
+.opt.on.lock{background:#F0FDF4;border:2px solid #16A34A;color:#0F172A}
+.opt.on.lock:hover{border-color:#16A34A}
 .letter{flex:none;width:28px;height:28px;border-radius:8px;border:1px solid #CBD5E1;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:#475569;box-sizing:border-box}
 .opt.on .letter{background:#2563EB;border-color:#2563EB;color:#FFFFFF}
+.opt.on.lock .letter{background:#16A34A;border-color:#16A34A}
 .tile{position:relative;height:44px;border-radius:8px;padding:0;font-size:14px;font-weight:500;border:1px solid #CBD5E1;background:#FFFFFF;color:#334155}
 .tile.saved{background:#F0FDF4;border-color:#16A34A;color:#166534}
 .tile.marked{background:#FFFBEB;border-color:#F59E0B;color:#92400E}
@@ -78,8 +83,7 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 </div>
 </sc-if>
 </div>
-<div style="display: flex; align-items: center; justify-content: flex-end; gap: 16px">
-<span style="font-size: 14px; line-height: 20px; color: #475569">Saved <strong style="font-weight: 500; color: #0F172A">{{savedCount}}</strong> of 25</span>
+<div style="display: flex; align-items: center; justify-content: flex-end">
 <button class="btn btn-sm" onClick="{{openReview}}">Submit Section</button>
 </div>
 </div>
@@ -125,13 +129,13 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 </div>
 <div role="radiogroup" aria-label="Your answer" style="display: flex; flex-direction: column; gap: 12px">
 <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
-<button role="radio" aria-checked="{{o.checked}}" class="{{o.cls}}" onClick="{{o.pick}}"><span class="letter">{{o.letter}}</span><span style="flex: 1; min-width: 0">{{o.label}}</span></button>
+<button role="radio" aria-checked="{{o.checked}}" class="{{o.cls}}" disabled="{{o.dis}}" onClick="{{o.pick}}"><span class="letter">{{o.letter}}</span><span style="flex: 1; min-width: 0">{{o.label}}</span></button>
 </sc-for>
 </div>
 <div style="display: flex; align-items: center; gap: 16px; min-height: 28px">
 <sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button class="link" onClick="{{clearResp}}">Clear answer</button></sc-if>
 <div style="flex: 1"></div>
-<span class="{{statusCls}}" role="status" aria-live="polite"><sc-if value="{{statusSaved}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17L4 12"></path></svg></sc-if>{{statusText}}</span>
+<span class="{{statusCls}}" role="status" aria-live="polite"><sc-if value="{{statusSaved}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17L4 12"></path></svg></sc-if><sc-if value="{{statusLocked}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></sc-if>{{statusText}}</span>
 </div>
 </div>
 <div style="flex: none; margin: 0 -24px; padding: 24px 24px 0; border-top: 1px solid #E2E8F0">
@@ -217,16 +221,6 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 <div style="padding: 14px; border-radius: 12px; background: #FFFBEB; color: #92400E"><div style="font-size: 24px; line-height: 32px; font-weight: 600">{{cMarkedAll}}</div><div style="font-size: 14px; font-weight: 500">For review</div></div>
 <div style="padding: 14px; border-radius: 12px; background: #F1F5F9; color: #334155"><div style="font-size: 24px; line-height: 32px; font-weight: 600">{{cNa}}</div><div style="font-size: 14px; font-weight: 500">Not answered</div></div>
 </div>
-<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #334155">{{g.title}}</span>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<sc-for list="{{g.tiles}}" as="t" hint-placeholder-count="4">
-<button class="{{t.cls}}" style="width: 44px" aria-label="Go to question {{t.n}}" onClick="{{t.go}}">{{t.n}}</button>
-</sc-for>
-</div>
-</div>
-</sc-for>
 <div style="display: flex; gap: 12px; justify-content: flex-end">
 <button class="btn" onClick="{{closeModal}}">Go Back</button>
 <button class="btn btn-red" onClick="{{closeModal}}">Submit Section</button>
@@ -272,7 +266,7 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"sectionName":{"editor":"text","default":"Logical and Analytical Reasoning"},"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"sectionName":{"editor":"text","default":"Logical and Analytical Reasoning"},"answerMode":{"editor":"enum","options":["Final once saved","Can change"],"default":"Final once saved"},"$preview":{"width":1440,"height":900}}'>
 var QS = [
   "I stay calm when plans change at the last minute.",
   "I enjoy explaining ideas to people who are new to a topic.",
@@ -340,8 +334,11 @@ class Component extends DCLogic {
   renderVals() {
     var st = this.state, cur = st.cur, N = QS.length;
     var Q = typeof QS[cur] === "string" ? { q: QS[cur] } : QS[cur];
+    var lockOn = (this.props.answerMode ?? "Final once saved") === "Final once saved";
     var saved = st.ans[cur], shown = st.draft !== null ? st.draft : saved;
     var dirty = st.draft !== null && st.draft !== saved;
+    var locked = lockOn && saved !== undefined;
+    var saveMsg = lockOn ? " saved and locked" : " answered and saved";
     var isMarked = !!st.marked[cur], isLast = cur === N - 1;
     var mm = Math.floor(st.secs / 60), ss = st.secs % 60;
     var warn = st.secs <= 1200 && st.secs > 600, urgent = st.secs <= 600;
@@ -359,9 +356,8 @@ class Component extends DCLogic {
     };
     var inFilter = (i) => { var k = stateOf(i); return st.filter === "all" || (st.filter === "na" && (k === "na" || k === "marked")) || (st.filter === "mk" && (k === "marked" || k === "both")); };
     var tiles = []; for (var j = 0; j < N; j++) if (inFilter(j)) tiles.push(tileFor(j, true));
-    var group = (title, keys) => { var t = []; for (var g = 0; g < N; g++) if (keys.indexOf(stateOf(g)) >= 0) t.push(tileFor(g, false)); return { title: title + " (" + t.length + ")", tiles: t, has: t.length > 0 }; };
-    var options = (Q.options || SCALE).map((label, k) => ({ label: label, letter: LETTERS[k], checked: shown === k ? "true" : "false", cls: "opt" + (shown === k ? " on" : ""), pick: () => this.setState({ draft: k }) }));
-    var status = dirty ? ["Answer not saved yet", "chip chip-unsaved", false] : saved !== undefined ? ["Saved", "chip chip-saved", true] : ["Not answered", "chip chip-na", false];
+    var options = (Q.options || SCALE).map((label, k) => ({ label: label, letter: LETTERS[k], checked: shown === k ? "true" : "false", cls: "opt" + (shown === k ? " on" : "") + (locked ? " lock" : ""), dis: locked, pick: () => { if (!locked) this.setState({ draft: k }); } }));
+    var status = dirty ? [lockOn ? "Not saved · locks on save" : "Answer not saved yet", "chip chip-unsaved", false] : saved !== undefined ? [locked ? "Saved · Locked" : "Saved", "chip chip-saved", !locked] : ["Not answered", "chip chip-na", false];
     var segCls = (k) => "seg" + (st.filter === k ? " on" : "");
     var toastMark = !!st.toast && st.toast.kind === "mark";
     return {
@@ -369,8 +365,8 @@ class Component extends DCLogic {
       qNum: cur + 1, qCount: (cur + 1) + " of 25", question: Q.q,
       hasCode: !!Q.code, codeLang: Q.lang || "Code", codeLines: (Q.code || []).map((t, n) => ({ n: n + 1, t: t })),
       hasImage: !!Q.image, imageAlt: Q.alt || "", zoomed: !!st.zoom, toggleZoom: () => this.setState({ zoom: !this.state.zoom }),
-      options: options, statusText: status[0], statusCls: status[1], statusSaved: status[2], statusUnsaved: dirty,
-      canClear: shown !== undefined && shown !== null,
+      options: options, statusText: status[0], statusCls: status[1], statusSaved: status[2], statusLocked: locked, statusUnsaved: dirty,
+      canClear: !locked && shown !== undefined && shown !== null,
       clearResp: () => { var a = Object.assign({}, this.state.ans); delete a[cur]; var p = Object.assign({}, this.state.pending); delete p[cur]; this.setState({ ans: a, draft: null, pending: p }); },
       timeText: (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss,
       timerIcon: urgent ? "#DC2626" : warn ? "#D97706" : "#16A34A",
@@ -388,7 +384,7 @@ class Component extends DCLogic {
       prev: () => this.go(cur - 1),
       next: () => {
         if (dirty) {
-          var sv = this.save(); this.flash("Q" + (cur + 1) + " answered and saved", "save");
+          var sv = this.save(); this.flash("Q" + (cur + 1) + saveMsg, "save");
           if (isLast) this.setState(Object.assign(sv, { draft: null, modal: "review" })); else this.goNow(cur + 1, sv);
         } else if (isLast) this.setState({ modal: "review" }); else this.go(cur + 1);
       },
@@ -402,9 +398,8 @@ class Component extends DCLogic {
       pickLetter: st.draft !== null ? LETTERS[st.draft] : "", pickText: st.draft !== null ? (Q.options || SCALE)[st.draft] : "", leaveCopy: "You picked an answer for Q" + (cur + 1) + " but haven\u2019t saved it. If you move on now, this answer won\u2019t be recorded.", leaveLabel: "Move to Q" + ((st.leaveTo === null ? cur : st.leaveTo) + 1) + " without saving", saveLabel: "Save & move to Q" + ((st.leaveTo === null ? cur : st.leaveTo) + 1), pickLabel: "Your answer for Q" + (cur + 1),
       showModal: !!st.modal, showLeave: st.modal === "leave", showReview: st.modal === "review", showInfo: st.modal === "info",
       leaveAnyway: () => this.goNow(this.state.leaveTo),
-      saveAndGo: () => { var sv = this.save(); this.flash("Q" + (cur + 1) + " answered and saved", "save"); this.goNow(this.state.leaveTo, sv); },
-      openReview: () => this.setState({ modal: "review" }), openInfo: () => this.setState({ modal: "info" }), closeModal: () => this.setState({ modal: null, leaveTo: null }),
-      groups: [group("Not answered", ["na"]), group("Marked for review", ["marked", "both"])].filter((g) => g.has)
+      saveAndGo: () => { var sv = this.save(); this.flash("Q" + (cur + 1) + saveMsg, "save"); this.goNow(this.state.leaveTo, sv); },
+      openReview: () => this.setState({ modal: "review" }), openInfo: () => this.setState({ modal: "info" }), closeModal: () => this.setState({ modal: null, leaveTo: null })
     };
   }
 }
