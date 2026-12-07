@@ -152,7 +152,7 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 </div>
 </section>
 
-<aside class="card nofit" style="flex: none; width: 336px; overflow-y: auto; min-height: 0; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<aside class="card nofit" style="flex: none; width: 336px; overflow-y: auto; min-height: 0; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; align-items: center; gap: 8px">
 <span style="font-size: 18px; line-height: 28px; font-weight: 500">All Questions</span>
 <span style="height: 24px; min-width: 24px; padding: 0 8px; border-radius: 999px; background: #F1F5F9; color: #334155; font-size: 14px; line-height: 24px; font-weight: 500; text-align: center; box-sizing: border-box">25</span>
@@ -168,13 +168,14 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 </sc-for>
 </div>
 <sc-if value="{{tilesEmpty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #475569">Nothing here yet.</p></sc-if>
-<div style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 1px solid #E2E8F0; font-size: 14px; line-height: 20px; color: #475569">
+<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid #E2E8F0; font-size: 14px; line-height: 20px; color: #475569">
 <div style="display: flex; align-items: center; gap: 10px"><span style="width: 24px; height: 24px; border-radius: 6px; background: #EFF6FF; border: 2px solid #2563EB; box-sizing: border-box"></span><span style="flex: 1">Current question</span></div>
 <div style="display: flex; align-items: center; gap: 10px"><span style="width: 24px; height: 24px; border-radius: 6px; background: #F0FDF4; border: 1px solid #16A34A; box-sizing: border-box"></span><span style="flex: 1">Answered</span><span style="color: #0F172A; font-weight: 500">{{cSaved}}</span></div>
 <div style="display: flex; align-items: center; gap: 10px"><span style="position: relative; width: 24px; height: 24px; border-radius: 6px; background: #F0FDF4; border: 1px solid #16A34A; box-sizing: border-box"><span style="position: absolute; top: -6px; right: -6px; width: 16px; height: 16px; border-radius: 50%; background: #F59E0B; border: 1.5px solid #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></span></span><span style="flex: 1">Answered &amp; Marked</span><span style="color: #0F172A; font-weight: 500">{{cBoth}}</span></div>
 <div style="display: flex; align-items: center; gap: 10px"><span style="width: 24px; height: 24px; border-radius: 6px; background: #FFFBEB; border: 1px solid #F59E0B; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="#D97706" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></span><span style="flex: 1">Marked for review</span><span style="color: #0F172A; font-weight: 500">{{cMarked}}</span></div>
 <div style="display: flex; align-items: center; gap: 10px"><span style="width: 24px; height: 24px; border-radius: 6px; background: #FFFFFF; border: 1px solid #CBD5E1; box-sizing: border-box"></span><span style="flex: 1">Not answered</span><span style="color: #0F172A; font-weight: 500">{{cNa}}</span></div>
 </div>
+<p style="margin: 0; flex: none; font-size: 14px; line-height: 20px; color: #475569">Answered &amp; marked questions are evaluated.</p>
 </aside>
 </main>
 <footer style="flex: none; background: #FFFFFF; border-top: 1px solid #E2E8F0">
