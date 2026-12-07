@@ -73,7 +73,7 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 <div style="position: relative">
 <button onClick="{{tapTimer}}" aria-label="Time left {{timeText}}" style="{{timerStyle}}">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{timerIcon}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9V13L14.5 15.5M10 2H14M12 2V5"></path></svg>
-<span style="font-size: 20px; line-height: 28px; font-weight: 500; min-width: 58px">{{timeText}}</span><sc-if value="{{autoShown}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; line-height: 20px; font-weight: 400; color: #64748B">Auto-submit</span></sc-if>
+<sc-if value="{{autoShown}}" hint-placeholder-val="{{ true }}"><span style="font-size: 16px; line-height: 24px; font-weight: 500">Auto-submit in</span></sc-if><span style="font-size: 20px; line-height: 28px; font-weight: 500; min-width: 58px">{{timeText}}</span>
 </button>
 <sc-if value="{{showNudge}}" hint-placeholder-val="{{ false }}">
 <div role="status" style="position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); z-index: 30; width: 280px; padding: 10px 6px 10px 12px; border-radius: 8px; background: #0F172A; color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 500; box-shadow: 0 4px 6px -2px rgba(0,0,0,0.05), 0 10px 15px -3px rgba(0,0,0,0.1); display: flex; align-items: flex-start; gap: 4px; animation: fade .2s">

@@ -40,12 +40,12 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </nav>
 
 <header style="padding: 16px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid #E2E8F0">
-<div style="display: flex; align-items: center; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; row-gap: 10px; align-items: center; gap: 8px">
 <button onClick="{{openMap}}" aria-label="All questions" title="All questions" style="flex: none; width: 36px; height: 36px; padding: 0; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; display: flex; align-items: center; justify-content: center; box-sizing: border-box; box-shadow: 0 1px 2px rgba(0,0,0,0.08)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM13 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM20 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM20 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM20 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg></button>
-<div style="position: relative; flex: none">
+<div style="{{timerWrapStyle}}">
 <button onClick="{{tapTimer}}" aria-label="Time left {{timeText}}" style="{{timerStyle}}">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{timerIcon}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9.5V13.5L14.5 15M12 5C7.30558 5 3.5 8.80558 3.5 13.5C3.5 18.1944 7.30558 22 12 22C16.6944 22 20.5 18.1944 20.5 13.5C20.5 8.80558 16.6944 5 12 5ZM12 5V2M10 2H14M20.329 5.59204L18.829 4.09204L19.579 4.84204M3.67102 5.59204L5.17102 4.09204L4.42102 4.84204"></path></svg>
-<div style="display: flex; flex-direction: column; align-items: flex-start; text-align: left"><sc-if value="{{autoShown}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; line-height: 20px; font-weight: 400; color: #64748B">Auto-submit</span></sc-if><sc-if value="{{timerShown}}" hint-placeholder-val="{{ true }}"><span role="timer" aria-label="Time left {{timeText}}" style="font-size: 16px; line-height: 24px; font-weight: 500; min-width: 46px">{{timeText}}</span></sc-if></div>
+<sc-if value="{{autoShown}}" hint-placeholder-val="{{ true }}"><span style="font-size: 16px; line-height: 24px; font-weight: 500">Auto-submit in</span></sc-if><sc-if value="{{timerShown}}" hint-placeholder-val="{{ true }}"><span role="timer" aria-label="Time left {{timeText}}" style="font-size: 16px; line-height: 24px; font-weight: 500; min-width: 46px">{{timeText}}</span></sc-if>
 
 </button>
 <sc-if value="{{showNudge}}" hint-placeholder-val="{{ false }}">
@@ -360,13 +360,13 @@ class Component extends DCLogic {
       markedCount: markedCount,
       unansweredCount: 25 - answeredCount,
       timeText: (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss,
-      timerStyle: "flex: none; display: flex; align-items: center; gap: 8px; height: " + (st.secs <= 300 ? 48 : 36) + "px; padding: 0 12px 0 10px; border-radius: 8px; box-sizing: border-box; font-family: inherit; cursor: pointer; font-variant-numeric: tabular-nums; white-space: nowrap; " + "background: #F1F5F9; color: #0F172A; border: none",
+      timerStyle: "flex: none; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px 0 10px; border-radius: 8px; box-sizing: border-box; font-family: inherit; cursor: pointer; font-variant-numeric: tabular-nums; white-space: nowrap; " + "background: #F1F5F9; color: #0F172A; border: none",
       timerIcon: urgent ? "#DC2626" : warn ? "#D97706" : "#16A34A",
       showNudge: !!st.nudge,
       nudgeText: st.nudge || "",
       closeNudge: () => { clearTimeout(this.nt); this.setState({ nudge: null }); },
       tapTimer: () => {},
-      timerShown: true, autoShown: st.secs <= 300,
+      timerShown: true, autoShown: st.secs <= 300, timerWrapStyle: st.secs <= 300 ? "position: relative; order: 3; flex: 1 0 100%; display: flex" : "position: relative; flex: none",
       timerHidden: !!st.timerHidden && !warn,
       timerToggleLabel: (st.timerHidden && !warn) ? "Show timer" : "Hide timer",
       toggleTimer: () => this.setState({ timerHidden: !this.state.timerHidden }),
