@@ -40,12 +40,12 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </nav>
 
 <header style="padding: 16px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid #E2E8F0">
-<div style="display: flex; align-items: center; gap: 16px">
+<div style="display: flex; align-items: center; gap: 8px">
 <button onClick="{{openMap}}" aria-label="All questions" title="All questions" style="flex: none; width: 36px; height: 36px; padding: 0; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; display: flex; align-items: center; justify-content: center; box-sizing: border-box; box-shadow: 0 1px 2px rgba(0,0,0,0.08)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM13 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM20 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM20 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM20 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg></button>
 <div style="position: relative; flex: none">
 <button onClick="{{tapTimer}}" aria-label="Time left {{timeText}}" style="{{timerStyle}}">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{timerIcon}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9.5V13.5L14.5 15M12 5C7.30558 5 3.5 8.80558 3.5 13.5C3.5 18.1944 7.30558 22 12 22C16.6944 22 20.5 18.1944 20.5 13.5C20.5 8.80558 16.6944 5 12 5ZM12 5V2M10 2H14M20.329 5.59204L18.829 4.09204L19.579 4.84204M3.67102 5.59204L5.17102 4.09204L4.42102 4.84204"></path></svg>
-<sc-if value="{{timerShown}}" hint-placeholder-val="{{ true }}"><span role="timer" aria-label="Time left {{timeText}}" style="font-size: 16px; line-height: 24px; font-weight: 500; min-width: 46px">{{timeText}}</span></sc-if>
+<div style="display: flex; flex-direction: column; align-items: flex-start; text-align: left"><sc-if value="{{autoShown}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; line-height: 20px; font-weight: 400; color: #64748B">Auto-submit</span></sc-if><sc-if value="{{timerShown}}" hint-placeholder-val="{{ true }}"><span role="timer" aria-label="Time left {{timeText}}" style="font-size: 16px; line-height: 24px; font-weight: 500; min-width: 46px">{{timeText}}</span></sc-if></div>
 
 </button>
 <sc-if value="{{showNudge}}" hint-placeholder-val="{{ false }}">
@@ -57,7 +57,7 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </sc-if>
 </div>
 <div style="flex: 1"></div>
-<button onClick="{{openReview}}" style="height: 36px; padding: 0 10px 0 8px; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 500; box-sizing: border-box; box-shadow: 0 1px 2px rgba(0,0,0,0.08); padding: 0 10px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155">Submit Section</button>
+<button onClick="{{openReview}}" style="flex: none; white-space: nowrap; height: 36px; padding: 0 10px 0 8px; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 500; box-sizing: border-box; box-shadow: 0 1px 2px rgba(0,0,0,0.08); padding: 0 10px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155">Submit Section</button>
 </div>
 </header>
 
@@ -251,12 +251,12 @@ var QS = [
 ];
 var SCALE = ["Totally disagree", "Somewhat disagree", "Somewhat agree", "Totally agree"];
 var PRIMARY = "#2563EB", WARN = "#F59E0B";
-var NUDGES = { 1200: "20 min left. You're on track, keep going!", 600: "10 min left. Time to check your marked questions.", 300: "5 min left. Save your answers now.", 60: "1 min left. Final check, then submit." };
+var NUDGES = {};
 
 class Component extends DCLogic {
   constructor() {
     super(...arguments);
-    this.state = { cur: 3, ans: { 0: 2, 1: 1, 2: 3 }, marked: { 1: true, 6: true }, secs: 300, nudge: "Your section auto-submits when time ends.", sheet: null, toast: false, draft: null, pending: {}, timerHidden: false };
+    this.state = { cur: 3, ans: { 0: 2, 1: 1, 2: 3 }, marked: { 1: true, 6: true }, secs: 300, nudge: null, sheet: null, toast: false, draft: null, pending: {}, timerHidden: false };
   }
   componentDidMount() {
     this.timer = setInterval(() => {
@@ -360,13 +360,13 @@ class Component extends DCLogic {
       markedCount: markedCount,
       unansweredCount: 25 - answeredCount,
       timeText: (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss,
-      timerStyle: "flex: none; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px 0 10px; border-radius: 8px; box-sizing: border-box; font-family: inherit; cursor: pointer; font-variant-numeric: tabular-nums; white-space: nowrap; " + (st.secs <= 300 ? "background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA" : "background: #F1F5F9; color: #0F172A; border: none"),
+      timerStyle: "flex: none; display: flex; align-items: center; gap: 8px; height: " + (st.secs <= 300 ? 48 : 36) + "px; padding: 0 12px 0 10px; border-radius: 8px; box-sizing: border-box; font-family: inherit; cursor: pointer; font-variant-numeric: tabular-nums; white-space: nowrap; " + "background: #F1F5F9; color: #0F172A; border: none",
       timerIcon: urgent ? "#DC2626" : warn ? "#D97706" : "#16A34A",
       showNudge: !!st.nudge,
       nudgeText: st.nudge || "",
       closeNudge: () => { clearTimeout(this.nt); this.setState({ nudge: null }); },
-      tapTimer: () => this.state.nudge ? this.setState({ nudge: null }) : this.setState({ nudge: "Your section auto-submits when time ends." }),
-      timerShown: true,
+      tapTimer: () => {},
+      timerShown: true, autoShown: st.secs <= 300,
       timerHidden: !!st.timerHidden && !warn,
       timerToggleLabel: (st.timerHidden && !warn) ? "Show timer" : "Hide timer",
       toggleTimer: () => this.setState({ timerHidden: !this.state.timerHidden }),
