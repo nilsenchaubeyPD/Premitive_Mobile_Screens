@@ -115,13 +115,11 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <button onClick="{{prev}}" disabled="{{isFirst}}" aria-label="Previous question" style="{{prevStyle}}">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18L9 12L15 6"></path></svg>
 </button>
-<button onClick="{{toggleMark}}" disabled="{{markDisabled}}" aria-pressed="{{isMarked}}" style="{{markStyle}}">
-<svg class="mark-ico" width="20" height="20" viewBox="0 0 24 24" fill="{{flagFill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg>
-{{markLabel}}
+<button onClick="{{toggleMark}}" disabled="{{markDisabled}}" aria-pressed="{{isMarked}}" aria-label="{{markLabel}}" title="{{markLabel}}" style="{{markStyle}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="{{flagFill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg>
 </button>
-<button onClick="{{next}}" style="flex: 1; min-width: 0; white-space: nowrap; height: 44px; border: none; border-radius: 8px; background: #2563EB; color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 12px; box-shadow: inset 0 -1px 0 rgba(0,0,0,0.2), 0 1px 0 rgba(0,0,0,0.08)">
-<span style="flex: none; display: block">{{nextLabel}}</span>
-</button>
+<button onClick="{{doSave}}" disabled="{{saveDisabled}}" style="{{saveStyle}}">Save</button>
+<button onClick="{{goNext}}" aria-label="{{goNextLabel}}" title="{{goNextLabel}}" style="{{nextIconStyle}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18L15 12L9 6"></path></svg></button>
 </footer>
 
 <sc-if value="{{zoomed}}" hint-placeholder-val="{{ false }}">
@@ -399,7 +397,7 @@ class Component extends DCLogic {
       flagFill: isMarked ? "currentColor" : "none",
       prevStyle: "flex: none; width: 44px; height: 44px; padding: 0; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.08); color: " + (isFirst ? "#CBD5E1" : "#334155"),
       markLabel: isMarked ? "Marked for Review" : "Mark for Review",
-      markStyle: "flex: 1; min-width: 0; justify-content: center; height: 44px; padding: 0 10px; white-space: nowrap; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,0.08); background: " + (isMarked ? "#FFFBEB" : "#FFFFFF") + "; color: " + (isMarked ? "#92400E" : "#334155") + "; border: 1px solid " + (isMarked ? "#FCD34D" : locked ? "#E2E8F0" : "#CBD5E1") + (locked && !isMarked ? "; color: #94A3B8; box-shadow: none" : ""),
+      markStyle: "flex: none; width: 44px; justify-content: center; height: 44px; padding: 0; white-space: nowrap; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,0.08); background: " + (isMarked ? "#FFFBEB" : "#FFFFFF") + "; color: " + (isMarked ? "#92400E" : "#334155") + "; border: 1px solid " + (isMarked ? "#FCD34D" : locked ? "#E2E8F0" : "#CBD5E1") + (locked && !isMarked ? "; color: #94A3B8; box-shadow: none" : ""),
       nextLabel: isLast ? (dirty ? "Save & Review" : "Review") : (dirty ? "Save & Next" : "Next"),
       prev: () => this.go(cur - 1),
       next: () => {
@@ -425,6 +423,12 @@ class Component extends DCLogic {
       cBoth: Object.keys(ans).filter(function (k) { return marked[k]; }).length,
       cMarked: Object.keys(marked).filter(function (k) { return marked[k] && ans[k] === undefined; }).length,
       cNa: 25 - Object.keys(ans).length - Object.keys(marked).filter(function (k) { return marked[k] && ans[k] === undefined; }).length,
+      saveDisabled: !dirty,
+      saveStyle: "flex: 1; min-width: 0; height: 44px; border-radius: 8px; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 500; " + (dirty ? "border: 1px solid #2563EB; background: #2563EB; color: #FFFFFF; box-shadow: inset 0 -1px 0 rgba(0,0,0,0.2), 0 1px 0 rgba(0,0,0,0.08)" : "border: 1px solid #BFDBFE; background: #BFDBFE; color: #FFFFFF"),
+      doSave: () => { var a = this.commit(), p = Object.assign({}, this.state.pending || {}); delete p[cur]; this.setState({ ans: a, draft: null, pending: p }); },
+      goNextLabel: isLast ? "Review" : "Next question",
+      goNext: () => { if (isLast) this.setState({ sheet: "review" }); else this.go(cur + 1); },
+      nextIconStyle: "flex: none; width: 44px; height: 44px; padding: 0; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.08); color: #334155",
       closeAll: () => this.setState({ sheet: null }),
       showLeave: st.sheet === "leave",
       leaveAnyway: () => { var p = Object.assign({}, this.state.pending || {}); delete p[cur]; this.go(this.state.leaveTo, null, p); },
