@@ -412,9 +412,7 @@ class Component extends DCLogic {
       },
       toggleMark: () => {
         var m = Object.assign({}, this.state.marked); m[cur] = !m[cur];
-        if (!m[cur] || isLast) { this.setState({ marked: m }); return; }
-        if (dirty) this.setState({ marked: m, sheet: "leave", leaveTo: cur + 1 });
-        else this.go(cur + 1, { marked: m });
+        this.setState({ marked: m });
       },
       openMap: () => this.setState({ sheet: "map" }),
       openInfo: () => this.setState({ sheet: "info" }),
