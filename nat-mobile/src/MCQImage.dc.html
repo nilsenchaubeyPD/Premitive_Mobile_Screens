@@ -110,12 +110,6 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <sc-if value="{{showLockChip}}" hint-placeholder-val="{{ false }}"><span role="status" aria-live="polite" style="{{lockChipStyle}}"><sc-if value="{{isLocked}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></sc-if>{{lockChipText}}</span></sc-if>
 </main>
 
-<sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
-<div role="status" style="position: absolute; left: 50%; bottom: 88px; z-index: 20; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E2E8F0; color: #0F172A; box-shadow: 0 4px 6px -2px rgba(0,0,0,0.05), 0 10px 15px -3px rgba(0,0,0,0.1); white-space: nowrap; animation: snackUp .3s cubic-bezier(.2,.8,.2,1)">
-<span style="{{toastIconStyle}}"><sc-if value="{{toastIsMark}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></sc-if><sc-if value="{{toastIsSave}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17L4 12"></path></svg></sc-if></span>
-<span style="font-size: 14px; line-height: 20px; font-weight: 500">{{toastTitle}}</span>
-</div>
-</sc-if>
 
 <footer style="padding: 16px; display: flex; gap: 16px; border-top: 1px solid #E2E8F0; background: #FFFFFF">
 <button onClick="{{prev}}" disabled="{{isFirst}}" aria-label="Previous question" style="{{prevStyle}}">

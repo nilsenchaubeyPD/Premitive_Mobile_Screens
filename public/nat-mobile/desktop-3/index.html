@@ -179,12 +179,6 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 </aside>
 </main>
 
-<sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
-<div role="status" style="position: fixed; left: 50%; bottom: 100px; z-index: 40; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 8px 16px 8px 8px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E2E8F0; color: #0F172A; box-shadow: 0 4px 6px -2px rgba(0,0,0,0.05), 0 10px 15px -3px rgba(0,0,0,0.1); white-space: nowrap; animation: snackUp .3s cubic-bezier(.2,.8,.2,1)">
-<span style="{{toastIconStyle}}"><sc-if value="{{toastIsMark}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></sc-if><sc-if value="{{toastIsSave}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17L4 12"></path></svg></sc-if></span>
-<span style="font-size: 14px; line-height: 20px; font-weight: 500">{{toastTitle}}</span>
-</div>
-</sc-if>
 
 <sc-if value="{{showModal}}" hint-placeholder-val="{{ false }}">
 <div style="position: fixed; inset: 0; z-index: 50; background: rgba(15,23,42,0.5); display: flex; align-items: center; justify-content: center; padding: 24px; animation: fade .18s">

@@ -113,16 +113,14 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <sc-if value="{{showLockChip}}" hint-placeholder-val="{{ false }}"><span role="status" aria-live="polite" style="{{lockChipStyle}}"><sc-if value="{{isLocked}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></sc-if>{{lockChipText}}</span></sc-if>
 </main>
 
-<sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
-<div role="status" style="position: absolute; left: 50%; bottom: 88px; z-index: 20; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E2E8F0; color: #0F172A; box-shadow: 0 4px 6px -2px rgba(0,0,0,0.05), 0 10px 15px -3px rgba(0,0,0,0.1); white-space: nowrap; animation: snackUp .3s cubic-bezier(.2,.8,.2,1)">
-<span style="{{toastIconStyle}}"><sc-if value="{{toastIsMark}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></sc-if><sc-if value="{{toastIsSave}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17L4 12"></path></svg></sc-if></span>
-<span style="font-size: 14px; line-height: 20px; font-weight: 500">{{toastTitle}}</span>
-</div>
-</sc-if>
 
 <footer style="padding: 16px; display: flex; gap: 16px; border-top: 1px solid #E2E8F0; background: #FFFFFF">
 <button onClick="{{prev}}" disabled="{{isFirst}}" aria-label="Previous question" style="{{prevStyle}}">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18L9 12L15 6"></path></svg>
+</button>
+<button onClick="{{toggleMark}}" disabled="{{markDisabled}}" aria-pressed="{{isMarked}}" style="{{markStyle}}">
+<svg class="mark-ico" width="20" height="20" viewBox="0 0 24 24" fill="{{flagFill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg>
+{{markLabel}}
 </button>
 <button onClick="{{next}}" style="flex: 1; min-width: 0; white-space: nowrap; height: 44px; border: none; border-radius: 8px; background: #2563EB; color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 12px; box-shadow: inset 0 -1px 0 rgba(0,0,0,0.2), 0 1px 0 rgba(0,0,0,0.08)">
 <span style="flex: none; display: block">{{nextLabel}}</span>
@@ -166,6 +164,8 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; font-size: 14px; line-height: 20px; color: #475569">
 <span style="display: flex; align-items: center; gap: 8px"><span style="width: 24px; height: 24px; border-radius: 6px; box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #EFF6FF; border: 2px solid #2563EB"></span>Current</span>
 <span style="display: flex; align-items: center; gap: 8px"><span style="width: 24px; height: 24px; border-radius: 6px; box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #F0FDF4; border: 1px solid #16A34A"></span>Saved</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 24px; height: 24px; border-radius: 6px; box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #FFFBEB; border: 1px solid #F59E0B"><svg width="16" height="16" viewBox="0 0 24 24" fill="#D97706" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></span>Marked for review</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 24px; height: 24px; border-radius: 6px; box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #F0FDF4; border: 1px solid #16A34A"><span style="position: absolute; top: -6px; right: -6px; width: 16px; height: 16px; border-radius: 50%; background: #F59E0B; border: 1.5px solid #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15C4 15 5 14 8 14C11 14 13 16 16 16C19 16 20 15 20 15V3C20 3 19 4 16 4C13 4 11 2 8 2C5 2 4 3 4 3L4 22"></path></svg></span></span>Saved &amp; marked</span>
 <span style="display: flex; align-items: center; gap: 8px"><span style="width: 24px; height: 24px; border-radius: 6px; box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid #CBD5E1"></span>Not answered</span>
 </div>
 <div style="border-top: 1px solid #E2E8F0; margin: 0 -20px"></div>
@@ -212,6 +212,7 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </div>
 <div style="display: flex; border: 1px solid #E2E8F0; border-radius: 12px">
 <div style="flex: 1; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 20px; line-height: 28px; font-weight: 500">{{answeredCount}}</span><span style="font-size: 14px; line-height: 20px; color: #475569">Saved</span></div>
+<div style="flex: 1; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid #E2E8F0"><span style="font-size: 20px; line-height: 28px; font-weight: 500">{{markedCount}}</span><span style="font-size: 14px; line-height: 20px; color: #475569">For review</span></div>
 <div style="flex: 1; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid #E2E8F0"><span style="font-size: 20px; line-height: 28px; font-weight: 500">{{unansweredCount}}</span><span style="font-size: 14px; line-height: 20px; color: #475569">Not answered</span></div>
 </div>
 <div style="display: flex; gap: 16px">
@@ -317,7 +318,7 @@ var NUDGES = { 1200: "20 min left. You're on track, keep going!", 600: "10 min l
 class Component extends DCLogic {
   constructor() {
     super(...arguments);
-    this.state = { cur: 3, ans: { 0: 2, 1: 1, 2: 3 }, marked: {}, secs: 1208, nudge: null, sheet: null, toast: false, draft: null, pending: {}, timerHidden: false };
+    this.state = { cur: 3, ans: { 0: 2, 1: 1, 2: 3 }, marked: { 6: true, 9: true }, secs: 1208, nudge: null, sheet: null, toast: false, draft: null, pending: {}, timerHidden: false };
   }
   componentDidMount() {
     this.timer = setInterval(() => {
@@ -434,7 +435,7 @@ class Component extends DCLogic {
       progressStyle: "height: 4px; background: " + PRIMARY + "; width: " + (answeredCount / 25 * 100) + "%; transition: width 200ms ease",
       segs: segs, tiles: tiles, options: options,
       canClear: !locked && shown !== undefined && shown !== null,
-      showLockChip: lockOn && (locked || dirty), isLocked: locked,
+      showLockChip: lockOn && (locked || dirty), isLocked: locked, markDisabled: locked,
       lockChipText: locked ? "Saved" : "Not saved",
       lockChipStyle: "align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0; box-sizing: border-box; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; background: transparent; " + (locked ? "color: #166534" : "color: #92400E"),
       clearResp: () => { var a = Object.assign({}, this.state.ans); delete a[cur]; var pd = Object.assign({}, this.state.pending || {}); delete pd[cur]; this.setState({ ans: a, draft: null, pending: pd }); },
@@ -442,7 +443,7 @@ class Component extends DCLogic {
       flagFill: isMarked ? "currentColor" : "none",
       prevStyle: "margin-right: 8px; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.08); color: " + (isFirst ? "#CBD5E1" : "#334155"),
       markLabel: isMarked ? "Marked for Review" : "Mark for Review",
-      markStyle: "flex: none; height: 44px; padding: 0 12px 0 10px; white-space: nowrap; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,0.08); background: " + (isMarked ? "#FFFBEB" : "#FFFFFF") + "; color: " + (isMarked ? "#92400E" : "#334155") + "; border: 1px solid " + (isMarked ? "#FCD34D" : "#CBD5E1"),
+      markStyle: "flex: none; height: 44px; padding: 0 12px 0 10px; white-space: nowrap; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,0.08); background: " + (isMarked ? "#FFFBEB" : "#FFFFFF") + "; color: " + (isMarked ? "#92400E" : "#334155") + "; border: 1px solid " + (isMarked ? "#FCD34D" : locked ? "#E2E8F0" : "#CBD5E1") + (locked && !isMarked ? "; color: #94A3B8; box-shadow: none" : ""),
       nextLabel: isLast ? (dirty ? "Save & Review" : "Review") : (dirty ? "Save & Next" : "Next"),
       prev: () => this.go(cur - 1),
       next: () => {
