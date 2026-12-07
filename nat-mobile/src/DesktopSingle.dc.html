@@ -383,7 +383,7 @@ class Component extends DCLogic {
       },
       showToast: !!st.toast, toastTitle: st.toast ? st.toast.title : "", toastIsMark: toastMark, toastIsSave: !!st.toast && !toastMark,
       toastIconStyle: "flex: none; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: " + (toastMark ? "#F59E0B" : "#16A34A"),
-      pickLetter: st.draft !== null ? LETTERS[st.draft] : "", pickText: st.draft !== null ? (Q.options || SCALE)[st.draft] : "", leaveCopy: "You haven\u2019t saved your answer yet. If you leave now, it won\u2019t be recorded.", leaveLabel: "Leave without saving", saveLabel: "Save & continue", pickLabel: "Your answer for Q" + (cur + 1),
+      pickLetter: st.draft !== null ? LETTERS[st.draft] : "", pickText: st.draft !== null ? (Q.options || SCALE)[st.draft] : "", leaveCopy: "You haven\u2019t saved your answer yet. If you leave now, it won\u2019t be recorded.", leaveLabel: "Leave Without Saving", saveLabel: "Save & Continue", pickLabel: "Your answer for Q" + (cur + 1),
       showModal: !!st.modal, showLeave: st.modal === "leave", showReview: st.modal === "review", showInfo: st.modal === "info",
       leaveAnyway: () => this.goNow(this.state.leaveTo),
       saveAndGo: () => { var sv = this.save(); this.flash("Q" + (cur + 1) + saveMsg, "save"); this.goNow(this.state.leaveTo, sv); },

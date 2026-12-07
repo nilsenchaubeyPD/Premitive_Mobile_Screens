@@ -111,7 +111,7 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </main>
 
 
-<footer style="padding: 16px; display: flex; gap: 16px; border-top: 1px solid #E2E8F0; background: #FFFFFF">
+<footer style="padding: 16px; display: flex; gap: 8px; border-top: 1px solid #E2E8F0; background: #FFFFFF">
 <button onClick="{{prev}}" disabled="{{isFirst}}" aria-label="Previous question" style="{{prevStyle}}">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18L9 12L15 6"></path></svg>
 </button>
@@ -185,8 +185,8 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <span id="lv-d" style="font-size: 16px; line-height: 24px; color: #475569">You haven’t saved your answer yet. If you leave now, it won’t be recorded.</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px">
-<button onClick="{{saveAndGo}}" style="height: 40px; border: 1px solid #2563EB; border-radius: 8px; background: #2563EB; color: #FFFFFF; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500">Save &amp; continue</button>
-<button onClick="{{leaveAnyway}}" style="height: 40px; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF; color: #334155; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500">Leave without saving</button>
+<button onClick="{{saveAndGo}}" style="height: 40px; border: 1px solid #2563EB; border-radius: 8px; background: #2563EB; color: #FFFFFF; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500">Save &amp; Continue</button>
+<button onClick="{{leaveAnyway}}" style="height: 40px; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF; color: #334155; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500">Leave Without Saving</button>
 </div>
 </div>
 </div>
@@ -397,9 +397,9 @@ class Component extends DCLogic {
       clearResp: () => { var pd = Object.assign({}, this.state.pending || {}); delete pd[cur]; this.setState({ draft: null, pending: pd }); },
       isMarked: isMarked, isFirst: isFirst,
       flagFill: isMarked ? "currentColor" : "none",
-      prevStyle: "margin-right: 8px; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.08); color: " + (isFirst ? "#CBD5E1" : "#334155"),
+      prevStyle: "flex: none; width: 44px; height: 44px; padding: 0; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.08); color: " + (isFirst ? "#CBD5E1" : "#334155"),
       markLabel: isMarked ? "Marked for Review" : "Mark for Review",
-      markStyle: "flex: none; height: 44px; padding: 0 12px 0 10px; white-space: nowrap; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,0.08); background: " + (isMarked ? "#FFFBEB" : "#FFFFFF") + "; color: " + (isMarked ? "#92400E" : "#334155") + "; border: 1px solid " + (isMarked ? "#FCD34D" : locked ? "#E2E8F0" : "#CBD5E1") + (locked && !isMarked ? "; color: #94A3B8; box-shadow: none" : ""),
+      markStyle: "flex: 1; min-width: 0; justify-content: center; height: 44px; padding: 0 10px; white-space: nowrap; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,0.08); background: " + (isMarked ? "#FFFBEB" : "#FFFFFF") + "; color: " + (isMarked ? "#92400E" : "#334155") + "; border: 1px solid " + (isMarked ? "#FCD34D" : locked ? "#E2E8F0" : "#CBD5E1") + (locked && !isMarked ? "; color: #94A3B8; box-shadow: none" : ""),
       nextLabel: isLast ? (dirty ? "Save & Review" : "Review") : (dirty ? "Save & Next" : "Next"),
       prev: () => this.go(cur - 1),
       next: () => {
@@ -411,7 +411,9 @@ class Component extends DCLogic {
       },
       toggleMark: () => {
         var m = Object.assign({}, this.state.marked); m[cur] = !m[cur];
-        this.setState({ marked: m });
+        if (!m[cur] || isLast) { this.setState({ marked: m }); return; }
+        if (dirty) this.setState({ marked: m, sheet: "leave", leaveTo: cur + 1 });
+        else this.go(cur + 1, { marked: m });
       },
       openMap: () => this.setState({ sheet: "map" }),
       openInfo: () => this.setState({ sheet: "info" }),
