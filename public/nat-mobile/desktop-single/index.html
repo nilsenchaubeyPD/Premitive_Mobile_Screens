@@ -429,7 +429,7 @@ class Component extends DCLogic {
       fAll: segCls("all"), fNa: segCls("na"), fMk: segCls("mk"),
       filterAll: () => this.setState({ filter: "all" }), filterNa: () => this.setState({ filter: "na" }), filterMk: () => this.setState({ filter: "mk" }),
       isFirst: cur === 0, isMarked: isMarked ? "true" : "false",
-      markLabel: isMarked ? "Marked for Review" : "Mark for Review", flagFill: isMarked ? "currentColor" : "none",
+      markLabel: isMarked ? "Marked for Review" : (isLast ? "Mark for Review" : "Mark for Review & Next"), flagFill: isMarked ? "currentColor" : "none",
       markStyle: isMarked ? "background: #FFFBEB; border-color: #F59E0B; color: #92400E" : "",
       nextLabel: dirty ? (isLast ? "Save & Review" : "Save & Next") : (isLast ? "Review" : "Next"),
       prev: () => this.go(cur - 1),
@@ -441,8 +441,11 @@ class Component extends DCLogic {
       },
       toggleMark: () => {
         var m = Object.assign({}, this.state.marked); m[cur] = !m[cur];
-        this.setState({ marked: m });
-        this.flash(m[cur] ? (dirty ? "Q" + (cur + 1) + " marked · pick not saved yet" : saved !== undefined ? "Q" + (cur + 1) + " saved and marked for review" : "Q" + (cur + 1) + " marked · come back anytime") : "Q" + (cur + 1) + " no longer marked for review", "mark");
+        if (m[cur] && !isLast) {
+          var p = Object.assign({}, this.state.pending);
+          if (this.state.draft !== null && this.state.draft !== saved) p[cur] = this.state.draft; else delete p[cur];
+          this.goNow(cur + 1, { marked: m, pending: p });
+        } else this.setState({ marked: m });
       },
       showToast: !!st.toast, toastTitle: st.toast ? st.toast.title : "", toastIsMark: toastMark, toastIsSave: !!st.toast && !toastMark,
       toastIconStyle: "flex: none; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: " + (toastMark ? "#F59E0B" : "#16A34A"),

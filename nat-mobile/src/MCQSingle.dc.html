@@ -194,7 +194,7 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 20px; color: #0F172A">
 <li>No negative marking.</li>
 <li>Change any answer until you submit the section.</li>
-<li>Not sure? Tap Mark for Review to come back to it later.</li>
+<li>Not sure? Tap Mark &amp; Next to come back to it later.</li>
 </ul>
 <button onClick="{{openMap}}" style="height: 44px; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; font-size: 14px; font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,0.08)">Back</button>
 </div>
@@ -381,7 +381,7 @@ class Component extends DCLogic {
       isMarked: isMarked, isFirst: isFirst,
       flagFill: isMarked ? "currentColor" : "none",
       prevStyle: "margin-right: 8px; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.08); color: " + (isFirst ? "#CBD5E1" : "#334155"),
-      markLabel: isMarked ? "Marked for Review" : "Mark for Review",
+      markLabel: isMarked ? "Marked for Review" : (isLast ? "Mark for Review" : "Mark & Next"),
       markStyle: "flex: none; height: 44px; padding: 0 12px 0 10px; white-space: nowrap; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,0.08); background: " + (isMarked ? "#FFFBEB" : "#FFFFFF") + "; color: " + (isMarked ? "#92400E" : "#334155") + "; border: 1px solid " + (isMarked ? "#FCD34D" : locked ? "#E2E8F0" : "#CBD5E1") + (locked && !isMarked ? "; color: #94A3B8; box-shadow: none" : ""),
       nextLabel: isLast ? (dirty ? "Save & Review" : "Review") : (dirty ? "Save & Next" : "Next"),
       prev: () => this.go(cur - 1),
