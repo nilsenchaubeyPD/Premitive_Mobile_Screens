@@ -227,7 +227,7 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"sectionName":{"editor":"enum","options":["Psychometric","Logical and Analytical Reasoning","Quantitative Aptitude and Data Interpretation"],"default":"Logical and Analytical Reasoning"},"answerMode":{"editor":"enum","options":["Final once saved","Can change"],"default":"Final once saved"},"$preview":{"width":360,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"sectionName":{"editor":"enum","options":["Psychometric","Logical and Analytical Reasoning","Quantitative Aptitude and Data Interpretation"],"default":"Logical and Analytical Reasoning"},"answerMode":{"editor":"enum","options":["Final once saved","Can change"],"default":"Can change"},"$preview":{"width":360,"height":844}}'>
 var QS = [
   "I stay calm when plans change at the last minute.",
   "I enjoy explaining ideas to people who are new to a topic.",
@@ -312,7 +312,7 @@ class Component extends DCLogic {
     var isMarked = !!marked[cur], isFirst = cur === 0, isLast = cur === 24;
     var shown = st.draft !== null ? st.draft : ans[cur];
     var dirty = st.draft !== null && st.draft !== ans[cur];
-    var lockOn = (this.props.answerMode ?? "Final once saved") === "Final once saved";
+    var lockOn = (this.props.answerMode ?? "Can change") === "Final once saved";
     var locked = lockOn && ans[cur] !== undefined;
 
     var segs = QS.map(function (q, i) {

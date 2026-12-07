@@ -272,7 +272,7 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"sectionName":{"editor":"text","default":"Logical and Analytical Reasoning"},"answerMode":{"editor":"enum","options":["Final once saved","Can change"],"default":"Final once saved"},"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"sectionName":{"editor":"text","default":"Logical and Analytical Reasoning"},"answerMode":{"editor":"enum","options":["Final once saved","Can change"],"default":"Can change"},"$preview":{"width":1440,"height":900}}'>
 var QS = [
   "I stay calm when plans change at the last minute.",
   "I enjoy explaining ideas to people who are new to a topic.",
@@ -340,7 +340,7 @@ class Component extends DCLogic {
   renderVals() {
     var st = this.state, cur = st.cur, N = QS.length;
     var Q = typeof QS[cur] === "string" ? { q: QS[cur] } : QS[cur];
-    var lockOn = (this.props.answerMode ?? "Final once saved") === "Final once saved";
+    var lockOn = (this.props.answerMode ?? "Can change") === "Final once saved";
     var saved = st.ans[cur], shown = st.draft !== null ? st.draft : saved;
     var dirty = st.draft !== null && st.draft !== saved;
     var locked = lockOn && saved !== undefined;
