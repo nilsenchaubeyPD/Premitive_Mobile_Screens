@@ -39,7 +39,7 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 .seg{height:32px;padding:0 12px;border-radius:8px;border:1px solid transparent;background:transparent;color:#475569;font-size:14px;font-weight:500}
 .seg.on{background:#FFFFFF;border-color:#E2E8F0;color:#0F172A;box-shadow:0 1px 2px rgba(0,0,0,0.08)}
 .chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:8px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap}
-.chip-na{color:#64748B;padding:0}.chip-unsaved{color:#92400E;padding:0}.chip-saved{color:#15803D;padding:0}
+.chip-na{color:#475569;background:#F1F5F9;border:1px solid #E2E8F0}.chip-unsaved{color:#92400E;background:#FFFBEB;border:1px solid #FDE68A}.chip-saved{color:#166534;background:#F0FDF4;border:1px solid #BBF7D0}
 .link{background:none;border:0;padding:4px 0;color:#475569;font-size:14px;line-height:20px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
 .link:hover{color:#0F172A}
 .card{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px}
@@ -133,7 +133,7 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 <div style="display: flex; align-items: center; gap: 16px; min-height: 28px">
 <sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button class="link" onClick="{{clearResp}}">Clear answer</button></sc-if>
 <div style="flex: 1"></div>
-<span class="{{statusCls}}" role="status" aria-live="polite"><sc-if value="{{statusUnsaved}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8V12M12 16H12.01"></path></svg></sc-if><sc-if value="{{statusSaved}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17L4 12"></path></svg></sc-if>{{statusText}}</span>
+<span class="{{statusCls}}" role="status" aria-live="polite"><sc-if value="{{statusSaved}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17L4 12"></path></svg></sc-if>{{statusText}}</span>
 </div>
 </div>
 </section>
