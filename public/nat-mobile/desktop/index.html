@@ -187,24 +187,25 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 <sc-if value="{{showModal}}" hint-placeholder-val="{{ false }}">
 <div style="position: fixed; inset: 0; z-index: 50; background: rgba(15,23,42,0.5); display: flex; align-items: center; justify-content: center; padding: 24px; animation: fade .18s">
 <sc-if value="{{showLeave}}" hint-placeholder-val="{{ false }}">
-<div role="alertdialog" aria-modal="true" aria-labelledby="lv-t" aria-describedby="lv-d" style="width: 100%; max-width: 480px; background: #FFFFFF; border-radius: 16px; box-sizing: border-box; display: flex; flex-direction: column; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); animation: pop .22s cubic-bezier(.2,.8,.2,1); overflow: hidden">
-<div style="padding: 24px 24px 0; display: flex; gap: 16px; align-items: flex-start">
-<span style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #FFFBEB; color: #D97706; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><path d="M17 21v-8H7v8M7 3v5h8"></path></svg></span>
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding-top: 2px">
-<span id="lv-t" style="font-size: 18px; line-height: 28px; font-weight: 500; color: #0F172A">Save your answer before moving on?</span>
-<span id="lv-d" style="font-size: 14px; line-height: 22px; color: #475569">Your pick for Q{{qNum}} isn't saved yet. Skip saving and it'll be cleared.</span>
+<div role="alertdialog" aria-modal="true" aria-labelledby="lv-t" aria-describedby="lv-d" style="width: 100%; max-width: 440px; background: #FFFFFF; border-radius: 16px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); animation: pop .22s cubic-bezier(.2,.8,.2,1)">
+<div style="display: flex; align-items: flex-start; justify-content: space-between">
+<span style="width: 44px; height: 44px; border-radius: 50%; background: #FFFBEB; color: #D97706; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><path d="M12 9v4M12 17h.01"></path></svg></span>
+<button class="ico" onClick="{{closeModal}}" aria-label="Stay on this question" style="margin: -8px -8px 0 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18"></path></svg></button>
 </div>
-<button class="ico" onClick="{{closeModal}}" aria-label="Stay on this question" style="margin: -6px -8px 0 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18"></path></svg></button>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span id="lv-t" style="font-size: 18px; line-height: 28px; font-weight: 500; color: #0F172A">Save your answer?</span>
+<span id="lv-d" style="font-size: 14px; line-height: 22px; color: #475569">{{leaveCopy}}</span>
 </div>
-<div style="margin: 20px 24px 0 80px; padding: 12px 14px; border: 1px solid #E2E8F0; border-radius: 10px; background: #F8FAFC; display: flex; align-items: center; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; line-height: 20px; color: #64748B">{{pickLabel}}</span>
+<div style="padding: 12px 14px; border: 1px solid #E2E8F0; border-radius: 10px; background: #F8FAFC; display: flex; align-items: center; gap: 12px">
 <span style="flex: none; width: 28px; height: 28px; border-radius: 6px; background: #2563EB; color: #FFFFFF; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{pickLetter}}</span>
 <span style="flex: 1; min-width: 0; font-size: 14px; line-height: 20px; color: #0F172A; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{pickText}}</span>
-<span style="flex: none; font-size: 14px; color: #92400E">Not saved</span>
 </div>
-<div style="margin-top: 24px; padding: 16px 24px; border-top: 1px solid #E2E8F0; background: #F8FAFC; display: flex; align-items: center; gap: 12px">
-<button class="btn" style="border-color: transparent; background: transparent; box-shadow: none; padding: 0 12px; margin-left: -12px; color: #475569" onClick="{{leaveAnyway}}">Discard &amp; go to Q{{leaveNum}}</button>
-<span style="flex: 1"></span>
-<button class="btn btn-p" style="min-width: 0" onClick="{{saveAndGo}}">Save &amp; go to Q{{leaveNum}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+<div style="display: flex; gap: 12px; justify-content: flex-end; padding-top: 4px">
+<button class="btn" onClick="{{leaveAnyway}}">Discard answer</button>
+<button class="btn btn-p" style="min-width: 0" onClick="{{saveAndGo}}">Save &amp; continue</button>
 </div>
 </div>
 </sc-if>
@@ -463,7 +464,7 @@ class Component extends DCLogic {
       },
       showToast: !!st.toast, toastTitle: st.toast ? st.toast.title : "", toastIsMark: toastMark, toastIsSave: !!st.toast && !toastMark,
       toastIconStyle: "flex: none; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: " + (toastMark ? "#F59E0B" : "#16A34A"),
-      pickLetter: st.draft !== null ? LETTERS[st.draft] : "", pickText: st.draft !== null ? (Q.options || SCALE)[st.draft] : "", leaveNum: (st.leaveTo === null ? cur : st.leaveTo) + 1,
+      pickLetter: st.draft !== null ? LETTERS[st.draft] : "", pickText: st.draft !== null ? (Q.options || SCALE)[st.draft] : "", leaveCopy: "You picked an answer for Q" + (cur + 1) + " but haven\u2019t saved it. If you leave now, it will be discarded.", pickLabel: "Your answer for Q" + (cur + 1),
       showModal: !!st.modal, showLeave: st.modal === "leave", showReview: st.modal === "review", showInfo: st.modal === "info",
       leaveAnyway: () => this.goNow(this.state.leaveTo),
       saveAndGo: () => { var sv = this.save(); this.flash("Q" + (cur + 1) + " answered and saved", "save"); this.goNow(this.state.leaveTo, sv); },
