@@ -10,7 +10,7 @@ html,body{margin:0;height:100%;font-family:Inter,system-ui,sans-serif;background
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
 .fab{position:fixed;right:24px;bottom:24px;z-index:100;width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;border:1px solid #1E293B;background:#0F172A;color:#fff;font:500 14px/20px Inter,system-ui,sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 10px 30px rgba(15,23,42,.3)}
 .fab:hover{background:#1E293B}
-.panel{position:fixed;right:24px;bottom:80px;z-index:100;width:300px;box-sizing:border-box;padding:20px;border-radius:16px;background:#fff;border:1px solid #E2E8F0;box-shadow:0 25px 50px -12px rgba(15,23,42,.35);display:none;flex-direction:column;gap:18px;color:#0F172A}
+.panel{position:fixed;right:24px;bottom:80px;z-index:100;width:300px;max-height:calc(100vh - 104px);overflow:auto;box-sizing:border-box;padding:20px;border-radius:16px;background:#fff;border:1px solid #E2E8F0;box-shadow:0 25px 50px -12px rgba(15,23,42,.35);display:none;flex-direction:column;gap:18px;color:#0F172A}
 .panel.open{display:flex}
 .h{display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:500}
 .x{width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:#64748B;cursor:pointer;display:flex;align-items:center;justify-content:center}
@@ -40,19 +40,24 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
     <button class="opt" data-v="default"><span class="dot"></span><span>Normal flow<small>20 min left, 3 answered</small></span></button>
     <button class="opt" data-v="timer"><span class="dot"></span><span>5 min left<small>Auto-submit countdown</small></span></button>
     <button class="opt" data-v="done"><span class="dot"></span><span>All answered<small>24 of 25 done, save Q4 to see the pop-up</small></span></button>
+    <button class="opt" data-v="auto"><span class="dot"></span><span>Auto-submit<small>10 sec left, see what gets submitted</small></span></button>
+  </div></div>
+  <div class="g"><span class="l">Picked option + Mark for Review</span><div class="seg" data-k="keep">
+    <button class="opt" data-v="off"><span class="dot"></span><span>Clear the pick<small>Current: unsaved pick is not kept</small></span></button>
+    <button class="opt" data-v="on"><span class="dot"></span><span>Keep and submit it<small>Pick stays and is submitted at end or auto-submit</small></span></button>
   </div></div>
   <button class="restart" id="rs">Restart this flow</button>
 </div>
 <button class="fab" id="fab" aria-label="Prototype controls" title="Prototype controls" aria-expanded="false" aria-controls="p"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></button>
 <script>
-var st={mode:'multi',s:'default'};
-try{var h=new URLSearchParams(location.hash.slice(1));if(h.get('mode'))st.mode=h.get('mode');if(h.get('s'))st.s=h.get('s');}catch(e){}
-var map={default:'',timer:'-timer',done:'-all-done'};
+var st={mode:'multi',s:'default',keep:'off'};
+try{var h=new URLSearchParams(location.hash.slice(1));if(h.get('mode'))st.mode=h.get('mode');if(h.get('s'))st.s=h.get('s');if(h.get('keep'))st.keep=h.get('keep');}catch(e){}
+var map={default:'',timer:'-timer',done:'-all-done',auto:'-timer'};
 var f=document.getElementById('f'),p=document.getElementById('p'),fab=document.getElementById('fab');
 var names={multi:'Multi',single:'Single'},sn={default:'Normal',timer:'5 min left',done:'All answered'};
-function load(){f.src='./'+st.mode+map[st.s]+'/?t='+Date.now();
+function load(){f.src='./'+st.mode+map[st.s]+'/?t='+Date.now()+(st.keep==='on'?'&keep=1':'')+(st.s==='auto'?'&secs=10':'');
  document.querySelectorAll('.seg').forEach(function(g){g.querySelectorAll('.opt').forEach(function(o){o.classList.toggle('on',o.dataset.v===st[g.dataset.k])})});
- try{history.replaceState(null,'','#mode='+st.mode+'&s='+st.s)}catch(e){}}
+ try{history.replaceState(null,'','#mode='+st.mode+'&s='+st.s+'&keep='+st.keep)}catch(e){}}
 document.querySelectorAll('.seg').forEach(function(g){g.addEventListener('click',function(e){var o=e.target.closest('.opt');if(!o)return;st[g.dataset.k]=o.dataset.v;load();})});
 function tog(v){p.classList.toggle('open',v);fab.setAttribute('aria-expanded',v)}
 fab.onclick=function(){tog(!p.classList.contains('open'))};

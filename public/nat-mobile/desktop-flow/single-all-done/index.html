@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
 <style>
+.nav-tip .tip.wide{white-space:normal;width:280px;text-align:left}
+
 .sub-wrap{position:relative;display:flex}.sub-tip{position:absolute;top:calc(100% + 10px);right:0;z-index:45;width:260px;box-sizing:border-box;padding:12px 8px 12px 14px;border-radius:10px;background:#0F172A;color:#FFFFFF;display:flex;gap:8px;align-items:flex-start;box-shadow:0 8px 24px rgba(0,0,0,0.18);text-align:left}.sub-tip::before{content:"";position:absolute;bottom:100%;right:24px;border:6px solid transparent;border-bottom-color:#0F172A}
 
 .nav-tip.below .tip{bottom:auto;top:calc(100% + 10px)}.nav-tip.below .tip::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#0F172A}
@@ -83,10 +85,10 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 <span class="nav-tip below" style="margin-left: -8px"><span class="tip" role="tooltip">Instructions</span><button onClick="{{openInfo}}" aria-label="Instructions" style="flex: none; width: 32px; height: 32px; padding: 0; border: none; border-radius: 8px; background: transparent; color: #64748B; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16V12M12 8H12.01"></path></svg></button></span>
 </div>
 <div style="position: relative">
-<button onClick="{{tapTimer}}" aria-label="Time left {{timeText}}" style="height: 44px; padding: 0 16px 0 12px; border: none; border-radius: 10px; background: #F1F5F9; color: #0F172A; display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums">
+<span class="nav-tip below"><button onClick="{{tapTimer}}" aria-label="Time left {{timeText}}" style="height: 44px; padding: 0 16px 0 12px; border: none; border-radius: 10px; background: #F1F5F9; color: #0F172A; display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{timerIcon}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9V13L14.5 15.5M10 2H14M12 2V5"></path></svg>
 <span style="font-size: 20px; line-height: 28px; font-weight: 500; min-width: 58px">{{timeText}}</span>
-</button>
+</button><span class="tip wide" role="tooltip">{{timerTip}}</span></span>
 <sc-if value="{{showNudge}}" hint-placeholder-val="{{ false }}">
 <div role="status" style="position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); z-index: 30; width: 280px; padding: 10px 6px 10px 12px; border-radius: 8px; background: #0F172A; color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 500; box-shadow: 0 4px 6px -2px rgba(0,0,0,0.05), 0 10px 15px -3px rgba(0,0,0,0.1); display: flex; align-items: flex-start; gap: 4px; animation: fade .2s">
 <span aria-hidden="true" style="position: absolute; top: -5px; left: calc(50% - 5px); width: 10px; height: 10px; background: #0F172A; transform: rotate(45deg)"></span>
@@ -220,6 +222,15 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 </div>
 </div>
 </sc-if>
+<sc-if value="{{showTimeUp}}" hint-placeholder-val="{{ false }}">
+<div role="alertdialog" aria-modal="true" aria-labelledby="tu-t" style="width: 100%; max-width: 480px; background: #FFFFFF; border-radius: 16px; padding: 32px 28px 28px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); animation: pop .18s">
+<span style="width: 56px; height: 56px; border-radius: 50%; background: #F1F5F9; color: #334155; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9V13L14.5 15.5M10 2H14M12 2V5M12 22a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17Z"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 8px"><span id="tu-t" style="font-size: 18px; line-height: 28px; font-weight: 500; color: #0F172A">Time’s up</span><span style="font-size: 15px; line-height: 24px; color: #475569">Your section was submitted automatically.</span></div>
+<div style="align-self: stretch; border: 1px solid #E2E8F0; border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px; line-height: 20px; color: #475569">Submitted</span><span style="font-size: 20px; line-height: 28px; font-weight: 500; color: #0F172A; font-variant-numeric: tabular-nums">{{submittedCount}}</span></div>
+<sc-if value="{{showTimeUpNote}}" hint-placeholder-val="{{ false }}"><p style="margin: -8px 0 0; font-size: 14px; line-height: 20px; color: #475569">{{timeUpNote}}</p></sc-if>
+<button class="btn btn-p" style="align-self: stretch" onClick="{{closeTimeUp}}">Continue</button>
+</div>
+</sc-if>
 <sc-if value="{{showReview}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-modal="true" aria-label="Submit Section" style="width: 100%; max-width: 560px; background: #FFFFFF; border-radius: 16px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); animation: pop .22s cubic-bezier(.2,.8,.2,1)">
 <div style="display: flex; align-items: flex-start; gap: 12px">
@@ -233,6 +244,7 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 <div style="padding: 14px 16px; border-right: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 4px"><div style="font-size: 14px; line-height: 20px; color: #475569; white-space: nowrap">Answered</div><div style="font-size: 20px; line-height: 28px; font-weight: 500; color: #0F172A; font-variant-numeric: tabular-nums">{{savedCount}}/25</div></div>
 <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><div style="font-size: 14px; line-height: 20px; color: #475569; white-space: nowrap">Not answered</div><div style="font-size: 20px; line-height: 28px; font-weight: 500; color: #0F172A; font-variant-numeric: tabular-nums">{{unattemptedCount}}</div></div>
 </div>
+<sc-if value="{{showKeptNote}}" hint-placeholder-val="{{ false }}"><p style="margin: -8px 0 0; font-size: 14px; line-height: 20px; color: #475569">{{keptNote}}</p></sc-if>
 <div style="display: flex; gap: 12px; justify-content: flex-end">
 <button class="btn" onClick="{{closeModal}}">Go Back</button>
 <button class="btn btn-red" onClick="{{closeModal}}">Submit Section</button>
@@ -372,28 +384,32 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = { cur: 3, ans: { 0: 0, 1: 1, 2: 2, 4: 0, 5: 1, 6: 2, 7: 3, 8: 0, 9: 1, 10: 2, 11: 3, 12: 0, 13: 1, 14: 2, 15: 3, 16: 0, 17: 1, 18: 2, 19: 3, 20: 0, 21: 1, 22: 2, 23: 3, 24: 0 }, marked: { 1: true, 6: true }, pending: {}, draft: null, secs: 1208, nudge: null, modal: null, leaveTo: null, filter: "all", toast: false, zoom: false };
+    try { var qsecs = new URLSearchParams(window.location.search).get("secs"); if (qsecs) this.state.secs = +qsecs; } catch (e) {}
   }
   checkAllDone() {
-    var n = Object.keys(this.state.ans || {}).length, N = QS.length;
+    var n = this.doneCount(), N = QS.length;
     if (n >= N && this.lastN < N && this.state.secs > 0) { clearTimeout(this.adt); this.adt = setTimeout(() => this.setState({ modal: "allDone", submitTip: false }), 3000); }
     this.lastN = n;
   }
   componentDidMount() {
-    this.lastN = Object.keys(this.state.ans || {}).length;
+    this.lastN = this.doneCount();
     this.adi = setInterval(() => this.checkAllDone(), 250);
     this.timer = setInterval(() => {
       var s = this.state.secs;
-      if (s > 0) { var n = s - 1; this.setState({ secs: n }); if (NUDGES[n]) this.showNudge(NUDGES[n]); }
+      if (s > 0) { var n = s - 1; this.setState(n === 0 ? { secs: 0, modal: "timeUp", submitTip: false } : { secs: n }); if (NUDGES[n]) this.showNudge(NUDGES[n]); }
     }, 1000);
   }
   componentWillUnmount() { clearInterval(this.adi); clearTimeout(this.adt); clearTimeout(this.rtt); clearInterval(this.timer); clearTimeout(this.tt); clearTimeout(this.nt); }
   showNudge(msg) { clearTimeout(this.nt); this.setState({ nudge: msg }); this.nt = setTimeout(() => this.setState({ nudge: null }), 5000); }
   flash(title, kind) { clearTimeout(this.tt); this.setState({ toast: { title: title, kind: kind } }); this.tt = setTimeout(() => this.setState({ toast: false }), 3000); }
-  dirty() { var st = this.state; return st.draft !== null && st.draft !== st.ans[st.cur]; }
+  keepOn() { try { if (new URLSearchParams(window.location.search).get("keep") === "1") return true; } catch (e) {} return (this.props.keepMarkedPick ?? "Off") === "On"; }
+  keptPick(i) { var st = this.state; return this.keepOn() && !!st.marked[i] && st.ans[i] === undefined && st.pending[i] !== undefined; }
+  doneCount() { var st = this.state, n = 0; for (var i = 0; i < QS.length; i++) if (st.ans[i] !== undefined || this.keptPick(i)) n++; return n; }
+  dirty() { var st = this.state; if (st.draft === null || st.draft === st.ans[st.cur]) return false; if (this.keepOn() && st.marked[st.cur] && st.ans[st.cur] === undefined && st.pending[st.cur] === st.draft) return false; return true; }
   goNow(i, extra) {
     var st = this.state, p;
     if (extra && extra.pending) p = Object.assign({}, extra.pending);
-    else { p = Object.assign({}, st.pending); delete p[st.cur]; }
+    else { p = Object.assign({}, st.pending); if (!(this.keepOn() && st.marked[st.cur] && st.ans[st.cur] === undefined && st.draft !== null)) delete p[st.cur]; }
     var to = Math.max(0, Math.min(QS.length - 1, i));
     this.setState(Object.assign({}, extra || {}, { cur: to, draft: p[to] !== undefined ? p[to] : null, pending: p, modal: null, leaveTo: null, zoom: false }));
   }
@@ -434,8 +450,10 @@ class Component extends DCLogic {
     };
     var inFilter = (i) => { var k = stateOf(i); return st.filter === "all" || (st.filter === "na" && (k === "na" || k === "marked")) || (st.filter === "mk" && (k === "marked" || k === "both")); };
     var tiles = []; for (var j = 0; j < N; j++) if (inFilter(j)) tiles.push(tileFor(j, true));
-    var options = (Q.options || SCALE).map((label, k) => ({ label: label, letter: LETTERS[k], checked: shown === k ? "true" : "false", cls: "opt" + (shown === k ? " on" : "") + (locked ? " lock" : ""), dis: locked, pick: () => { if (!locked) this.setState({ draft: k }); } }));
-    var status = dirty ? ["Not saved", "chip chip-unsaved", false] : saved !== undefined ? ["Answered", "chip chip-saved", !locked] : ["Not answered", "chip chip-na", false];
+    var options = (Q.options || SCALE).map((label, k) => ({ label: label, letter: LETTERS[k], checked: shown === k ? "true" : "false", cls: "opt" + (shown === k ? " on" : "") + (locked ? " lock" : ""), dis: locked, pick: () => { if (locked) return; if (this.keepOn() && this.state.marked[cur] && saved === undefined) { var pp = Object.assign({}, this.state.pending); pp[cur] = k; this.setState({ draft: k, pending: pp }); } else this.setState({ draft: k }); } }));
+    var kept = this.keepOn() && !!st.marked[cur] && saved === undefined && st.draft !== null;
+    var keptCount = 0; for (var kq = 0; kq < N; kq++) if (this.keptPick(kq)) keptCount++;
+    var status = kept ? ["Marked, will be submitted", "chip chip-unsaved", false] : dirty ? ["Not saved", "chip chip-unsaved", false] : saved !== undefined ? ["Answered", "chip chip-saved", !locked] : ["Not answered", "chip chip-na", false];
     var segCls = (k) => "seg" + (st.filter === k ? " on" : "");
     var toastMark = !!st.toast && st.toast.kind === "mark";
     return {
@@ -451,7 +469,7 @@ class Component extends DCLogic {
       showNudge: !!st.nudge, nudgeText: st.nudge || "",
       closeNudge: () => { clearTimeout(this.nt); this.setState({ nudge: null }); },
       tapTimer: () => this.state.nudge ? this.setState({ nudge: null }) : this.showNudge(urgent ? mm + " min left. Save your answers and wrap up." : warn ? mm + " min left. Keep a steady pace." : mm + " min left. Plenty of time, stay focused."),
-      savedCount: cnt.saved + cnt.both, cSaved: cnt.saved, cMarked: cnt.marked, cBoth: cnt.both, cNa: cnt.na, unattemptedCount: N - cnt.saved - cnt.both, cMarkedAll: cnt.marked + cnt.both,
+      savedCount: cnt.saved + cnt.both, cSaved: cnt.saved, cMarked: cnt.marked, cBoth: cnt.both, cNa: cnt.na, unattemptedCount: N - cnt.saved - cnt.both - keptCount, keptCount: keptCount, showKeptNote: keptCount > 0, keptNote: keptCount + (keptCount === 1 ? " marked question with a picked option will also be submitted." : " marked questions with a picked option will also be submitted."), submittedCount: (cnt.saved + cnt.both + keptCount) + "/" + N, timeUpNote: keptCount > 0 ? "Includes " + keptCount + (keptCount === 1 ? " marked question" : " marked questions") + " with a picked option." : "", showTimeUpNote: keptCount > 0, timerTip: this.keepOn() ? "When time runs out, saved answers and marked questions with a picked option are submitted." : "When time runs out, only saved answers are submitted.", closeTimeUp: () => this.setState({ modal: null }), showTimeUp: st.modal === "timeUp", cMarkedAll: cnt.marked + cnt.both,
       tiles: tiles, tilesEmpty: tiles.length === 0,
       fAll: segCls("all"), fNa: segCls("na"), fMk: segCls("mk"),
       filterAll: () => this.setState({ filter: "all" }), filterNa: () => this.setState({ filter: "na" }), filterMk: () => this.setState({ filter: "mk" }),
@@ -473,7 +491,9 @@ class Component extends DCLogic {
       goNext: () => { if (!isLast) this.go(cur + 1); },
       toggleMark: () => {
         var m = Object.assign({}, this.state.marked); m[cur] = !m[cur];
-        this.setState({ marked: m });
+        var pp = Object.assign({}, this.state.pending);
+        if (m[cur] && this.keepOn() && saved === undefined && this.state.draft !== null) pp[cur] = this.state.draft;
+        this.setState({ marked: m, pending: pp });
       },
       showToast: !!st.toast, toastTitle: st.toast ? st.toast.title : "", toastIsMark: toastMark, toastIsSave: !!st.toast && !toastMark,
       toastIconStyle: "flex: none; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: " + (toastMark ? "#F59E0B" : "#16A34A"),
