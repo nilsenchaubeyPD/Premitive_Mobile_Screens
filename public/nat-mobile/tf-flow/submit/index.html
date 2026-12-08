@@ -26,6 +26,9 @@ button{font-family:inherit}
 .btn-neutral:hover{background:#f8fafc}
 .btn-neutral:active{background:#f1f5f9}
 .btn-neutral:disabled{color:#94a3b8;background:#fff;border-color:#e2e8f0;box-shadow:none;cursor:not-allowed}
+.btn-secondary{background:#dbeafe;color:#2563eb}
+.btn-secondary:hover{background:#bfdbfe}
+.btn-secondary:active{background:#93c5fd}
 .btn-plain{background:transparent;color:#2563eb;height:28px;padding:0 4px;border-radius:6px}
 .btn-plain:hover{color:#1d4ed8;background:#eff6ff}
 .btn-icon{width:44px;height:44px;padding:0}
@@ -46,6 +49,7 @@ button{font-family:inherit}
 .tip{position:relative;display:inline-flex}
 .tip-b{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;font-size:14px;line-height:20px;font-weight:400;padding:6px 10px;border-radius:6px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;z-index:5;box-shadow:0 4px 6px -1px rgba(0,0,0,.1)}
 .tip:hover .tip-b{opacity:1}
+.tip-below .tip-b{bottom:auto;top:calc(100% + 8px)}
 .tip-r .tip-b{left:auto;right:0;transform:none}
 .check{width:16px;height:16px;border-radius:4px;border:1px solid #cbd5e1;background:#fff;flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
 .check.on{background:#2563eb;border-color:#2563eb}
@@ -67,20 +71,23 @@ button{font-family:inherit}
         <span style="font-size: 18px; line-height: 28px; font-weight: 500; color: #0f172a">Brightpath</span>
       </div>
       <div style="flex: 1"></div>
-      <button class="btn btn-md btn-text" aria-label="Report an issue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M12.4996 11V7.5M12.4996 14.5H12.5096M12.4996 20C17.194 20 20.9996 16.1944 20.9996 11.5C20.9996 6.80558 17.194 3 12.4996 3C7.8052 3 3.99962 6.80558 3.99962 11.5C3.99962 12.45 4.15547 13.3636 4.443 14.2166C4.55119 14.5376 4.60529 14.6981 4.61505 14.8214C4.62469 14.9432 4.6174 15.0286 4.58728 15.1469C4.55677 15.2668 4.48942 15.3915 4.35472 15.6408L2.71906 18.6684C2.48575 19.1002 2.36909 19.3161 2.3952 19.4828C2.41794 19.6279 2.50337 19.7557 2.6288 19.8322C2.7728 19.9201 3.01692 19.8948 3.50517 19.8444L8.62619 19.315C8.78127 19.299 8.85881 19.291 8.92949 19.2937C8.999 19.2963 9.04807 19.3029 9.11586 19.3185C9.18478 19.3344 9.27145 19.3678 9.44478 19.4345C10.3928 19.7998 11.4228 20 12.4996 20Z"/></svg>Report</button>
+      <button class="btn btn-md btn-text" aria-label="Report an issue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M12 8V12M12 16H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg>Report</button>
       <span aria-label="Connection excellent" style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; font-weight: 500; color: #334155"><span style="color: #16a34a"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M12 19.5H12.01M22.8064 8.70076C19.9595 6.09199 16.1656 4.5 11.9999 4.5C7.83414 4.5 4.04023 6.09199 1.19336 8.70076M4.73193 12.243C6.67006 10.5357 9.21407 9.5 12 9.5C14.7859 9.5 17.3299 10.5357 19.268 12.243M15.6983 15.7751C14.6792 14.9763 13.3952 14.5 11.9999 14.5C10.5835 14.5 9.28172 14.9908 8.25537 15.8116"/></svg></span>Excellent</span>
       <div style="display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 50%; background: #dbeafe; color: #1d4ed8; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500">R</span><span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #334155">Ravi Kumar</span></div>
     </header>
     <sc-if value="{{ isTest }}" hint-placeholder-val="{{ true }}">
-      <div style="height: 64px; display: flex; align-items: center; gap: 16px; padding: 0 24px; background: #ffffff; border-bottom: 1px solid #e2e8f0">
-        <span style="min-width: 0; font-size: 18px; line-height: 28px; font-weight: 500; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Quantitative &amp; logical reasoning</span>
-        <div style="flex: 1"></div>
-        <div style="{{ timerStyle }}" role="timer" aria-label="Time left">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M12 6V12L16 14M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg>
-          <span style="font-size: 16px; line-height: 24px; font-weight: 600; font-variant-numeric: tabular-nums">{{ timeText }}</span>
+      <div style="height: 72px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; padding: 0 24px; background: #ffffff; border-bottom: 1px solid #e2e8f0">
+        <div style="display: flex; align-items: center; gap: 8px; min-width: 0">
+          <span style="min-width: 0; font-size: 18px; line-height: 28px; font-weight: 500; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Quantitative &amp; logical reasoning</span>
+          <span class="tip tip-below"><button class="btn btn-ghost" aria-label="Instructions" onClick="{{ openInstr }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M12 16V12M12 8H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></button><span class="tip-b">Instructions</span></span>
         </div>
-        <button class="btn btn-md btn-neutral" onClick="{{ openInstr }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M12 9.4C12 7.15979 12 6.03968 12.436 5.18404C12.8195 4.43139 13.4314 3.81947 14.184 3.43597C15.0397 3 16.1598 3 18.4 3H18.8C19.9201 3 20.4802 3 20.908 3.21799C21.2843 3.40973 21.5903 3.71569 21.782 4.09202C22 4.51984 22 5.07989 22 6.2V14.8C22 15.9201 22 16.4802 21.782 16.908C21.5903 17.2843 21.2843 17.5903 20.908 17.782C20.4802 18 19.9201 18 18.8 18H17.4252C16.1729 18 15.5467 18 14.9784 18.1726C14.4752 18.3254 14.0071 18.5759 13.6009 18.9098C13.142 19.287 12.7947 19.808 12.1001 20.8499L12 21L11.8999 20.8499C11.2053 19.808 10.858 19.287 10.3991 18.9098C9.99286 18.5759 9.52476 18.3254 9.02161 18.1726C8.45325 18 7.82711 18 6.57482 18H5.2C4.07989 18 3.51984 18 3.09202 17.782C2.71569 17.5903 2.40973 17.2843 2.21799 16.908C2 16.4802 2 15.9201 2 14.8V6.2C2 5.07989 2 4.51984 2.21799 4.09202C2.40973 3.71569 2.71569 3.40973 3.09202 3.21799C3.51984 3 4.07989 3 5.2 3H5.6C7.84021 3 8.96031 3 9.81596 3.43597C10.5686 3.81947 11.1805 4.43139 11.564 5.18404C12 6.03968 12 7.15979 12 9.4ZM12 21V9.4"/></svg>Instructions</button>
-        <button class="btn btn-md btn-primary" onClick="{{ openSubmit }}">Submit section</button>
+        <div style="{{ timerStyle }}" role="timer" aria-label="Time left">
+          <span style="{{ timerIconStyle }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="2" vector-effect="non-scaling-stroke" d="M12 6V12L16 14M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>
+          <span style="font-size: 20px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 60px">{{ timeText }}</span>
+        </div>
+        <div style="display: flex; justify-content: flex-end">
+          <button class="btn btn-md btn-secondary" onClick="{{ openSubmit }}">Submit section</button>
+        </div>
       </div>
     </sc-if>
   </div>
@@ -458,7 +465,8 @@ class Component extends DCLogic {
       toggleAgree: () => this.setState({ agreed: !s.agreed }),
       start: () => this.setState({ step: "test", cur: 0, ans: {}, marked: {}, draft: null, secs: TOTAL, used: 0 }),
       timeText: fmt(s.secs),
-      timerStyle: "display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 8px; " + (low ? "background: #fef2f2; color: #b91c1c;" : "background: #f1f5f9; color: #1e293b;"),
+      timerStyle: "display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px 0 12px; border-radius: 8px; " + (low ? "background: #fef2f2; color: #b91c1c;" : "background: #f1f5f9; color: #0f172a;"),
+      timerIconStyle: "display: flex; color: " + (low ? "#dc2626" : "#16a34a"),
       showAlert: low && s.secs > 0, minsLeft: Math.ceil(s.secs / 60) <= 1 ? "Less than 1 minute" : Math.ceil(s.secs / 60) + " minutes",
       qNum: cur + 1, qText: q[0], opts: opts,
       stSaved: hasSaved && !dirty, stDirty: dirty, stNone: !hasSaved && !dirty,
