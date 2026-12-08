@@ -474,7 +474,7 @@ class Component extends DCLogic {
       clear: () => { var a = Object.assign({}, s.ans); delete a[cur]; this.setState({ ans: a, draft: null }); },
       isMarked: isMarked, notMarked: !isMarked, markPressed: isMarked ? "true" : "false",
       markLabel: isMarked ? "Marked for review" : "Mark for review",
-      markStyle: "",
+      markStyle: "padding: 0 12px 0 8px",
       toggleMark: () => { var m = Object.assign({}, s.marked); if (m[cur]) delete m[cur]; else m[cur] = true; this.setState({ marked: m }); },
       prevDisabled: cur === 0, nextDisabled: isLast,
       goPrev: () => this.go(cur - 1), goNext: () => this.go(cur + 1),
