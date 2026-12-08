@@ -154,16 +154,16 @@ button{font-family:inherit}
             </div>
             <div style="display: flex; align-items: center; gap: 12px; min-height: 28px">
               <sc-if value="{{ stSaved }}" hint-placeholder-val="{{ false }}">
-                <span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #15803d">Saved</span>
+                <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; color: #475569"><span style="color: #16a34a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>Saved</span>
               </sc-if>
               <sc-if value="{{ stDirty }}" hint-placeholder-val="{{ false }}">
-                <span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #b45309">Not saved</span>
+                <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; color: #475569"><span style="color: #d97706"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M12 8V12M12 16H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>Not saved</span>
               </sc-if>
               <sc-if value="{{ stNone }}" hint-placeholder-val="{{ true }}">
                 <span style="font-size: 14px; line-height: 20px; color: #64748b">Not answered</span>
               </sc-if>
               <sc-if value="{{ showClear }}" hint-placeholder-val="{{ false }}">
-                <button class="btn btn-plain" onClick="{{ clear }}">Clear answer</button>
+                <span style="width: 1px; height: 16px; background: #e2e8f0"></span><button class="btn btn-plain" onClick="{{ clear }}">Clear answer</button>
               </sc-if>
             </div>
           </div>
