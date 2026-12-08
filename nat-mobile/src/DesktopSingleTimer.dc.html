@@ -383,8 +383,8 @@ class Component extends DCLogic {
       var cls = "tile" + (k === "saved" || k === "both" ? " saved" : k === "marked" ? " marked" : "") + (c ? " cur" : "");
       var label = "Question " + (i + 1) + (k === "na" ? ", not answered" : k === "saved" ? ", answered" : k === "marked" ? ", marked for review" : ", answered and marked") + (c ? ", current" : "");
       var both = k === "both";
-      return { n: i + 1, cls: cls, label: label, flag: k === "marked" || both, flagFill: both ? "#FFFFFF" : "#F59E0B",
-        flagStyle: both ? "position: absolute; top: -6px; right: -6px; width: 12px; height: 12px; padding: 4px; border-radius: 50%; background: #F59E0B; box-shadow: 0 0 0 2px #FFFFFF; display: flex; align-items: center; justify-content: center; box-sizing: content-box" : "position: absolute; top: 2px; right: 2px; padding: 4px; display: flex",
+      return { n: i + 1, cls: cls, label: label, flag: k === "marked" || both, flagFill: "#FFFFFF",
+        flagStyle: "position: absolute; top: -6px; right: -6px; width: 12px; height: 12px; padding: 4px; border-radius: 50%; background: #F59E0B; box-shadow: 0 0 0 2px #FFFFFF; display: flex; align-items: center; justify-content: center; box-sizing: content-box",
         go: () => this.go(i) };
     };
     var inFilter = (i) => { var k = stateOf(i); return st.filter === "all" || (st.filter === "na" && (k === "na" || k === "marked")) || (st.filter === "mk" && (k === "marked" || k === "both")); };
