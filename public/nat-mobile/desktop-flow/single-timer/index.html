@@ -384,7 +384,7 @@ var NUDGES = {};
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { cur: 3, ans: { 0: 2, 1: 1, 2: 3 }, marked: { 1: true, 6: true }, pending: {}, draft: null, secs: 300, nudge: null, modal: null, leaveTo: null, filter: "all", toast: false, zoom: false };
+    this.state = { cur: 3, ans: { 0: 2, 1: 1, 2: 3 }, marked: { 6: true }, pending: {}, draft: null, secs: 300, nudge: null, modal: null, leaveTo: null, filter: "all", toast: false, zoom: false };
     try { var qsecs = new URLSearchParams(window.location.search).get("secs"); if (qsecs) this.state.secs = +qsecs; } catch (e) {}
   }
   checkAllDone() {
@@ -424,12 +424,14 @@ class Component extends DCLogic {
     var st = this.state, a = Object.assign({}, st.ans), p = Object.assign({}, st.pending);
     if (st.draft !== null) a[st.cur] = st.draft;
     delete p[st.cur];
-    return { ans: a, pending: p };
+    var out = { ans: a, pending: p };
+    if (this.lockOnNow && st.draft !== null) { var m = Object.assign({}, st.marked); delete m[st.cur]; out.marked = m; }
+    return out;
   }
   renderVals() {
     var st = this.state, cur = st.cur, N = QS.length;
     var Q = typeof QS[cur] === "string" ? { q: QS[cur] } : QS[cur];
-    var lockOn = (this.props.answerMode ?? "Final once saved") === "Final once saved";
+    var lockOn = this.lockOnNow = (this.props.answerMode ?? "Final once saved") === "Final once saved";
     var saved = st.ans[cur], shown = st.draft !== null ? st.draft : saved;
     var dirty = st.draft !== null && st.draft !== saved;
     var locked = lockOn && saved !== undefined;

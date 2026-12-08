@@ -423,12 +423,14 @@ class Component extends DCLogic {
     var st = this.state, a = Object.assign({}, st.ans), p = Object.assign({}, st.pending);
     if (st.draft !== null) a[st.cur] = st.draft;
     delete p[st.cur];
-    return { ans: a, pending: p };
+    var out = { ans: a, pending: p };
+    if (this.lockOnNow && st.draft !== null) { var m = Object.assign({}, st.marked); delete m[st.cur]; out.marked = m; }
+    return out;
   }
   renderVals() {
     var st = this.state, cur = st.cur, N = QS.length;
     var Q = typeof QS[cur] === "string" ? { q: QS[cur] } : QS[cur];
-    var lockOn = (this.props.answerMode ?? "Can change") === "Final once saved";
+    var lockOn = this.lockOnNow = (this.props.answerMode ?? "Can change") === "Final once saved";
     var saved = st.ans[cur], shown = st.draft !== null ? st.draft : saved;
     var dirty = st.draft !== null && st.draft !== saved;
     var locked = lockOn && saved !== undefined;

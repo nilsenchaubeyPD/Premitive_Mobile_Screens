@@ -413,7 +413,7 @@ class Component extends DCLogic {
     var isMarked = !!marked[cur], isFirst = cur === 0, isLast = cur === 24;
     var shown = st.draft !== null ? st.draft : ans[cur];
     var dirty = st.draft !== null && st.draft !== ans[cur];
-    var lockOn = (this.props.answerMode ?? "Can change") === "Final once saved";
+    var lockOn = this.lockOnNow = (this.props.answerMode ?? "Can change") === "Final once saved";
     var locked = lockOn && ans[cur] !== undefined;
 
     var segs = QS.map(function (q, i) {
@@ -522,7 +522,7 @@ class Component extends DCLogic {
       showSaveTip: !!st.saveTip,
       closeSaveTip: () => this.closeTip(),
       saveStyle: "flex: 1; min-width: 0; height: 44px; border-radius: 8px; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 500; " + (dirty ? "border: 1px solid #2563EB; background: #2563EB; color: #FFFFFF; box-shadow: inset 0 -1px 0 rgba(0,0,0,0.2), 0 1px 0 rgba(0,0,0,0.08)" : "border: 1px solid #BFDBFE; background: #BFDBFE; color: #FFFFFF"),
-      doSave: () => { var a = this.commit(), p = Object.assign({}, this.state.pending || {}); delete p[cur]; if (isLast) this.setState({ ans: a, draft: null, pending: p }); else this.go(cur + 1, { ans: a }, p); },
+      doSave: () => { var a = this.commit(), p = Object.assign({}, this.state.pending || {}); delete p[cur]; var mk = Object.assign({}, this.state.marked); if (lockOn) delete mk[cur]; if (isLast) this.setState({ ans: a, draft: null, pending: p, marked: mk }); else this.go(cur + 1, { ans: a, marked: mk }, p); },
       goNextLabel: "Next question",
       isLastQ: isLast,
       goNext: () => { if (!isLast) this.go(cur + 1); },
@@ -530,7 +530,7 @@ class Component extends DCLogic {
       closeAll: () => this.setState({ sheet: null }),
       showLeave: st.sheet === "leave",
       leaveAnyway: () => { var p = Object.assign({}, this.state.pending || {}); delete p[cur]; this.go(this.state.leaveTo, null, p); },
-      saveAndGo: () => { var a = this.commit(), p = Object.assign({}, this.state.pending || {}); delete p[cur]; this.go(this.state.leaveTo, { ans: a }, p); },
+      saveAndGo: () => { var a = this.commit(), p = Object.assign({}, this.state.pending || {}); delete p[cur]; var mk = Object.assign({}, this.state.marked); if (lockOn) delete mk[cur]; this.go(this.state.leaveTo, { ans: a, marked: mk }, p); },
       showMap: st.sheet === "map",
       showReview: st.sheet === "review",
       showToast: !!st.toast,
