@@ -175,7 +175,7 @@ button{font-family:inherit}
             </div>
             <div style="flex: 1"></div>
             <button class="btn btn-lg btn-neutral" aria-pressed="{{ markPressed }}" style="{{ markStyle }}" onClick="{{ toggleMark }}">
-              <sc-if value="{{ isMarked }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M9 10.5L11 12.5L15.5 8M19 21V7.8C19 6.11984 19 5.27976 18.673 4.63803C18.3854 4.07354 17.9265 3.6146 17.362 3.32698C16.7202 3 15.8802 3 14.2 3H9.8C8.11984 3 7.27976 3 6.63803 3.32698C6.07354 3.6146 5.6146 4.07354 5.32698 4.63803C5 5.27976 5 6.11984 5 7.8V21L12 17L19 21Z"/></svg></sc-if>
+              <sc-if value="{{ isMarked }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M19 21V7.8C19 6.12 19 5.28 18.673 4.638C18.385 4.074 17.926 3.615 17.362 3.327C16.72 3 15.88 3 14.2 3H9.8C8.12 3 7.28 3 6.638 3.327C6.074 3.615 5.615 4.074 5.327 4.638C5 5.28 5 6.12 5 7.8V21L12 17L19 21Z"/></svg></sc-if>
               <sc-if value="{{ notMarked }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M19 21V7.8C19 6.11984 19 5.27976 18.673 4.63803C18.3854 4.07354 17.9265 3.6146 17.362 3.32698C16.7202 3 15.8802 3 14.2 3H9.8C8.11984 3 7.27976 3 6.63803 3.32698C6.07354 3.6146 5.6146 4.07354 5.32698 4.63803C5 5.27976 5 6.11984 5 7.8V21L12 17L19 21Z"/></svg></sc-if>
               {{ markLabel }}
             </button>
@@ -285,7 +285,7 @@ button{font-family:inherit}
           <li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px; color: #334155"><span style="color: #2563eb; padding-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>The section auto-submits when the timer ends.</li>
         </ul>
         <div style="display: flex; justify-content: flex-end; padding: 16px 24px; border-top: 1px solid #e2e8f0">
-          <button class="btn btn-md btn-primary" onClick="{{ closeInstr }}">Got it</button>
+          <button class="btn btn-md btn-neutral" onClick="{{ closeInstr }}">Got it</button>
         </div>
       </div>
     </div>
@@ -412,7 +412,7 @@ class Component extends DCLogic {
       clear: () => { var a = Object.assign({}, s.ans); delete a[cur]; this.setState({ ans: a, draft: null }); },
       isMarked: isMarked, notMarked: !isMarked, markPressed: isMarked ? "true" : "false",
       markLabel: isMarked ? "Marked for review" : "Mark for review",
-      markStyle: isMarked ? "background: #fffbeb; border-color: #f59e0b; color: #92400e" : "",
+      markStyle: "",
       toggleMark: () => { var m = Object.assign({}, s.marked); if (m[cur]) delete m[cur]; else m[cur] = true; this.setState({ marked: m }); },
       prevDisabled: cur === 0, nextDisabled: isLast,
       goPrev: () => this.go(cur - 1), goNext: () => this.go(cur + 1),
