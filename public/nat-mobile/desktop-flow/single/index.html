@@ -241,11 +241,11 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 </div>
 <button class="ico" onClick="{{closeModal}}" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18"></path></svg></button>
 </div>
-<div style="{{statGridStyle}}">
-<div style="padding: 14px 16px; border-right: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 4px"><div style="font-size: 14px; line-height: 20px; color: #475569; white-space: nowrap">Answered</div><div style="font-size: 20px; line-height: 28px; font-weight: 500; color: #0F172A; font-variant-numeric: tabular-nums">{{savedCount}}/25</div></div><sc-if value="{{keepMode}}" hint-placeholder-val="{{ false }}"><div style="padding: 14px 16px; border-right: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 4px"><div style="font-size: 14px; line-height: 20px; color: #475569; white-space: nowrap">Marked with a pick</div><div style="font-size: 20px; line-height: 28px; font-weight: 500; color: #0F172A; font-variant-numeric: tabular-nums">{{keptCount}}</div></div></sc-if>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden">
+<div style="padding: 14px 16px; border-right: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 4px"><div style="font-size: 14px; line-height: 20px; color: #475569; white-space: nowrap">Answered</div><div style="font-size: 20px; line-height: 28px; font-weight: 500; color: #0F172A; font-variant-numeric: tabular-nums">{{savedCount}}/25</div></div>
 <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><div style="font-size: 14px; line-height: 20px; color: #475569; white-space: nowrap">Not answered</div><div style="font-size: 20px; line-height: 28px; font-weight: 500; color: #0F172A; font-variant-numeric: tabular-nums">{{unattemptedCount}}</div></div>
 </div>
-<sc-if value="{{keepMode}}" hint-placeholder-val="{{ false }}"><p style="margin: -8px 0 0; font-size: 14px; line-height: 20px; color: #475569">Marked questions with a picked option are submitted with your answers.</p></sc-if>
+<sc-if value="{{showKeptNote}}" hint-placeholder-val="{{ false }}"><p style="margin: -8px 0 0; font-size: 14px; line-height: 20px; color: #475569">{{keptNote}}</p></sc-if>
 <div style="display: flex; gap: 12px; justify-content: flex-end">
 <button class="btn" onClick="{{closeModal}}">Go Back</button>
 <button class="btn btn-red" onClick="{{closeModal}}">Submit Section</button>
