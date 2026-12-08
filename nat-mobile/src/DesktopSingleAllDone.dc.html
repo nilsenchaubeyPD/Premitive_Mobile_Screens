@@ -156,7 +156,7 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 <span class="nav-tip"><span class="tip" role="tooltip">{{goNextTip}}</span><button class="btn" onClick="{{goNext}}" disabled="{{isLastQ}}" aria-label="{{goNextLabel}}" style="width: 40px; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18L15 12L9 6"></path></svg></button></span>
 <div style="flex: 1"></div>
 <button class="btn" style="{{markStyle}}" disabled="{{markDisabled}}" onClick="{{toggleMark}}" aria-pressed="{{isMarked}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="{{flagFill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21L12 16L5 21V5C5 3.9 5.9 3 7 3H17C18.1 3 19 3.9 19 5V21Z"></path></svg>{{markLabel}}</button>
-<span class="save-wrap"><sc-if value="{{saveDisabled}}" hint-placeholder-val="{{ false }}"><span class="save-tip" role="tooltip">Please select an option to save.</span></sc-if><button class="btn btn-p" style="min-width: 120px" disabled="{{saveDisabled}}" onClick="{{doSave}}">Save</button></span>
+<span class="save-wrap"><sc-if value="{{saveDisabled}}" hint-placeholder-val="{{ false }}"><span class="save-tip" role="tooltip">{{saveTipText}}</span></sc-if><button class="btn btn-p" style="min-width: 120px" disabled="{{saveDisabled}}" onClick="{{doSave}}">Save</button></span>
 </div>
 </div>
 </div>
@@ -424,6 +424,7 @@ class Component extends DCLogic {
         } else if (isLast) this.setState({ modal: "review" }); else this.go(cur + 1);
       },
       saveDisabled: !dirty,
+      saveTipText: locked ? "Your answer is saved and can’t be changed." : saved !== undefined ? "Already saved. Pick another option to change it." : "Please select an option to save.",
       doSave: () => { var sv = this.save(); if (isLast) this.setState(Object.assign(sv, { draft: null })); else this.goNow(cur + 1, sv); },
       goNextLabel: "Next question", goNextTip: "Next",
       isLastQ: isLast,
