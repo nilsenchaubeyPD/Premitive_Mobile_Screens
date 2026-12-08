@@ -78,9 +78,18 @@ button{font-family:inherit}
           <span style="min-width: 0; font-size: 16px; line-height: 24px; font-weight: 500; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Quantitative &amp; logical reasoning</span>
           <span class="tip tip-below"><button class="btn btn-ghost" aria-label="Instructions" onClick="{{ openInstr }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M12 16V12M12 8H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></button><span class="tip-b">Instructions</span></span>
         </div>
-        <div style="{{ timerStyle }}" role="timer" aria-label="Time left">
-          <span style="{{ timerIconStyle }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="2" vector-effect="non-scaling-stroke" d="M12 6V12L16 14M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>
-          <span style="font-size: 20px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 60px">{{ timeText }}</span>
+        <div style="position: relative">
+          <div style="{{ timerStyle }}" role="timer" aria-label="Time left">
+            <span style="{{ timerIconStyle }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="2" vector-effect="non-scaling-stroke" d="M12 6V12L16 14M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>
+            <span style="font-size: 20px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 60px">{{ timeText }}</span>
+          </div>
+          <sc-if value="{{ showAlert }}" hint-placeholder-val="{{ false }}">
+            <div role="status" style="position: absolute; top: calc(100% + 12px); left: 50%; transform: translateX(-50%); z-index: 15; width: 300px; padding: 10px 6px 10px 12px; border-radius: 8px; background: #0f172a; color: #ffffff; font-size: 14px; line-height: 20px; box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1); display: flex; align-items: flex-start; gap: 4px">
+              <span aria-hidden="true" style="position: absolute; top: -5px; left: calc(50% - 5px); width: 10px; height: 10px; background: #0f172a; transform: rotate(45deg)"></span>
+              <span style="flex: 1"><b style="font-weight: 600">{{ minsLeft }} left.</b> Your saved answers auto-submit when time runs out.</span>
+              <button onClick="{{ closeNudge }}" aria-label="Close" style="flex: none; width: 24px; height: 24px; padding: 0; border: none; border-radius: 6px; background: transparent; color: #cbd5e1; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M18 6L6 18M6 6L18 18"/></svg></button>
+            </div>
+          </sc-if>
         </div>
         <div style="display: flex; justify-content: flex-end">
           <button class="btn btn-md btn-neutral" onClick="{{ openSubmit }}">Submit section</button>
@@ -135,12 +144,6 @@ button{font-family:inherit}
 
       <!-- Question area -->
       <main style="flex: 999 1 560px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px">
-        <sc-if value="{{ showAlert }}" hint-placeholder-val="{{ false }}">
-          <div role="status" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; background: #fefce8; border: 1px solid #fde68a; color: #854d0e; font-size: 14px; line-height: 20px">
-            <span style="color: #ca8a04"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M11.9998 8.99999V13M11.9998 17H12.0098M10.6151 3.89171L2.39019 18.0983C1.93398 18.8863 1.70588 19.2803 1.73959 19.6037C1.769 19.8857 1.91677 20.142 2.14613 20.3088C2.40908 20.5 2.86435 20.5 3.77487 20.5H20.2246C21.1352 20.5 21.5904 20.5 21.8534 20.3088C22.0827 20.142 22.2305 19.8857 22.2599 19.6037C22.2936 19.2803 22.0655 18.8863 21.6093 18.0983L13.3844 3.89171C12.9299 3.10654 12.7026 2.71396 12.4061 2.58211C12.1474 2.4671 11.8521 2.4671 11.5935 2.58211C11.2969 2.71396 11.0696 3.10655 10.6151 3.89171Z"/></svg></span>
-            <span><b style="font-weight: 600">{{ minsLeft }} left.</b> Your saved answers auto-submit when time runs out.</span>
-          </div>
-        </sc-if>
         <section style="flex: 1; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.08); display: flex; flex-direction: column">
           <div style="flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 24px">
             <h1 style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 500; color: #0f172a; overflow-wrap: anywhere">{{ qText }}</h1>
@@ -404,7 +407,7 @@ class Component extends DCLogic {
       timeText: fmt(s.secs),
       timerStyle: "display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px 0 12px; border-radius: 8px; " + (low ? "background: #fef2f2; color: #b91c1c;" : "background: #f1f5f9; color: #0f172a;"),
       timerIconStyle: "display: flex; color: " + (low ? "#dc2626" : "#16a34a"),
-      showAlert: low && s.secs > 0, minsLeft: Math.ceil(s.secs / 60) <= 1 ? "Less than 1 minute" : Math.ceil(s.secs / 60) + " minutes",
+      showAlert: low && s.secs > 0 && !s.nudgeClosed && !s.showTimeUp, closeNudge: () => this.setState({ nudgeClosed: true }), minsLeft: Math.ceil(s.secs / 60) <= 1 ? "Less than 1 minute" : Math.ceil(s.secs / 60) + " minutes",
       qNum: cur + 1, qText: q[0], opts: opts,
       stSaved: hasSaved && !dirty, stDirty: dirty, stNone: !hasSaved && !dirty,
       showClear: sel !== undefined && sel !== null,
