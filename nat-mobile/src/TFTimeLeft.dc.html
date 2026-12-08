@@ -70,6 +70,7 @@ button{font-family:inherit}
         <span style="font-size: 16px; line-height: 24px; font-weight: 600; font-variant-numeric: tabular-nums">{{ timeText }}</span>
       </div>
       <button class="btn btn-md btn-neutral" onClick="{{ openInstr }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M12 9.4C12 7.15979 12 6.03968 12.436 5.18404C12.8195 4.43139 13.4314 3.81947 14.184 3.43597C15.0397 3 16.1598 3 18.4 3H18.8C19.9201 3 20.4802 3 20.908 3.21799C21.2843 3.40973 21.5903 3.71569 21.782 4.09202C22 4.51984 22 5.07989 22 6.2V14.8C22 15.9201 22 16.4802 21.782 16.908C21.5903 17.2843 21.2843 17.5903 20.908 17.782C20.4802 18 19.9201 18 18.8 18H17.4252C16.1729 18 15.5467 18 14.9784 18.1726C14.4752 18.3254 14.0071 18.5759 13.6009 18.9098C13.142 19.287 12.7947 19.808 12.1001 20.8499L12 21L11.8999 20.8499C11.2053 19.808 10.858 19.287 10.3991 18.9098C9.99286 18.5759 9.52476 18.3254 9.02161 18.1726C8.45325 18 7.82711 18 6.57482 18H5.2C4.07989 18 3.51984 18 3.09202 17.782C2.71569 17.5903 2.40973 17.2843 2.21799 16.908C2 16.4802 2 15.9201 2 14.8V6.2C2 5.07989 2 4.51984 2.21799 4.09202C2.40973 3.71569 2.71569 3.40973 3.09202 3.21799C3.51984 3 4.07989 3 5.2 3H5.6C7.84021 3 8.96031 3 9.81596 3.43597C10.5686 3.81947 11.1805 4.43139 11.564 5.18404C12 6.03968 12 7.15979 12 9.4ZM12 21V9.4"/></svg>Instructions</button>
+      <button class="btn btn-md btn-primary" onClick="{{ openSubmit }}">Submit section</button>
     </sc-if>
   </header>
 
@@ -93,7 +94,7 @@ button{font-family:inherit}
               <li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px; color: #334155"><span style="color: #2563eb; padding-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>You can change a saved answer anytime before you submit.</li>
               <li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px; color: #334155"><span style="color: #2563eb; padding-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>Use Mark for review to come back to a question later.</li>
               <li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px; color: #334155"><span style="color: #2563eb; padding-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>Answered &amp; marked questions are evaluated.</li>
-              <li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px; color: #334155"><span style="color: #2563eb; padding-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>The test auto-submits when the timer ends.</li>
+              <li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px; color: #334155"><span style="color: #2563eb; padding-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>The section auto-submits when the timer ends.</li>
             </ul>
           </div>
           <div style="display: flex; gap: 12px; padding: 16px; border-radius: 8px; background: #eff6ff; color: #1e40af; font-size: 14px; line-height: 20px">
@@ -129,7 +130,7 @@ button{font-family:inherit}
           <div style="padding: 32px; display: flex; flex-direction: column; gap: 24px">
             <sc-if value="{{ isMarked }}" hint-placeholder-val="{{ false }}">
               <div style="display: flex">
-                <span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 6px; background: #f3e8ff; color: #6b21a8; font-size: 14px; font-weight: 500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M19 21V7.8C19 6.11984 19 5.27976 18.673 4.63803C18.3854 4.07354 17.9265 3.6146 17.362 3.32698C16.7202 3 15.8802 3 14.2 3H9.8C8.11984 3 7.27976 3 6.63803 3.32698C6.07354 3.6146 5.6146 4.07354 5.32698 4.63803C5 5.27976 5 6.11984 5 7.8V21L12 17L19 21Z"/></svg>Marked for review</span>
+                <span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 6px; background: #fef3c7; color: #92400e; font-size: 14px; font-weight: 500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M19 21V7.8C19 6.11984 19 5.27976 18.673 4.63803C18.3854 4.07354 17.9265 3.6146 17.362 3.32698C16.7202 3 15.8802 3 14.2 3H9.8C8.11984 3 7.27976 3 6.63803 3.32698C6.07354 3.6146 5.6146 4.07354 5.32698 4.63803C5 5.27976 5 6.11984 5 7.8V21L12 17L19 21Z"/></svg>Marked for review</span>
               </div>
             </sc-if>
             <h1 style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 500; color: #0f172a; overflow-wrap: anywhere">{{ qText }}</h1>
@@ -187,22 +188,19 @@ button{font-family:inherit}
           </div>
           <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
             <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="25">
-              <button class="tile" style="{{ t.style }}" aria-label="{{ t.label }}" onClick="{{ t.go }}">{{ t.n }}<sc-if value="{{ t.badge }}" hint-placeholder-val="{{ false }}"><i style="position: absolute; top: -4px; right: -4px; width: 12px; height: 12px; border-radius: 50%; background: #9333ea; border: 2px solid #ffffff"></i></sc-if></button>
+              <button class="tile" style="{{ t.style }}" aria-label="{{ t.label }}" onClick="{{ t.go }}">{{ t.n }}<sc-if value="{{ t.badge }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -6px; right: -6px; width: 16px; height: 16px; border-radius: 50%; background: #F59E0B; border: 1.5px solid #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="M19 21V7.8C19 6.12 19 5.28 18.673 4.638C18.385 4.074 17.926 3.615 17.362 3.327C16.72 3 15.88 3 14.2 3H9.8C8.12 3 7.28 3 6.638 3.327C6.074 3.615 5.615 4.074 5.327 4.638C5 5.28 5 6.12 5 7.8V21L12 17L19 21Z"/></svg></span></sc-if></button>
             </sc-for>
           </div>
           <div style="height: 1px; background: #e2e8f0"></div>
           <div style="display: flex; flex-direction: column; gap: 16px">
-            <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 20px; color: #475569">
-              <li style="display: flex; align-items: center; gap: 10px"><span style="width: 14px; height: 14px; border-radius: 4px; background: #15803d; flex: none"></span><span style="flex: 1">Answered</span><b style="font-weight: 600; color: #0f172a; font-variant-numeric: tabular-nums">{{ cAns }}</b></li>
-              <li style="display: flex; align-items: center; gap: 10px"><span style="position: relative; width: 14px; height: 14px; border-radius: 4px; background: #15803d; flex: none"><i style="position: absolute; top: -3px; right: -3px; width: 8px; height: 8px; border-radius: 50%; background: #9333ea; border: 1.5px solid #ffffff"></i></span><span style="flex: 1">Answered &amp; marked</span><b style="font-weight: 600; color: #0f172a; font-variant-numeric: tabular-nums">{{ cBoth }}</b></li>
-              <li style="display: flex; align-items: center; gap: 10px"><span style="width: 14px; height: 14px; border-radius: 4px; background: #f3e8ff; border: 1px solid #d8b4fe; flex: none"></span><span style="flex: 1">Marked for review</span><b style="font-weight: 600; color: #0f172a; font-variant-numeric: tabular-nums">{{ cMarked }}</b></li>
-              <li style="display: flex; align-items: center; gap: 10px"><span style="width: 14px; height: 14px; border-radius: 4px; background: #ffffff; border: 1px solid #cbd5e1; flex: none"></span><span style="flex: 1">Not answered</span><b style="font-weight: 600; color: #0f172a; font-variant-numeric: tabular-nums">{{ cNa }}</b></li>
+            <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 20px; color: #334155">
+              <li style="display: flex; align-items: center; gap: 10px"><span style="width: 24px; height: 24px; border-radius: 6px; background: #F0FDF4; border: 1px solid #16A34A; flex: none"></span><span style="flex: 1">Answered</span><b style="font-weight: 500; color: #0F172A; font-variant-numeric: tabular-nums">{{ cAns }}</b></li>
+              <li style="display: flex; align-items: center; gap: 10px"><span style="position: relative; width: 24px; height: 24px; border-radius: 6px; background: #F0FDF4; border: 1px solid #16A34A; flex: none"><span style="position: absolute; top: -6px; right: -6px; width: 16px; height: 16px; border-radius: 50%; background: #F59E0B; border: 1.5px solid #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="M19 21V7.8C19 6.12 19 5.28 18.673 4.638C18.385 4.074 17.926 3.615 17.362 3.327C16.72 3 15.88 3 14.2 3H9.8C8.12 3 7.28 3 6.638 3.327C6.074 3.615 5.615 4.074 5.327 4.638C5 5.28 5 6.12 5 7.8V21L12 17L19 21Z"/></svg></span></span><span style="flex: 1">Answered &amp; marked</span><b style="font-weight: 500; color: #0F172A; font-variant-numeric: tabular-nums">{{ cBoth }}</b></li>
+              <li style="display: flex; align-items: center; gap: 10px"><span style="width: 24px; height: 24px; border-radius: 6px; background: #FFFBEB; border: 1px solid #F59E0B; flex: none; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="#D97706" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="M19 21V7.8C19 6.12 19 5.28 18.673 4.638C18.385 4.074 17.926 3.615 17.362 3.327C16.72 3 15.88 3 14.2 3H9.8C8.12 3 7.28 3 6.638 3.327C6.074 3.615 5.615 4.074 5.327 4.638C5 5.28 5 6.12 5 7.8V21L12 17L19 21Z"/></svg></span><span style="flex: 1">Marked for review</span><b style="font-weight: 500; color: #0F172A; font-variant-numeric: tabular-nums">{{ cMarked }}</b></li>
+              <li style="display: flex; align-items: center; gap: 10px"><span style="width: 24px; height: 24px; border-radius: 6px; background: #FFFFFF; border: 1px solid #CBD5E1; flex: none"></span><span style="flex: 1">Not answered</span><b style="font-weight: 500; color: #0F172A; font-variant-numeric: tabular-nums">{{ cNa }}</b></li>
             </ul>
             <p style="margin: 0; display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 8px; background: #f8fafc; font-size: 14px; line-height: 20px; color: #475569"><span style="padding-top: 2px; color: #64748b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M12 16V12M12 8H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>Answered &amp; marked questions are evaluated.</p>
           </div>
-        </div>
-        <div style="padding: 16px 24px; border-top: 1px solid #e2e8f0">
-          <button class="btn btn-lg btn-primary" style="width: 100%" onClick="{{ openSubmit }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M10.4995 13.5001L20.9995 3.00005M10.6271 13.8281L13.2552 20.5861C13.4867 21.1815 13.6025 21.4791 13.7693 21.566C13.9139 21.6414 14.0862 21.6415 14.2308 21.5663C14.3977 21.4796 14.5139 21.1821 14.7461 20.587L21.3364 3.69925C21.5461 3.16207 21.6509 2.89348 21.5935 2.72185C21.5437 2.5728 21.4268 2.45583 21.2777 2.40604C21.1061 2.34871 20.8375 2.45352 20.3003 2.66315L3.41258 9.25349C2.8175 9.48572 2.51997 9.60183 2.43326 9.76873C2.35809 9.91342 2.35819 10.0857 2.43353 10.2303C2.52043 10.3971 2.81811 10.5128 3.41345 10.7444L10.1715 13.3725C10.2923 13.4195 10.3527 13.443 10.4036 13.4793C10.4487 13.5114 10.4881 13.5509 10.5203 13.596C10.5566 13.6468 10.5801 13.7073 10.6271 13.8281Z"/></svg>Submit test</button>
         </div>
       </aside>
     </div>
@@ -233,11 +231,11 @@ button{font-family:inherit}
     <div style="position: fixed; inset: 0; background: rgba(100,116,139,.75); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 20">
       <div role="dialog" aria-modal="true" aria-labelledby="sb-t" style="width: 100%; max-width: 480px; background: #ffffff; border-radius: 8px; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04)">
         <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 12px 24px; border-bottom: 1px solid #e2e8f0">
-          <h2 id="sb-t" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: #0f172a">Submit test</h2>
+          <h2 id="sb-t" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: #0f172a">Submit section</h2>
           <button class="btn btn-ghost" aria-label="Close" onClick="{{ closeSubmit }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M18 6L6 18M6 6L18 18"/></svg></button>
         </div>
         <div style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
-          <p style="margin: 0; font-size: 16px; line-height: 24px; color: #1e293b">Submit your test? You can’t change answers after this.</p>
+          <p style="margin: 0; font-size: 16px; line-height: 24px; color: #1e293b">Submit this section? You can’t change answers after this.</p>
           <div style="border: 1px solid #e2e8f0; border-radius: 8px">
             <div style="display: flex; justify-content: space-between; padding: 12px 16px; font-size: 14px; line-height: 20px; color: #334155"><span>Answered</span><b style="font-weight: 600; color: #0f172a">{{ cAnsAll }} / 25</b></div>
             <div style="display: flex; justify-content: space-between; padding: 12px 16px; font-size: 14px; line-height: 20px; color: #334155; border-top: 1px solid #e2e8f0"><span>Not answered</span><b style="font-weight: 600; color: #0f172a">{{ cNa }}</b></div>
@@ -282,7 +280,7 @@ button{font-family:inherit}
           <li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px; color: #334155"><span style="color: #2563eb; padding-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>You can change a saved answer anytime before you submit.</li>
           <li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px; color: #334155"><span style="color: #2563eb; padding-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>Use Mark for review to come back to a question later.</li>
           <li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px; color: #334155"><span style="color: #2563eb; padding-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>Answered &amp; marked questions are evaluated.</li>
-          <li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px; color: #334155"><span style="color: #2563eb; padding-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>The test auto-submits when the timer ends.</li>
+          <li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px; color: #334155"><span style="color: #2563eb; padding-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>The section auto-submits when the timer ends.</li>
         </ul>
         <div style="display: flex; justify-content: flex-end; padding: 16px 24px; border-top: 1px solid #e2e8f0">
           <button class="btn btn-md btn-primary" onClick="{{ closeInstr }}">Got it</button>
@@ -296,7 +294,7 @@ button{font-family:inherit}
       <div role="alertdialog" aria-modal="true" aria-labelledby="tu-t" style="width: 100%; max-width: 440px; background: #ffffff; border-radius: 8px; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04); padding: 32px 24px 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
         <div style="width: 48px; height: 48px; border-radius: 50%; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="2" vector-effect="non-scaling-stroke" d="M12 6V12L16 14M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></div>
         <h2 id="tu-t" style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 600; color: #0f172a">Time’s up</h2>
-        <p style="margin: 0; font-size: 16px; line-height: 24px; color: #475569">Your test was submitted automatically with {{ cAnsAll }} saved answers.</p>
+        <p style="margin: 0; font-size: 16px; line-height: 24px; color: #475569">Your section was submitted automatically with {{ cAnsAll }} saved answers.</p>
         <button class="btn btn-lg btn-primary" style="width: 100%" onClick="{{ finish }}">View summary</button>
       </div>
     </div>
@@ -380,10 +378,10 @@ class Component extends DCLogic {
       var a = s.ans[i] !== undefined, m = !!s.marked[i];
       if (a && m) cBoth++; else if (a) cAns++; else if (m) cMarked++; else cNa++;
       var cu = i === cur;
-      var bg = a ? "#15803d" : (m ? "#f3e8ff" : (cu ? "#eff6ff" : "#ffffff"));
-      var fg = a ? "#ffffff" : (m ? "#6b21a8" : (cu ? "#1d4ed8" : "#334155"));
-      var bd = cu ? "#2563eb" : (a ? "#15803d" : (m ? "#d8b4fe" : "#e2e8f0"));
-      var ring = cu ? "box-shadow: inset 0 0 0 1px " + (a ? "#ffffff" : "#2563eb") + ", 0 0 0 1px #2563eb;" : "";
+      var bg = a ? "#F0FDF4" : (m ? "#FFFBEB" : (cu ? "#EFF6FF" : "#FFFFFF"));
+      var fg = a ? "#166534" : (m ? "#92400E" : (cu ? "#1D4ED8" : "#334155"));
+      var bd = cu ? "#2563EB" : (a ? "#16A34A" : (m ? "#F59E0B" : "#E2E8F0"));
+      var ring = cu ? "box-shadow: 0 0 0 1px #2563EB;" : "";
       var state = a && m ? "answered and marked" : a ? "answered" : m ? "marked for review" : "not answered";
       (function (ix, self) {
         tiles.push({ n: ix + 1, badge: a && m, label: "Question " + (ix + 1) + ", " + state + (ix === cur ? ", current" : ""),
@@ -411,7 +409,7 @@ class Component extends DCLogic {
       clear: () => { var a = Object.assign({}, s.ans); delete a[cur]; this.setState({ ans: a, draft: null }); },
       isMarked: isMarked, notMarked: !isMarked, markPressed: isMarked ? "true" : "false",
       markLabel: isMarked ? "Marked" : "Mark for review",
-      markStyle: isMarked ? "background: #faf5ff; border-color: #c084fc; color: #6b21a8" : "",
+      markStyle: isMarked ? "background: #fffbeb; border-color: #f59e0b; color: #92400e" : "",
       toggleMark: () => { var m = Object.assign({}, s.marked); if (m[cur]) delete m[cur]; else m[cur] = true; this.setState({ marked: m }); },
       prevDisabled: cur === 0, nextDisabled: isLast,
       goPrev: () => this.go(cur - 1), goNext: () => this.go(cur + 1),
@@ -420,7 +418,7 @@ class Component extends DCLogic {
       save: () => { var a = this.commit(); if (isLast) this.setState({ ans: a, draft: null }); else this.setState({ ans: a, draft: null, cur: cur + 1 }); },
       tiles: tiles, cAns: cAns, cBoth: cBoth, cMarked: cMarked, cNa: cNa, cAnsAll: cAns + cBoth,
       hasDirty: dirty,
-      progStyle: "height: 100%; border-radius: 999px; background: #15803d; transition: width .2s; width: " + ((cAns + cBoth) / 25 * 100) + "%",
+      progStyle: "height: 100%; border-radius: 999px; background: #16a34a; transition: width .2s; width: " + ((cAns + cBoth) / 25 * 100) + "%",
       showSubmit: s.showSubmit, openSubmit: () => this.setState({ showSubmit: true }), closeSubmit: () => this.setState({ showSubmit: false }),
       confirmSubmit: () => this.setState({ showSubmit: false, step: "done", draft: null, used: TOTAL - s.secs }),
       showLeave: s.showLeave, closeLeave: () => this.setState({ showLeave: false, leaveTo: null }),
@@ -428,7 +426,7 @@ class Component extends DCLogic {
       saveAndGo: () => { var a = this.commit(); this.setState({ ans: a, draft: null, cur: s.leaveTo, showLeave: false, leaveTo: null }); },
       showInstr: s.showInstr, openInstr: () => this.setState({ showInstr: true }), closeInstr: () => this.setState({ showInstr: false }),
       showTimeUp: s.showTimeUp, finish: () => this.setState({ showTimeUp: false, step: "done" }),
-      doneTitle: used >= TOTAL ? "Test auto-submitted" : "Test submitted",
+      doneTitle: used >= TOTAL ? "Section auto-submitted" : "Section submitted",
       dAns: cAns + cBoth, dNa: cNa, dMarked: cMarked + cBoth, dTime: Math.floor(used / 60) + " min " + (used % 60) + " sec",
       restart: () => this.setState({ step: "intro", agreed: false, ans: {}, marked: {}, cur: 0, draft: null, secs: TOTAL, used: 0 })
     };
