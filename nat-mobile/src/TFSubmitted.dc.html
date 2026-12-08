@@ -56,7 +56,7 @@ button{font-family:inherit}
 <div style="min-height: 100vh; display: flex; flex-direction: column; background: #f8fafc">
 
   <!-- Header -->
-  <header style="height: 64px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 24px; background: #ffffff; border-bottom: 1px solid #e2e8f0">
+  <header style="position: sticky; top: 0; z-index: 10; height: 64px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 24px; background: #ffffff; border-bottom: 1px solid #e2e8f0">
     <div style="display: flex; align-items: center; gap: 12px; min-width: 0">
       <div style="width: 32px; height: 32px; border-radius: 8px; background: #2563eb; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; letter-spacing: 0.02em">N</div>
       <span style="font-size: 18px; line-height: 28px; font-weight: 700; color: #0f172a">NAT</span>
@@ -127,14 +127,11 @@ button{font-family:inherit}
         </sc-if>
         <section style="width: 100%; max-width: 880px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.08); display: flex; flex-direction: column">
           <div style="padding: 32px; display: flex; flex-direction: column; gap: 24px">
-            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
-              <span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #2563eb">Question {{ qNum }}</span>
-              <span style="display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 6px; background: #f1f5f9; color: #334155; font-size: 14px; font-weight: 500">Single answer</span>
-              <div style="flex: 1"></div>
-              <sc-if value="{{ isMarked }}" hint-placeholder-val="{{ false }}">
+            <sc-if value="{{ isMarked }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex">
                 <span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 6px; background: #f3e8ff; color: #6b21a8; font-size: 14px; font-weight: 500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M19 21V7.8C19 6.11984 19 5.27976 18.673 4.63803C18.3854 4.07354 17.9265 3.6146 17.362 3.32698C16.7202 3 15.8802 3 14.2 3H9.8C8.11984 3 7.27976 3 6.63803 3.32698C6.07354 3.6146 5.6146 4.07354 5.32698 4.63803C5 5.27976 5 6.11984 5 7.8V21L12 17L19 21Z"/></svg>Marked for review</span>
-              </sc-if>
-            </div>
+              </div>
+            </sc-if>
             <h1 style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 500; color: #0f172a; overflow-wrap: anywhere">{{ qText }}</h1>
             <div role="radiogroup" aria-label="Options" style="display: flex; flex-direction: column; gap: 12px">
               <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4">
@@ -236,7 +233,7 @@ button{font-family:inherit}
     <div style="position: fixed; inset: 0; background: rgba(100,116,139,.75); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 20">
       <div role="dialog" aria-modal="true" aria-labelledby="sb-t" style="width: 100%; max-width: 480px; background: #ffffff; border-radius: 8px; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04)">
         <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 12px 24px; border-bottom: 1px solid #e2e8f0">
-          <h2 id="sb-t" style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #64748b">Submit test</h2>
+          <h2 id="sb-t" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: #0f172a">Submit test</h2>
           <button class="btn btn-ghost" aria-label="Close" onClick="{{ closeSubmit }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M18 6L6 18M6 6L18 18"/></svg></button>
         </div>
         <div style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
@@ -261,7 +258,7 @@ button{font-family:inherit}
     <div style="position: fixed; inset: 0; background: rgba(100,116,139,.75); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 20">
       <div role="dialog" aria-modal="true" aria-labelledby="lv-t" style="width: 100%; max-width: 440px; background: #ffffff; border-radius: 8px; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04)">
         <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 12px 24px; border-bottom: 1px solid #e2e8f0">
-          <h2 id="lv-t" style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #64748b">Answer not saved</h2>
+          <h2 id="lv-t" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: #0f172a">Answer not saved</h2>
           <button class="btn btn-ghost" aria-label="Close" onClick="{{ closeLeave }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M18 6L6 18M6 6L18 18"/></svg></button>
         </div>
         <p style="margin: 0; padding: 24px; font-size: 16px; line-height: 24px; color: #1e293b">You picked an option on question {{ qNum }} but didn’t save it.</p>
@@ -277,7 +274,7 @@ button{font-family:inherit}
     <div style="position: fixed; inset: 0; background: rgba(100,116,139,.75); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 20">
       <div role="dialog" aria-modal="true" aria-labelledby="in-t" style="width: 100%; max-width: 560px; background: #ffffff; border-radius: 8px; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04)">
         <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 12px 24px; border-bottom: 1px solid #e2e8f0">
-          <h2 id="in-t" style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #64748b">Instructions</h2>
+          <h2 id="in-t" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: #0f172a">Instructions</h2>
           <button class="btn btn-ghost" aria-label="Close" onClick="{{ closeInstr }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M18 6L6 18M6 6L18 18"/></svg></button>
         </div>
         <ul style="margin: 0; padding: 24px; list-style: none; display: flex; flex-direction: column; gap: 12px">
