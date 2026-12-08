@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFFFFF">
+<title>NAT · Question screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1e293b;background:#f8fafc;-webkit-font-smoothing:antialiased}
+a{color:#2563eb}a:hover{color:#1d4ed8}
+*{box-sizing:border-box}
+button{font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;font-size:14px;line-height:20px;font-weight:500;cursor:pointer;border:1px solid transparent;transition:background .12s,border-color .12s,box-shadow .12s;white-space:nowrap}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 3px #bfdbfe}
+.btn-lg{height:44px;padding:0 24px}
+.btn-md{height:36px;padding:0 16px}
+.btn-primary{background:#2563eb;color:#fff;box-shadow:inset 0 -1px 0 rgba(0,0,0,.2),0 1px 0 rgba(0,0,0,.08)}
+.btn-primary:hover{background:#1d4ed8}
+.btn-primary:active{background:#1e40af}
+.btn-primary:disabled{background:#93c5fd;box-shadow:none;cursor:not-allowed}
+.btn-neutral{background:#fff;color:#334155;border-color:#cbd5e1;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.btn-neutral:hover{background:#f8fafc}
+.btn-neutral:active{background:#f1f5f9}
+.btn-neutral:disabled{color:#94a3b8;background:#fff;border-color:#e2e8f0;box-shadow:none;cursor:not-allowed}
+.btn-plain{background:transparent;color:#2563eb;height:28px;padding:0 4px;border-radius:6px}
+.btn-plain:hover{color:#1d4ed8;background:#eff6ff}
+.btn-icon{width:44px;height:44px;padding:0}
+.btn-ghost{background:transparent;color:#64748b;width:32px;height:32px;padding:0;border-radius:6px}
+.btn-ghost:hover{background:#f1f5f9;color:#334155}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:16px;border-radius:8px;border:1px solid #e2e8f0;background:#fff;text-align:left;font-size:16px;line-height:24px;color:#1e293b;cursor:pointer;transition:background .12s,border-color .12s}
+.opt:hover{border-color:#cbd5e1;background:#f8fafc}
+.opt:focus-visible{outline:none;box-shadow:0 0 0 3px #bfdbfe}
+.opt.on{background:#eff6ff;border-color:#2563eb;box-shadow:inset 0 0 0 1px #2563eb}
+.radio{width:16px;height:16px;border-radius:50%;border:1px solid #cbd5e1;background:#fff;flex:none;display:flex;align-items:center;justify-content:center}
+.opt.on .radio{background:#2563eb;border-color:#2563eb}
+.radio i{width:6px;height:6px;border-radius:50%;background:#fff;display:none}
+.opt.on .radio i{display:block}
+.tile{position:relative;height:44px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;transition:filter .12s}
+.tile:hover{filter:brightness(.96)}
+.tile:focus-visible{outline:none;box-shadow:0 0 0 3px #bfdbfe}
+.tip{position:relative;display:inline-flex}
+.tip-b{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;font-size:14px;line-height:20px;font-weight:400;padding:6px 10px;border-radius:6px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;z-index:5;box-shadow:0 4px 6px -1px rgba(0,0,0,.1)}
+.tip:hover .tip-b{opacity:1}
+.tip-r .tip-b{left:auto;right:0;transform:none}
+.check{width:16px;height:16px;border-radius:4px;border:1px solid #cbd5e1;background:#fff;flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
+.check.on{background:#2563eb;border-color:#2563eb}
+.chkrow{display:flex;align-items:center;gap:12px;cursor:pointer;background:none;border:0;padding:0;font-size:14px;line-height:20px;color:#334155;text-align:left}
+.chkrow:focus-visible{outline:none;box-shadow:0 0 0 3px #bfdbfe;border-radius:4px}
+</style>
+<style>html,body{height:100%;background:#FFFFFF;overscroll-behavior:none}#app{min-height:100%}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #f8fafc">
+
+  <!-- Header -->
+  <header style="height: 64px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 24px; background: #ffffff; border-bottom: 1px solid #e2e8f0">
+    <div style="display: flex; align-items: center; gap: 12px; min-width: 0">
+      <div style="width: 32px; height: 32px; border-radius: 8px; background: #2563eb; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; letter-spacing: 0.02em">N</div>
+      <span style="font-size: 18px; line-height: 28px; font-weight: 700; color: #0f172a">NAT</span>
+      <span style="width: 1px; height: 24px; background: #e2e8f0"></span>
+      <span style="font-size: 16px; line-height: 24px; font-weight: 500; color: #334155; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Aptitude test · Quantitative &amp; logical reasoning</span>
+    </div>
+    <div style="flex: 1"></div>
+    <sc-if value="{{ isTest }}" hint-placeholder-val="{{ true }}">
+      <div style="{{ timerStyle }}" role="timer" aria-label="Time left">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M12 6V12L16 14M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg>
+        <span style="font-size: 16px; line-height: 24px; font-weight: 600; font-variant-numeric: tabular-nums">{{ timeText }}</span>
+      </div>
+      <button class="btn btn-md btn-neutral" onClick="{{ openInstr }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M12 9.4C12 7.15979 12 6.03968 12.436 5.18404C12.8195 4.43139 13.4314 3.81947 14.184 3.43597C15.0397 3 16.1598 3 18.4 3H18.8C19.9201 3 20.4802 3 20.908 3.21799C21.2843 3.40973 21.5903 3.71569 21.782 4.09202C22 4.51984 22 5.07989 22 6.2V14.8C22 15.9201 22 16.4802 21.782 16.908C21.5903 17.2843 21.2843 17.5903 20.908 17.782C20.4802 18 19.9201 18 18.8 18H17.4252C16.1729 18 15.5467 18 14.9784 18.1726C14.4752 18.3254 14.0071 18.5759 13.6009 18.9098C13.142 19.287 12.7947 19.808 12.1001 20.8499L12 21L11.8999 20.8499C11.2053 19.808 10.858 19.287 10.3991 18.9098C9.99286 18.5759 9.52476 18.3254 9.02161 18.1726C8.45325 18 7.82711 18 6.57482 18H5.2C4.07989 18 3.51984 18 3.09202 17.782C2.71569 17.5903 2.40973 17.2843 2.21799 16.908C2 16.4802 2 15.9201 2 14.8V6.2C2 5.07989 2 4.51984 2.21799 4.09202C2.40973 3.71569 2.71569 3.40973 3.09202 3.21799C3.51984 3 4.07989 3 5.2 3H5.6C7.84021 3 8.96031 3 9.81596 3.43597C10.5686 3.81947 11.1805 4.43139 11.564 5.18404C12 6.03968 12 7.15979 12 9.4ZM12 21V9.4"/></svg>Instructions</button>
+    </sc-if>
+  </header>
+
+  <!-- ============ STEP 1 · INSTRUCTIONS ============ -->
+  <sc-if value="{{ isIntro }}" hint-placeholder-val="{{ false }}">
+    <main style="flex: 1; padding: 40px 24px; display: flex; justify-content: center; align-items: flex-start">
+      <section style="width: 100%; max-width: 800px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.1); display: flex; flex-direction: column">
+        <div style="padding: 32px; display: flex; flex-direction: column; gap: 24px">
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; color: #0f172a">Before you start</h1>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
+              <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 6px; background: #f1f5f9; color: #334155; font-size: 14px; font-weight: 500">25 questions</span>
+              <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 6px; background: #f1f5f9; color: #334155; font-size: 14px; font-weight: 500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M12 6V12L16 14M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg>30 minutes</span>
+              <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 6px; background: #f1f5f9; color: #334155; font-size: 14px; font-weight: 500">One correct answer per question</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 16px">
+            <h2 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: #0f172a">How it works</h2>
+            <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+              <li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px; color: #334155"><span style="color: #2563eb; padding-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>Pick an option and select Save. Saving takes you to the next question.</li>
+              <li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px; color: #334155"><span style="color: #2563eb; padding-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>You can change a saved answer anytime before you submit.</li>
+              <li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px; color: #334155"><span style="color: #2563eb; padding-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>Use Mark for review to come back to a question later.</li>
+              <li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px; color: #334155"><span style="color: #2563eb; padding-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>Answered &amp; marked questions are evaluated.</li>
+              <li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px; color: #334155"><span style="color: #2563eb; padding-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>The test auto-submits when the timer ends.</li>
+            </ul>
+          </div>
+          <div style="display: flex; gap: 12px; padding: 16px; border-radius: 8px; background: #eff6ff; color: #1e40af; font-size: 14px; line-height: 20px">
+            <span style="color: #2563eb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M12 16V12M12 8H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>
+            <span>Don’t refresh or close this tab during the test.</span>
+          </div>
+        </div>
+        <div style="padding: 16px 32px; border-top: 1px solid #e2e8f0; display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+          <button class="chkrow" onClick="{{ toggleAgree }}" role="checkbox" aria-checked="{{ agreedAttr }}">
+            <span class="{{ agreeClass }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M20 6L9 17L4 12"/></svg></span>
+            I’ve read and understood the instructions
+          </button>
+          <div style="flex: 1"></div>
+          <button class="btn btn-lg btn-primary" disabled="{{ startDisabled }}" onClick="{{ start }}">Start test</button>
+        </div>
+      </section>
+    </main>
+  </sc-if>
+
+  <!-- ============ STEP 2 · TEST ============ -->
+  <sc-if value="{{ isTest }}" hint-placeholder-val="{{ true }}">
+    <div style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
+
+      <!-- Question area -->
+      <main style="flex: 999 1 560px; min-width: 0; padding: 32px; display: flex; flex-direction: column; align-items: center; gap: 16px">
+        <sc-if value="{{ showAlert }}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="width: 100%; max-width: 880px; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; background: #fefce8; border: 1px solid #fde68a; color: #854d0e; font-size: 14px; line-height: 20px">
+            <span style="color: #ca8a04"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M11.9998 8.99999V13M11.9998 17H12.0098M10.6151 3.89171L2.39019 18.0983C1.93398 18.8863 1.70588 19.2803 1.73959 19.6037C1.769 19.8857 1.91677 20.142 2.14613 20.3088C2.40908 20.5 2.86435 20.5 3.77487 20.5H20.2246C21.1352 20.5 21.5904 20.5 21.8534 20.3088C22.0827 20.142 22.2305 19.8857 22.2599 19.6037C22.2936 19.2803 22.0655 18.8863 21.6093 18.0983L13.3844 3.89171C12.9299 3.10654 12.7026 2.71396 12.4061 2.58211C12.1474 2.4671 11.8521 2.4671 11.5935 2.58211C11.2969 2.71396 11.0696 3.10655 10.6151 3.89171Z"/></svg></span>
+            <span><b style="font-weight: 600">{{ minsLeft }} left.</b> Your saved answers auto-submit when time runs out.</span>
+          </div>
+        </sc-if>
+        <section style="width: 100%; max-width: 880px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.08); display: flex; flex-direction: column">
+          <div style="padding: 32px; display: flex; flex-direction: column; gap: 24px">
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+              <span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #2563eb">Question {{ qNum }}</span>
+              <span style="display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 6px; background: #f1f5f9; color: #334155; font-size: 14px; font-weight: 500">Single answer</span>
+              <div style="flex: 1"></div>
+              <sc-if value="{{ isMarked }}" hint-placeholder-val="{{ false }}">
+                <span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 6px; background: #f3e8ff; color: #6b21a8; font-size: 14px; font-weight: 500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M19 21V7.8C19 6.11984 19 5.27976 18.673 4.63803C18.3854 4.07354 17.9265 3.6146 17.362 3.32698C16.7202 3 15.8802 3 14.2 3H9.8C8.11984 3 7.27976 3 6.63803 3.32698C6.07354 3.6146 5.6146 4.07354 5.32698 4.63803C5 5.27976 5 6.11984 5 7.8V21L12 17L19 21Z"/></svg>Marked for review</span>
+              </sc-if>
+            </div>
+            <h1 style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 500; color: #0f172a; overflow-wrap: anywhere">{{ qText }}</h1>
+            <div role="radiogroup" aria-label="Options" style="display: flex; flex-direction: column; gap: 12px">
+              <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4">
+                <button class="{{ o.cls }}" role="radio" aria-checked="{{ o.checked }}" onClick="{{ o.pick }}">
+                  <span class="radio"><i></i></span>
+                  <span style="flex: 1; min-width: 0; overflow-wrap: anywhere">{{ o.text }}</span>
+                </button>
+              </sc-for>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; min-height: 28px">
+              <sc-if value="{{ stSaved }}" hint-placeholder-val="{{ false }}">
+                <span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 6px; background: #dcfce7; color: #166534; font-size: 14px; font-weight: 500"><i style="width: 6px; height: 6px; border-radius: 50%; background: #16a34a"></i>Saved</span>
+              </sc-if>
+              <sc-if value="{{ stDirty }}" hint-placeholder-val="{{ false }}">
+                <span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 6px; background: #fef9c3; color: #854d0e; font-size: 14px; font-weight: 500"><i style="width: 6px; height: 6px; border-radius: 50%; background: #ca8a04"></i>Not saved</span>
+              </sc-if>
+              <sc-if value="{{ stNone }}" hint-placeholder-val="{{ true }}">
+                <span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 6px; background: #f1f5f9; color: #334155; font-size: 14px; font-weight: 500"><i style="width: 6px; height: 6px; border-radius: 50%; background: #64748b"></i>Not answered</span>
+              </sc-if>
+              <sc-if value="{{ showClear }}" hint-placeholder-val="{{ false }}">
+                <button class="btn btn-plain" onClick="{{ clear }}">Clear answer</button>
+              </sc-if>
+            </div>
+          </div>
+          <footer style="padding: 16px 24px; border-top: 1px solid #e2e8f0; display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+            <div style="display: flex; align-items: center; gap: 8px">
+              <span class="tip"><button class="btn btn-icon btn-neutral" aria-label="Previous question" disabled="{{ prevDisabled }}" onClick="{{ goPrev }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M15 18L9 12L15 6"/></svg></button><span class="tip-b">Previous question</span></span>
+              <span style="min-width: 56px; text-align: center; font-size: 14px; line-height: 20px; font-weight: 500; color: #475569; font-variant-numeric: tabular-nums">{{ qNum }} / 25</span>
+              <span class="tip"><button class="btn btn-icon btn-neutral" aria-label="Next question" disabled="{{ nextDisabled }}" onClick="{{ goNext }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M9 18L15 12L9 6"/></svg></button><span class="tip-b">Next question</span></span>
+            </div>
+            <div style="flex: 1"></div>
+            <button class="btn btn-lg btn-neutral" aria-pressed="{{ markPressed }}" style="{{ markStyle }}" onClick="{{ toggleMark }}">
+              <sc-if value="{{ isMarked }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M9 10.5L11 12.5L15.5 8M19 21V7.8C19 6.11984 19 5.27976 18.673 4.63803C18.3854 4.07354 17.9265 3.6146 17.362 3.32698C16.7202 3 15.8802 3 14.2 3H9.8C8.11984 3 7.27976 3 6.63803 3.32698C6.07354 3.6146 5.6146 4.07354 5.32698 4.63803C5 5.27976 5 6.11984 5 7.8V21L12 17L19 21Z"/></svg></sc-if>
+              <sc-if value="{{ notMarked }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M19 21V7.8C19 6.11984 19 5.27976 18.673 4.63803C18.3854 4.07354 17.9265 3.6146 17.362 3.32698C16.7202 3 15.8802 3 14.2 3H9.8C8.11984 3 7.27976 3 6.63803 3.32698C6.07354 3.6146 5.6146 4.07354 5.32698 4.63803C5 5.27976 5 6.11984 5 7.8V21L12 17L19 21Z"/></svg></sc-if>
+              {{ markLabel }}
+            </button>
+            <span class="tip tip-r"><button class="btn btn-lg btn-primary" disabled="{{ saveDisabled }}" onClick="{{ save }}">Save</button><span class="tip-b">{{ saveTip }}</span></span>
+          </footer>
+        </section>
+      </main>
+
+      <!-- Question panel -->
+      <aside aria-label="All questions" style="flex: 1 1 360px; max-width: 100%; background: #ffffff; border-left: 1px solid #e2e8f0; padding: 24px; display: flex; flex-direction: column; gap: 24px">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <h2 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: #0f172a">Questions</h2>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 20px; color: #334155">
+            <li style="display: flex; align-items: center; gap: 12px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #15803d"></span><span style="flex: 1">Answered</span><b style="font-weight: 600; color: #0f172a; font-variant-numeric: tabular-nums">{{ cAns }}</b></li>
+            <li style="display: flex; align-items: center; gap: 12px"><span style="position: relative; width: 16px; height: 16px; border-radius: 4px; background: #15803d"><i style="position: absolute; top: -3px; right: -3px; width: 8px; height: 8px; border-radius: 50%; background: #9333ea; border: 1.5px solid #ffffff"></i></span><span style="flex: 1">Answered &amp; marked</span><b style="font-weight: 600; color: #0f172a; font-variant-numeric: tabular-nums">{{ cBoth }}</b></li>
+            <li style="display: flex; align-items: center; gap: 12px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #f3e8ff; border: 1px solid #c084fc"></span><span style="flex: 1">Marked for review</span><b style="font-weight: 600; color: #0f172a; font-variant-numeric: tabular-nums">{{ cMarked }}</b></li>
+            <li style="display: flex; align-items: center; gap: 12px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #ffffff; border: 1px solid #cbd5e1"></span><span style="flex: 1">Not answered</span><b style="font-weight: 600; color: #0f172a; font-variant-numeric: tabular-nums">{{ cNa }}</b></li>
+          </ul>
+          <p style="margin: 0; display: flex; gap: 8px; font-size: 14px; line-height: 20px; color: #64748b"><span style="padding-top: 2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M12 16V12M12 8H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>Answered &amp; marked questions are evaluated.</p>
+        </div>
+        <div style="height: 1px; background: #e2e8f0"></div>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+          <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="25">
+            <button class="tile" style="{{ t.style }}" aria-label="{{ t.label }}" onClick="{{ t.go }}">{{ t.n }}<sc-if value="{{ t.badge }}" hint-placeholder-val="{{ false }}"><i style="position: absolute; top: -4px; right: -4px; width: 12px; height: 12px; border-radius: 50%; background: #9333ea; border: 2px solid #ffffff"></i></sc-if></button>
+          </sc-for>
+        </div>
+        <div style="flex: 1"></div>
+        <button class="btn btn-lg btn-primary" style="width: 100%" onClick="{{ openSubmit }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M10.4995 13.5001L20.9995 3.00005M10.6271 13.8281L13.2552 20.5861C13.4867 21.1815 13.6025 21.4791 13.7693 21.566C13.9139 21.6414 14.0862 21.6415 14.2308 21.5663C14.3977 21.4796 14.5139 21.1821 14.7461 20.587L21.3364 3.69925C21.5461 3.16207 21.6509 2.89348 21.5935 2.72185C21.5437 2.5728 21.4268 2.45583 21.2777 2.40604C21.1061 2.34871 20.8375 2.45352 20.3003 2.66315L3.41258 9.25349C2.8175 9.48572 2.51997 9.60183 2.43326 9.76873C2.35809 9.91342 2.35819 10.0857 2.43353 10.2303C2.52043 10.3971 2.81811 10.5128 3.41345 10.7444L10.1715 13.3725C10.2923 13.4195 10.3527 13.443 10.4036 13.4793C10.4487 13.5114 10.4881 13.5509 10.5203 13.596C10.5566 13.6468 10.5801 13.7073 10.6271 13.8281Z"/></svg>Submit test</button>
+      </aside>
+    </div>
+  </sc-if>
+
+  <!-- ============ STEP 3 · SUBMITTED ============ -->
+  <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+    <main style="flex: 1; padding: 40px 24px; display: flex; justify-content: center; align-items: flex-start">
+      <section style="width: 100%; max-width: 560px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.1); padding: 40px 32px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+        <div style="width: 56px; height: 56px; border-radius: 50%; background: #dcfce7; color: #16a34a; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="2" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; color: #0f172a">{{ doneTitle }}</h1>
+          <p style="margin: 0; font-size: 16px; line-height: 24px; color: #475569">Your answers are recorded. You can close this tab now.</p>
+        </div>
+        <div style="width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; text-align: left">
+          <div style="padding: 16px; border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; line-height: 20px; color: #64748b">Answered</span><b style="font-size: 20px; line-height: 28px; font-weight: 600; color: #0f172a">{{ dAns }} / 25</b></div>
+          <div style="padding: 16px; border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; line-height: 20px; color: #64748b">Not answered</span><b style="font-size: 20px; line-height: 28px; font-weight: 600; color: #0f172a">{{ dNa }}</b></div>
+          <div style="padding: 16px; border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; line-height: 20px; color: #64748b">Marked for review</span><b style="font-size: 20px; line-height: 28px; font-weight: 600; color: #0f172a">{{ dMarked }}</b></div>
+          <div style="padding: 16px; border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; line-height: 20px; color: #64748b">Time taken</span><b style="font-size: 20px; line-height: 28px; font-weight: 600; color: #0f172a">{{ dTime }}</b></div>
+        </div>
+        <button class="btn btn-lg btn-neutral" onClick="{{ restart }}">Back to start</button>
+      </section>
+    </main>
+  </sc-if>
+
+  <!-- ============ DIALOGS ============ -->
+  <sc-if value="{{ showSubmit }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; background: rgba(100,116,139,.75); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 20">
+      <div role="dialog" aria-modal="true" aria-labelledby="sb-t" style="width: 100%; max-width: 480px; background: #ffffff; border-radius: 8px; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04)">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 12px 24px; border-bottom: 1px solid #e2e8f0">
+          <h2 id="sb-t" style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #64748b">Submit test</h2>
+          <button class="btn btn-ghost" aria-label="Close" onClick="{{ closeSubmit }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M18 6L6 18M6 6L18 18"/></svg></button>
+        </div>
+        <div style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+          <p style="margin: 0; font-size: 16px; line-height: 24px; color: #1e293b">Submit your test? You can’t change answers after this.</p>
+          <div style="border: 1px solid #e2e8f0; border-radius: 8px">
+            <div style="display: flex; justify-content: space-between; padding: 12px 16px; font-size: 14px; line-height: 20px; color: #334155"><span>Answered</span><b style="font-weight: 600; color: #0f172a">{{ cAnsAll }} / 25</b></div>
+            <div style="display: flex; justify-content: space-between; padding: 12px 16px; font-size: 14px; line-height: 20px; color: #334155; border-top: 1px solid #e2e8f0"><span>Not answered</span><b style="font-weight: 600; color: #0f172a">{{ cNa }}</b></div>
+          </div>
+          <sc-if value="{{ hasDirty }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; display: flex; gap: 8px; font-size: 14px; line-height: 20px; color: #854d0e"><span style="color: #ca8a04; padding-top: 2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M11.9998 8.99999V13M11.9998 17H12.0098M10.6151 3.89171L2.39019 18.0983C1.93398 18.8863 1.70588 19.2803 1.73959 19.6037C1.769 19.8857 1.91677 20.142 2.14613 20.3088C2.40908 20.5 2.86435 20.5 3.77487 20.5H20.2246C21.1352 20.5 21.5904 20.5 21.8534 20.3088C22.0827 20.142 22.2305 19.8857 22.2599 19.6037C22.2936 19.2803 22.0655 18.8863 21.6093 18.0983L13.3844 3.89171C12.9299 3.10654 12.7026 2.71396 12.4061 2.58211C12.1474 2.4671 11.8521 2.4671 11.5935 2.58211C11.2969 2.71396 11.0696 3.10655 10.6151 3.89171Z"/></svg></span>Question {{ qNum }} has an unsaved pick. It won’t be counted.</p>
+          </sc-if>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; padding: 16px 24px; border-top: 1px solid #e2e8f0">
+          <button class="btn btn-md btn-neutral" onClick="{{ closeSubmit }}">Cancel</button>
+          <button class="btn btn-md btn-primary" onClick="{{ confirmSubmit }}">Submit</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showLeave }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; background: rgba(100,116,139,.75); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 20">
+      <div role="dialog" aria-modal="true" aria-labelledby="lv-t" style="width: 100%; max-width: 440px; background: #ffffff; border-radius: 8px; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04)">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 12px 24px; border-bottom: 1px solid #e2e8f0">
+          <h2 id="lv-t" style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #64748b">Answer not saved</h2>
+          <button class="btn btn-ghost" aria-label="Close" onClick="{{ closeLeave }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M18 6L6 18M6 6L18 18"/></svg></button>
+        </div>
+        <p style="margin: 0; padding: 24px; font-size: 16px; line-height: 24px; color: #1e293b">You picked an option on question {{ qNum }} but didn’t save it.</p>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; padding: 16px 24px; border-top: 1px solid #e2e8f0; flex-wrap: wrap">
+          <button class="btn btn-md btn-neutral" onClick="{{ leaveAnyway }}">Discard changes</button>
+          <button class="btn btn-md btn-primary" onClick="{{ saveAndGo }}">Save and continue</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showInstr }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; background: rgba(100,116,139,.75); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 20">
+      <div role="dialog" aria-modal="true" aria-labelledby="in-t" style="width: 100%; max-width: 560px; background: #ffffff; border-radius: 8px; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04)">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 12px 24px; border-bottom: 1px solid #e2e8f0">
+          <h2 id="in-t" style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #64748b">Instructions</h2>
+          <button class="btn btn-ghost" aria-label="Close" onClick="{{ closeInstr }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M18 6L6 18M6 6L18 18"/></svg></button>
+        </div>
+        <ul style="margin: 0; padding: 24px; list-style: none; display: flex; flex-direction: column; gap: 12px">
+          <li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px; color: #334155"><span style="color: #2563eb; padding-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>Pick an option and select Save. Saving takes you to the next question.</li>
+          <li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px; color: #334155"><span style="color: #2563eb; padding-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>You can change a saved answer anytime before you submit.</li>
+          <li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px; color: #334155"><span style="color: #2563eb; padding-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>Use Mark for review to come back to a question later.</li>
+          <li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px; color: #334155"><span style="color: #2563eb; padding-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>Answered &amp; marked questions are evaluated.</li>
+          <li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px; color: #334155"><span style="color: #2563eb; padding-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>The test auto-submits when the timer ends.</li>
+        </ul>
+        <div style="display: flex; justify-content: flex-end; padding: 16px 24px; border-top: 1px solid #e2e8f0">
+          <button class="btn btn-md btn-primary" onClick="{{ closeInstr }}">Got it</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showTimeUp }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; background: rgba(100,116,139,.75); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 20">
+      <div role="alertdialog" aria-modal="true" aria-labelledby="tu-t" style="width: 100%; max-width: 440px; background: #ffffff; border-radius: 8px; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04); padding: 32px 24px 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+        <div style="width: 48px; height: 48px; border-radius: 50%; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="2" vector-effect="non-scaling-stroke" d="M12 6V12L16 14M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></div>
+        <h2 id="tu-t" style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 600; color: #0f172a">Time’s up</h2>
+        <p style="margin: 0; font-size: 16px; line-height: 24px; color: #475569">Your test was submitted automatically with {{ cAnsAll }} saved answers.</p>
+        <button class="btn btn-lg btn-primary" style="width: 100%" onClick="{{ finish }}">View summary</button>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</template>
+<script>
+(function(){
+var HOLE=/\{\{\s*([\w.$]+)\s*\}\}/g, ONE=/^\{\{\s*([\w.$]+)\s*\}\}$/;
+var BOOL={disabled:1,checked:1,hidden:1,readonly:1,selected:1};
+function look(path,scope){var p=path.split('.'),v=(p[0] in scope)?scope[p[0]]:undefined;
+ if(p[0]==='true')return true;if(p[0]==='false')return false;
+ for(var i=1;i<p.length&&v!=null;i++)v=v[p[i]];return v;}
+function expand(node,scope,outArr){
+ if(node.nodeType===3){var t=node.data.replace(HOLE,function(_,k){var v=look(k,scope);return v==null?'':String(v)});outArr.push(document.createTextNode(t));return;}
+ if(node.nodeType!==1)return;
+ var tag=node.localName;
+ if(tag==='sc-if'){var m=(node.getAttribute('value')||'').match(ONE);if(m&&look(m[1],scope))kids(node,scope,outArr);return;}
+ if(tag==='sc-for'){var m2=(node.getAttribute('list')||'').match(ONE),as=node.getAttribute('as')||'item',list=m2?look(m2[1],scope):[];
+  (list||[]).forEach(function(it,i){var s=Object.create(scope);s[as]=it;s.$index=i;kids(node,s,outArr)});return;}
+ var el=node.cloneNode(false);el.__ev={};
+ Array.prototype.slice.call(node.attributes).forEach(function(a){
+  var n=a.name;if(n.indexOf('hint-')===0){el.removeAttribute(n);return;}
+  if(a.value.indexOf('{{')<0)return;
+  var one=a.value.match(ONE);
+  if(/^on[a-z]+$/i.test(n)){el.removeAttribute(n);var f=one&&look(one[1],scope);if(typeof f==='function'){var ev=n.slice(2).toLowerCase();if(ev==='change'&&/^(input|textarea)$/i.test(tag))ev='input';el.__ev[ev]=f;}return;}
+  if(one){var v=look(one[1],scope);
+   if(BOOL[n.toLowerCase()]){if(v)el.setAttribute(n,'');else el.removeAttribute(n);return;}
+   if(v==null||v===false&&n.indexOf('aria-')!==0){el.removeAttribute(n);return;}
+   el.setAttribute(n,String(v));if(n==='value')el.__val=String(v);return;}
+  el.setAttribute(n,a.value.replace(HOLE,function(_,k){var v=look(k,scope);return v==null?'':String(v)}));
+ });
+ var c=[];kids(node,scope,c);c.forEach(function(x){el.appendChild(x)});outArr.push(el);
+}
+function kids(node,scope,outArr){var src=node.localName==='template'?node.content:node;Array.prototype.forEach.call(src.childNodes,function(ch){expand(ch,scope,outArr)});}
+function bind(el){if(el.nodeType!==1)return;el.__live=el.__live||{};
+ Object.keys(el.__ev||{}).forEach(function(t){if(!el.__live[t]){el.__live[t]=1;el.addEventListener(t,function(e){var f=el.__ev[t];if(f)f(e)})}});
+ Array.prototype.forEach.call(el.childNodes,bind);}
+function patchKids(a,list){
+ var old=Array.prototype.slice.call(a.childNodes);
+ for(var i=0;i<Math.max(old.length,list.length);i++){
+  var o=old[i],n=list[i];
+  if(!n){a.removeChild(o);continue;}
+  if(!o){a.appendChild(n);bind(n);continue;}
+  patch(o,n);
+ }}
+function patch(o,n){
+ if(o.nodeType!==n.nodeType||o.nodeName!==n.nodeName){o.parentNode.replaceChild(n,o);bind(n);return;}
+ if(o.nodeType===3){if(o.data!==n.data)o.data=n.data;return;}
+ if(o.nodeType!==1)return;
+ Array.prototype.slice.call(o.attributes).forEach(function(a){if(!n.hasAttribute(a.name))o.removeAttribute(a.name)});
+ Array.prototype.forEach.call(n.attributes,function(a){if(o.getAttribute(a.name)!==a.value)o.setAttribute(a.name,a.value)});
+ if(n.__val!==undefined&&o.value!==n.__val)o.value=n.__val;
+ o.__ev=n.__ev;bind(o);
+ patchKids(o,Array.prototype.slice.call(n.childNodes));
+}
+var comp,queued=false,app=document.getElementById('app'),tpl=document.getElementById('tpl');
+function render(){queued=false;var vals=comp.renderVals(),scope=Object.assign(Object.create(null),vals),out=[];kids(tpl,scope,out);
+ out=out.filter(function(x){return !(x.nodeType===3&&!x.data.trim())});patchKids(app,out);}
+window.DCLogic=function(props){this.props=props||{};this.state={};};
+DCLogic.prototype.setState=function(p){if(typeof p==='function')p=p(this.state);Object.assign(this.state,p);if(!queued){queued=true;requestAnimationFrame(render);}};
+window.__mount=function(C){comp=new C({});render();if(comp.componentDidMount)comp.componentDidMount();};
+})();
+</script>
+<script>
+
+var QS = [
+  ["A train 120 m long passes a pole in 6 seconds. What is its speed?", ["20 m/s", "18 m/s", "24 m/s", "12 m/s"]],
+  ["What is 15% of 240?", ["32", "36", "40", "24"]],
+  ["If 3x + 7 = 22, what is the value of x?", ["3", "4", "5", "6"]],
+  ["A shopkeeper buys an item for ₹400 and sells it for ₹500. What is the profit percentage?", ["20%", "25%", "15%", "10%"]],
+  ["Find the next number in the series: 2, 6, 12, 20, 30, ?", ["40", "42", "44", "36"]],
+  ["The average of 5 numbers is 18. What is their sum?", ["80", "85", "90", "95"]],
+  ["Pipe A fills a tank in 6 hours and pipe B fills it in 3 hours. How long do both take together?", ["2 hours", "1.5 hours", "2.5 hours", "4.5 hours"]],
+  ["Which word is the odd one out?", ["Apple", "Mango", "Carrot", "Banana"]],
+  ["₹2,000 earns simple interest at 5% per year. What is the interest after 3 years?", ["₹250", "₹300", "₹350", "₹200"]],
+  ["If CAT is coded as DBU, how is DOG coded?", ["EPH", "EPG", "FQH", "DPH"]],
+  ["The ratio of boys to girls in a class is 3:2. If there are 30 students, how many are girls?", ["10", "12", "15", "18"]],
+  ["What is the smallest prime number greater than 20?", ["21", "23", "25", "27"]],
+  ["A clock shows 3:00. What is the angle between the hour and minute hands?", ["60°", "90°", "120°", "180°"]],
+  ["Ravi is 4 years older than Sita. The sum of their ages is 30. How old is Sita?", ["11", "13", "15", "17"]],
+  ["Which fraction is the largest?", ["3/5", "2/3", "5/8", "4/7"]],
+  ["A car travels 180 km in 3 hours. How far will it go in 5 hours at the same speed?", ["270 km", "300 km", "320 km", "360 km"]],
+  ["Find the missing letter: A, C, F, J, ?", ["N", "O", "M", "P"]],
+  ["What is the value of 2⁵ − 3²?", ["21", "23", "25", "27"]],
+  ["An item priced at ₹800 is sold at a 15% discount. What is the selling price?", ["₹640", "₹660", "₹680", "₹700"]],
+  ["All roses are flowers and some flowers fade quickly. Which statement is definitely true?", ["All roses fade quickly", "Some roses fade quickly", "All roses are flowers", "No flower is a rose"]],
+  ["A worker finishes a job in 12 days. What part of the job is done in 4 days?", ["1/4", "1/3", "1/2", "2/3"]],
+  ["What is the LCM of 12 and 18?", ["24", "36", "48", "72"]],
+  ["Choose the word closest in meaning to “Rapid”.", ["Slow", "Quick", "Calm", "Late"]],
+  ["A rectangle is 8 cm long and 5 cm wide. What is its area?", ["13 cm²", "26 cm²", "40 cm²", "45 cm²"]],
+  ["If today is Monday, what day will it be after 10 days?", ["Wednesday", "Thursday", "Friday", "Saturday"]]
+];
+var TOTAL = 1800;
+function fmt(s) { s = Math.max(0, s); var m = Math.floor(s / 60), x = s % 60; return (m < 10 ? "0" : "") + m + ":" + (x < 10 ? "0" : "") + x; }
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var st = props.start ?? "5 min left";
+    var base = { cur: 3, ans: { 0: 0, 1: 1, 2: 2, 5: 2, 6: 0, 8: 1 }, marked: { 1: true, 7: true }, draft: null, secs: 1725, step: "test", agreed: false, showSubmit: false, showLeave: false, leaveTo: null, showInstr: false, showTimeUp: false, used: 0 };
+    if (st === "Instructions") { base.step = "intro"; base.ans = {}; base.marked = {}; base.cur = 0; base.secs = TOTAL; }
+    if (st === "5 min left") { base.secs = 299; base.draft = 1; }
+    if (st === "Submit") { base.showSubmit = true; }
+    if (st === "Time up") { base.secs = 0; base.showTimeUp = true; base.used = TOTAL; }
+    if (st === "Submitted") { base.step = "done"; base.used = 1520; }
+    this.state = base;
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      var s = this.state;
+      if (s.step !== "test" || s.showTimeUp || s.secs <= 0) return;
+      var n = s.secs - 1;
+      if (n <= 0) this.setState({ secs: 0, showTimeUp: true, showSubmit: false, showLeave: false, showInstr: false, draft: null, used: TOTAL });
+      else this.setState({ secs: n });
+    }, 1000);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+
+  open(i) { this.setState({ cur: i, draft: null, showLeave: false, leaveTo: null }); }
+  go(i) {
+    var s = this.state;
+    if (i === s.cur || i < 0 || i > 24) return;
+    if (s.draft !== null && s.draft !== s.ans[s.cur]) this.setState({ showLeave: true, leaveTo: i });
+    else this.open(i);
+  }
+  commit() { var a = Object.assign({}, this.state.ans); if (this.state.draft !== null) a[this.state.cur] = this.state.draft; return a; }
+
+  renderVals() {
+    var s = this.state, cur = s.cur, q = QS[cur];
+    var sel = s.draft !== null ? s.draft : s.ans[cur];
+    var hasSaved = s.ans[cur] !== undefined;
+    var dirty = s.draft !== null && s.draft !== s.ans[cur];
+    var isMarked = !!s.marked[cur];
+    var isLast = cur === 24;
+    var cAns = 0, cBoth = 0, cMarked = 0, cNa = 0;
+    var tiles = [];
+    for (var i = 0; i < 25; i++) {
+      var a = s.ans[i] !== undefined, m = !!s.marked[i];
+      if (a && m) cBoth++; else if (a) cAns++; else if (m) cMarked++; else cNa++;
+      var bg = a ? "#15803d" : (m ? "#f3e8ff" : "#ffffff");
+      var fg = a ? "#ffffff" : (m ? "#6b21a8" : "#334155");
+      var bd = a ? "#15803d" : (m ? "#c084fc" : "#cbd5e1");
+      var ring = i === cur ? "box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #2563eb;" : "";
+      var state = a && m ? "answered and marked" : a ? "answered" : m ? "marked for review" : "not answered";
+      (function (ix, self) {
+        tiles.push({ n: ix + 1, badge: a && m, label: "Question " + (ix + 1) + ", " + state + (ix === cur ? ", current" : ""),
+          style: "background: " + bg + "; color: " + fg + "; border: 1px solid " + bd + ";" + ring,
+          go: function () { self.go(ix); } });
+      })(i, this);
+    }
+    var self = this;
+    var opts = q[1].map(function (t, i) {
+      return { text: t, checked: sel === i ? "true" : "false", cls: sel === i ? "opt on" : "opt", pick: function () { self.setState({ draft: i }); } };
+    });
+    var low = s.secs <= 300;
+    var used = s.used || (TOTAL - s.secs);
+    return {
+      isIntro: s.step === "intro", isTest: s.step === "test", isDone: s.step === "done",
+      agreedAttr: s.agreed ? "true" : "false", agreeClass: s.agreed ? "check on" : "check", startDisabled: !s.agreed,
+      toggleAgree: () => this.setState({ agreed: !s.agreed }),
+      start: () => this.setState({ step: "test", cur: 0, ans: {}, marked: {}, draft: null, secs: TOTAL, used: 0 }),
+      timeText: fmt(s.secs),
+      timerStyle: "display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 8px; " + (low ? "background: #fef2f2; color: #b91c1c;" : "background: #f1f5f9; color: #1e293b;"),
+      showAlert: low && s.secs > 0, minsLeft: Math.ceil(s.secs / 60) <= 1 ? "Less than 1 minute" : Math.ceil(s.secs / 60) + " minutes",
+      qNum: cur + 1, qText: q[0], opts: opts,
+      stSaved: hasSaved && !dirty, stDirty: dirty, stNone: !hasSaved && !dirty,
+      showClear: sel !== undefined && sel !== null,
+      clear: () => { var a = Object.assign({}, s.ans); delete a[cur]; this.setState({ ans: a, draft: null }); },
+      isMarked: isMarked, notMarked: !isMarked, markPressed: isMarked ? "true" : "false",
+      markLabel: isMarked ? "Marked" : "Mark for review",
+      markStyle: isMarked ? "background: #faf5ff; border-color: #c084fc; color: #6b21a8" : "",
+      toggleMark: () => { var m = Object.assign({}, s.marked); if (m[cur]) delete m[cur]; else m[cur] = true; this.setState({ marked: m }); },
+      prevDisabled: cur === 0, nextDisabled: isLast,
+      goPrev: () => this.go(cur - 1), goNext: () => this.go(cur + 1),
+      saveDisabled: !dirty,
+      saveTip: dirty ? (isLast ? "Save your answer" : "Save and go to the next question") : (hasSaved ? "Already saved. Pick another option to change it." : "Pick an option to save."),
+      save: () => { var a = this.commit(); if (isLast) this.setState({ ans: a, draft: null }); else this.setState({ ans: a, draft: null, cur: cur + 1 }); },
+      tiles: tiles, cAns: cAns, cBoth: cBoth, cMarked: cMarked, cNa: cNa, cAnsAll: cAns + cBoth,
+      hasDirty: dirty,
+      showSubmit: s.showSubmit, openSubmit: () => this.setState({ showSubmit: true }), closeSubmit: () => this.setState({ showSubmit: false }),
+      confirmSubmit: () => this.setState({ showSubmit: false, step: "done", draft: null, used: TOTAL - s.secs }),
+      showLeave: s.showLeave, closeLeave: () => this.setState({ showLeave: false, leaveTo: null }),
+      leaveAnyway: () => this.open(s.leaveTo),
+      saveAndGo: () => { var a = this.commit(); this.setState({ ans: a, draft: null, cur: s.leaveTo, showLeave: false, leaveTo: null }); },
+      showInstr: s.showInstr, openInstr: () => this.setState({ showInstr: true }), closeInstr: () => this.setState({ showInstr: false }),
+      showTimeUp: s.showTimeUp, finish: () => this.setState({ showTimeUp: false, step: "done" }),
+      doneTitle: used >= TOTAL ? "Test auto-submitted" : "Test submitted",
+      dAns: cAns + cBoth, dNa: cNa, dMarked: cMarked + cBoth, dTime: Math.floor(used / 60) + " min " + (used % 60) + " sec",
+      restart: () => this.setState({ step: "intro", agreed: false, ans: {}, marked: {}, cur: 0, draft: null, secs: TOTAL, used: 0 })
+    };
+  }
+}
+
+__mount(Component);
+// Prototype nav: tap the logo to go back to the screen list
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[aria-label="Brightpath logo"]'))location.href='../';});
+</script>
+</body>
+</html>
