@@ -17,6 +17,8 @@ button:disabled{cursor:default}
 a{color:#2563EB}a:hover{color:#1D4ED8}
 @keyframes up{from{transform:translateY(32px);opacity:0}to{transform:none;opacity:1}}
 @media (max-width: 379px){.mark-ico{display:none}}
+.sub-wrap{position:relative;display:flex}.sub-tip{position:absolute;top:calc(100% + 10px);right:0;z-index:45;width:260px;box-sizing:border-box;padding:12px 8px 12px 14px;border-radius:10px;background:#0F172A;color:#FFFFFF;display:flex;gap:8px;align-items:flex-start;box-shadow:0 8px 24px rgba(0,0,0,0.18);text-align:left}.sub-tip::before{content:"";position:absolute;bottom:100%;right:24px;border:6px solid transparent;border-bottom-color:#0F172A}
+
 .save-wrap{position:relative;display:flex}.save-wrap .save-tip{display:none;position:absolute;bottom:calc(100% + 10px);right:0;z-index:40;white-space:nowrap;padding:8px 12px;border-radius:8px;background:#0F172A;color:#FFFFFF;font-size:14px;line-height:20px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,0.18)}.save-wrap .save-tip::after{content:"";position:absolute;top:100%;right:24px;border:5px solid transparent;border-top-color:#0F172A}.save-wrap .save-tip.show{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px}.save-wrap button:disabled{pointer-events:none}
 
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -59,7 +61,7 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </sc-if>
 </div>
 <div style="flex: 1"></div>
-<button onClick="{{openReview}}" style="height: 36px; padding: 0 10px 0 8px; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 500; box-sizing: border-box; box-shadow: 0 1px 2px rgba(0,0,0,0.08); padding: 0 10px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155">Submit Section</button>
+<span class="sub-wrap"><button onClick="{{openReview}}" style="height: 36px; padding: 0 10px 0 8px; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 500; box-sizing: border-box; box-shadow: 0 1px 2px rgba(0,0,0,0.08); padding: 0 10px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155">Submit Section</button><sc-if value="{{showSubmitTip}}" hint-placeholder-val="{{ false }}"><span class="sub-tip" role="status"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; line-height: 20px; font-weight: 500">All questions are submitted</span><span style="font-size: 14px; line-height: 20px; color: #CBD5E1">You can end this section now.</span></span><button onClick="{{closeSubmitTip}}" aria-label="Close" style="flex: none; width: 28px; height: 28px; margin-top: -4px; padding: 0; border: none; border-radius: 6px; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18"></path></svg></button></span></sc-if></span>
 </div>
 </header>
 
@@ -218,6 +220,21 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 </div>
 </sc-if>
 
+<sc-if value="{{showAllDone}}" hint-placeholder-val="{{ false }}">
+<div class="scrim" style="position: absolute; inset: 0; z-index: 60; background: rgba(10,10,10,0.5); display: flex; flex-direction: column; justify-content: flex-end">
+<div role="alertdialog" aria-labelledby="ad-t" aria-describedby="ad-d" style="background: #FFFFFF; border-radius: 20px 20px 0 0; padding: 28px 20px 32px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<span style="width: 56px; height: 56px; border-radius: 50%; background: #DCFCE7; color: #16A34A; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17L4 12"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span id="ad-t" style="font-size: 20px; line-height: 28px; font-weight: 500; color: #0F172A">You’ve submitted all questions</span>
+<span id="ad-d" style="font-size: 14px; line-height: 20px; color: #475569">{{allDoneBody}}</span>
+</div>
+<div style="align-self: stretch; display: flex; flex-direction: column; gap: 12px">
+<button onClick="{{endSection}}" style="height: 40px; border: 1px solid #2563EB; border-radius: 8px; background: #2563EB; color: #FFFFFF; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 500">End Section</button>
+<sc-if value="{{allDoneCanReview}}" hint-placeholder-val="{{ true }}"><button onClick="{{reviewAnswers}}" style="width: 100%; height: 40px; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF; color: #334155; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 500">Review Answers</button></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{showReview}}" hint-placeholder-val="{{ false }}">
 <div class="scrim" style="position: absolute; inset: 0; background: rgba(10,10,10,0.5); display: flex; flex-direction: column; justify-content: flex-end">
 <div role="dialog" aria-label="Submit Section" style="background: #FFFFFF; border-radius: 20px 20px 0 0; padding: 28px 20px 32px; display: flex; flex-direction: column; gap: 24px">
@@ -226,9 +243,8 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <span style="font-size: 14px; line-height: 20px; color: #475569">Are you sure you want to submit the section?</span>
 </div>
 <div style="border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden">
-<div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px;"><span style="font-size: 14px; line-height: 20px; color: #475569">Answered</span><span style="font-size: 20px; line-height: 28px; font-weight: 500">{{answeredCount}}</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px;"><span style="font-size: 14px; line-height: 20px; color: #475569">Answered</span><span style="font-size: 20px; line-height: 28px; font-weight: 500">{{answeredCount}}/25</span></div>
 <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-top: 1px solid #E2E8F0;"><span style="font-size: 14px; line-height: 20px; color: #475569">Not answered</span><span style="font-size: 20px; line-height: 28px; font-weight: 500">{{unansweredCount}}</span></div>
-<div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-top: 1px solid #E2E8F0;"><span style="font-size: 14px; line-height: 20px; color: #475569">Marked for review</span><span style="font-size: 20px; line-height: 28px; font-weight: 500">{{markedCount}}</span></div>
 </div>
 <div style="display: flex; gap: 16px">
 <button onClick="{{closeAll}}" style="flex: 1; height: 44px; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #475569; font-size: 14px; font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,0.08)">Go Back</button>
@@ -277,7 +293,14 @@ class Component extends DCLogic {
     this.state = { cur: 3, ans: { 0: 2, 1: 1, 2: 3 }, marked: { 1: true, 6: true }, secs: 1208, nudge: null, sheet: null, toast: false, draft: null, pending: {}, timerHidden: false, saveTip: (function () { try { return !window.localStorage.getItem("nat_save_tip_seen"); } catch (e) { return true; } })() };
   }
   closeTip() { clearTimeout(this.stt); try { window.localStorage.setItem("nat_save_tip_seen", "1"); } catch (e) {} this.setState({ saveTip: false }); }
+  checkAllDone() {
+    var n = Object.keys(this.state.ans || {}).length, N = 25;
+    if (n >= N && this.lastN < N && this.state.secs > 0) { clearTimeout(this.adt); this.adt = setTimeout(() => this.setState({ sheet: "allDone", submitTip: false }), 3000); }
+    this.lastN = n;
+  }
   componentDidMount() {
+    this.lastN = Object.keys(this.state.ans || {}).length;
+    this.adi = setInterval(() => this.checkAllDone(), 250);
     if (this.state.saveTip) this.stt = setTimeout(() => this.closeTip(), 3000);
     this.timer = setInterval(() => {
       var s = this.state.secs;
@@ -293,7 +316,7 @@ class Component extends DCLogic {
     this.setState({ nudge: msg });
     this.nt = setTimeout(() => this.setState({ nudge: null }), 5000);
   }
-  componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.stt); clearTimeout(this.tt); clearTimeout(this.nt); }
+  componentWillUnmount() { clearInterval(this.adi); clearTimeout(this.adt); clearTimeout(this.rtt); clearInterval(this.timer); clearTimeout(this.stt); clearTimeout(this.tt); clearTimeout(this.nt); }
 
   park() {
     var st = this.state, p = Object.assign({}, st.pending || {});
@@ -419,7 +442,13 @@ class Component extends DCLogic {
       },
       openMap: () => this.setState({ sheet: "map" }),
       openInfo: () => this.setState({ sheet: "info" }),
-      openReview: () => this.setState({ sheet: "review" }),
+      openReview: () => this.setState({ sheet: "review", submitTip: false }),
+      showAllDone: st.sheet === "allDone", allDoneCanReview: !lockOn,
+      allDoneBody: lockOn ? "You can end the section now." : "You can review and modify your answers, or end the section.",
+      reviewAnswers: () => { this.setState({ sheet: null }); clearTimeout(this.rtt); this.rtt = setTimeout(() => { if (!this.state.sheet) this.setState({ submitTip: true }); }, 4000); },
+      endSection: () => { clearTimeout(this.rtt); this.setState({ sheet: null, submitTip: false }); },
+      showSubmitTip: !!st.submitTip, closeSubmitTip: () => this.setState({ submitTip: false }),
+
       showInfo: st.sheet === "info" || st.sheet === "mapInfo",
       showBack: st.sheet === "mapInfo",
       openMapInfo: () => this.setState({ sheet: "mapInfo" }),
