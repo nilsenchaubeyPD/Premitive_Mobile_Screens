@@ -103,7 +103,7 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <div role="radiogroup" aria-label="Your answer" style="display: flex; flex-direction: column; gap: 12px">
 <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
 <button role="radio" aria-checked="{{o.checked}}" disabled="{{o.dis}}" onClick="{{o.pick}}" style="{{o.style}}">
-<span style="{{o.ring}}"></span>
+<span style="{{o.ring}}">{{o.letter}}</span>
 <span style="flex: 1">{{o.label}}</span>
 </button>
 </sc-for>
@@ -359,7 +359,8 @@ class Component extends DCLogic {
         checked: on ? "true" : "false",
         style: "width: 100%; min-height: 56px; padding: 14px 16px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 16px; line-height: 24px; font-weight: 500; color: " + (locked && !on ? "#64748B" : "#0F172A") + "; border-radius: 12px; background: " + (on ? (locked ? "#F8FAFC" : "#EFF6FF") : "#FFFFFF") + "; border: 1px solid " + (on ? (locked ? "#94A3B8" : PRIMARY) : "#E2E8F0") + "; box-shadow: " + (on ? "0 0 0 1px " + (locked ? "#94A3B8" : PRIMARY) : locked ? "none" : "0 1px 2px rgba(0,0,0,0.05)"),
         dis: locked,
-        ring: "flex: none; width: 20px; height: 20px; border-radius: 50%; box-sizing: border-box; " + (on ? "border: 6px solid " + (locked ? "#334155" : PRIMARY) + "; background: #FFFFFF" : "border: 1.5px solid #CBD5E1"),
+        ring: "flex: none; width: 28px; height: 28px; border-radius: 8px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; font-weight: 500; " + (on ? "color: #FFFFFF; background: " + (locked ? "#334155" : PRIMARY) + "; border: 1px solid " + (locked ? "#334155" : PRIMARY) : "color: #475569; border: 1px solid #CBD5E1"),
+        letter: "ABCDEFGH".charAt(i),
         pick: () => { if (!locked) this.setState({ draft: i }); }
       };
     });
@@ -394,7 +395,7 @@ class Component extends DCLogic {
       segs: segs, tiles: tiles, options: options,
       canClear: !locked && (ans[cur] === undefined ? (shown !== undefined && shown !== null) : dirty), clearLabel: ans[cur] !== undefined ? "Discard changes" : "Clear answer",
       showLockChip: true, isLocked: locked, markDisabled: locked && !isMarked,
-      lockChipText: dirty ? "Not Saved" : ans[cur] !== undefined ? "Answered" : "Not answered",
+      lockChipText: dirty ? "Not saved" : ans[cur] !== undefined ? "Answered" : "Not answered",
       lockChipStyle: "margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; color: " + (dirty ? "#92400E" : ans[cur] !== undefined ? "#166534" : "#64748B"),
       clearResp: () => { var pd = Object.assign({}, this.state.pending || {}); delete pd[cur]; this.setState({ draft: null, pending: pd }); },
       isMarked: isMarked, isFirst: isFirst,

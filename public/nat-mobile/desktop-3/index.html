@@ -410,7 +410,7 @@ class Component extends DCLogic {
     var inFilter = (i) => { var k = stateOf(i); return st.filter === "all" || (st.filter === "na" && (k === "na" || k === "marked")) || (st.filter === "mk" && (k === "marked" || k === "both")); };
     var tiles = []; for (var j = 0; j < N; j++) if (inFilter(j)) tiles.push(tileFor(j, true));
     var options = (Q.options || SCALE).map((label, k) => ({ label: label, letter: LETTERS[k], checked: shown === k ? "true" : "false", cls: "opt" + (shown === k ? " on" : "") + (locked ? " lock" : ""), dis: locked, pick: () => { if (!locked) this.setState({ draft: k }); } }));
-    var status = dirty ? ["Not Saved", "chip chip-unsaved", false] : saved !== undefined ? ["Answered", "chip chip-saved", !locked] : ["Not answered", "chip chip-na", false];
+    var status = dirty ? ["Not saved", "chip chip-unsaved", false] : saved !== undefined ? ["Answered", "chip chip-saved", !locked] : ["Not answered", "chip chip-na", false];
     var segCls = (k) => "seg" + (st.filter === k ? " on" : "");
     var toastMark = !!st.toast && st.toast.kind === "mark";
     return {
