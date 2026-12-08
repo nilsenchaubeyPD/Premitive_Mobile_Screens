@@ -177,15 +177,7 @@ button{font-family:inherit}
       <!-- Question panel -->
       <aside aria-label="All questions" style="flex: 1 1 360px; max-width: 100%; background: #ffffff; border-left: 1px solid #e2e8f0; display: flex; flex-direction: column">
         <div style="flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 24px">
-          <div style="display: flex; flex-direction: column; gap: 12px">
-            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
-              <h2 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: #0f172a">Questions</h2>
-              <span style="font-size: 14px; line-height: 20px; color: #64748b; font-variant-numeric: tabular-nums"><b style="font-weight: 600; color: #0f172a">{{ cAnsAll }}</b> of 25 answered</span>
-            </div>
-            <div role="progressbar" aria-label="Answered" aria-valuemin="0" aria-valuemax="25" aria-valuenow="{{ cAnsAll }}" style="height: 6px; border-radius: 999px; background: #f1f5f9; overflow: hidden">
-              <div style="{{ progStyle }}"></div>
-            </div>
-          </div>
+          <h2 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: #0f172a">Questions</h2>
           <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
             <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="25">
               <button class="tile" style="{{ t.style }}" aria-label="{{ t.label }}" onClick="{{ t.go }}">{{ t.n }}<sc-if value="{{ t.badge }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -6px; right: -6px; width: 16px; height: 16px; border-radius: 50%; background: #F59E0B; border: 1.5px solid #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="M19 21V7.8C19 6.12 19 5.28 18.673 4.638C18.385 4.074 17.926 3.615 17.362 3.327C16.72 3 15.88 3 14.2 3H9.8C8.12 3 7.28 3 6.638 3.327C6.074 3.615 5.615 4.074 5.327 4.638C5 5.28 5 6.12 5 7.8V21L12 17L19 21Z"/></svg></span></sc-if></button>
@@ -199,7 +191,7 @@ button{font-family:inherit}
               <li style="display: flex; align-items: center; gap: 10px"><span style="width: 24px; height: 24px; border-radius: 6px; background: #FFFBEB; border: 1px solid #F59E0B; flex: none; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="#D97706" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="M19 21V7.8C19 6.12 19 5.28 18.673 4.638C18.385 4.074 17.926 3.615 17.362 3.327C16.72 3 15.88 3 14.2 3H9.8C8.12 3 7.28 3 6.638 3.327C6.074 3.615 5.615 4.074 5.327 4.638C5 5.28 5 6.12 5 7.8V21L12 17L19 21Z"/></svg></span><span style="flex: 1">Marked for review</span><b style="font-weight: 500; color: #0F172A; font-variant-numeric: tabular-nums">{{ cMarked }}</b></li>
               <li style="display: flex; align-items: center; gap: 10px"><span style="width: 24px; height: 24px; border-radius: 6px; background: #FFFFFF; border: 1px solid #CBD5E1; flex: none"></span><span style="flex: 1">Not answered</span><b style="font-weight: 500; color: #0F172A; font-variant-numeric: tabular-nums">{{ cNa }}</b></li>
             </ul>
-            <p style="margin: 0; display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 8px; background: #f8fafc; font-size: 14px; line-height: 20px; color: #475569"><span style="padding-top: 2px; color: #64748b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M12 16V12M12 8H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>Answered &amp; marked questions are evaluated.</p>
+            <p style="margin: 0; display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 20px; color: #64748b"><span style="padding-top: 2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; display: block"><path stroke-width="1.5" vector-effect="non-scaling-stroke" d="M12 16V12M12 8H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg></span>Answered &amp; marked questions are evaluated.</p>
           </div>
         </div>
       </aside>
