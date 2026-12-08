@@ -188,12 +188,11 @@ button{font-family:inherit}
       <aside aria-label="All questions" style="flex: 1 1 360px; max-width: 100%; background: #ffffff; border-left: 1px solid #e2e8f0; display: flex; flex-direction: column">
         <div style="flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 24px">
           <h2 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: #0f172a">Questions</h2>
-          <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+          <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
             <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="25">
               <button class="tile" style="{{ t.style }}" aria-label="{{ t.label }}" onClick="{{ t.go }}">{{ t.n }}<sc-if value="{{ t.badge }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -8px; right: -8px; width: 20px; height: 20px; border-radius: 50%; background: #F59E0B; border: 1.5px solid #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="M19 21V7.8C19 6.12 19 5.28 18.673 4.638C18.385 4.074 17.926 3.615 17.362 3.327C16.72 3 15.88 3 14.2 3H9.8C8.12 3 7.28 3 6.638 3.327C6.074 3.615 5.615 4.074 5.327 4.638C5 5.28 5 6.12 5 7.8V21L12 17L19 21Z"/></svg></span></sc-if></button>
             </sc-for>
           </div>
-          <div style="height: 1px; background: #e2e8f0"></div>
           <div style="display: flex; flex-direction: column; gap: 16px">
             <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 20px; color: #334155">
               <li style="display: flex; align-items: center; gap: 10px"><span style="width: 24px; height: 24px; border-radius: 6px; background: #F0FDF4; border: 1px solid #16A34A; flex: none"></span><span style="flex: 1">Answered</span><b style="font-weight: 500; color: #0F172A; font-variant-numeric: tabular-nums">{{ cAns }}</b></li>
