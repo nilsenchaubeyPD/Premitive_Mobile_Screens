@@ -164,7 +164,7 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 20px; color: #475569">
 <span style="display: flex; align-items: center; gap: 8px"><span style="width: 24px; height: 24px; border-radius: 6px; box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #F0FDF4; border: 1px solid #16A34A"></span>Answered<span style="margin-left: auto; color: #0F172A; font-weight: 500">{{cSaved}}</span></span>
 <sc-if value="{{showBoth}}" hint-placeholder-val="{{ true }}"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 24px; height: 24px; border-radius: 6px; box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #F0FDF4; border: 1px solid #16A34A"><span style="position: absolute; top: -6px; right: -6px; width: 16px; height: 16px; border-radius: 50%; background: #F59E0B; border: 1.5px solid #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M19 21V7.8C19 6.11984 19 5.27976 18.673 4.63803C18.3854 4.07354 17.9265 3.6146 17.362 3.32698C16.7202 3 15.8802 3 14.2 3H9.8C8.11984 3 7.27976 3 6.63803 3.32698C6.07354 3.6146 5.6146 4.07354 5.32698 4.63803C5 5.27976 5 6.11984 5 7.8V21L12 17L19 21Z"></path></svg></span></span>Answered &amp; Marked<span style="margin-left: auto; color: #0F172A; font-weight: 500">{{cBoth}}</span></span></sc-if>
-<span style="display: flex; align-items: center; gap: 8px"><span style="width: 24px; height: 24px; border-radius: 6px; box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #FFFBEB; border: 1px solid #F59E0B"></span>Marked for review<span style="margin-left: auto; color: #0F172A; font-weight: 500">{{cMarked}}</span></span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 24px; height: 24px; border-radius: 6px; box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid #CBD5E1"><span style="position: absolute; top: -6px; right: -6px; width: 16px; height: 16px; border-radius: 50%; background: #F59E0B; border: 1.5px solid #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M19 21V7.8C19 6.11984 19 5.27976 18.673 4.63803C18.3854 4.07354 17.9265 3.6146 17.362 3.32698C16.7202 3 15.8802 3 14.2 3H9.8C8.11984 3 7.27976 3 6.63803 3.32698C6.07354 3.6146 5.6146 4.07354 5.32698 4.63803C5 5.27976 5 6.11984 5 7.8V21L12 17L19 21Z"></path></svg></span></span>Marked for review<span style="margin-left: auto; color: #0F172A; font-weight: 500">{{cMarked}}</span></span>
 <span style="display: flex; align-items: center; gap: 8px"><span style="width: 24px; height: 24px; border-radius: 6px; box-sizing: border-box; position: relative; flex: none; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid #CBD5E1"></span>Not answered<span style="margin-left: auto; color: #0F172A; font-weight: 500">{{cNa}}</span></span>
 </div>
 <sc-if value="{{showBoth}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 14px; line-height: 20px; color: #475569">Answered &amp; marked questions are evaluated.</p></sc-if>
@@ -424,14 +424,14 @@ class Component extends DCLogic {
     var tiles = QS.map((q, i) => {
       var a = ans[i] !== undefined, m = !!marked[i], c = i === cur;
       var both = m && a;
-      var bg = c ? "#EFF6FF" : a ? "#F0FDF4" : m ? "#FFFBEB" : "#FFFFFF";
-      var fg = c ? PRIMARY : a ? "#166534" : m ? "#92400E" : "#475569";
-      var bd = c ? "2px solid " + PRIMARY : a ? "1px solid #16A34A" : m ? "1px solid #F59E0B" : "1px solid #CBD5E1";
+      var bg = c ? "#EFF6FF" : a ? "#F0FDF4" : "#FFFFFF";
+      var fg = c ? PRIMARY : a ? "#166534" : "#475569";
+      var bd = c ? "2px solid " + PRIMARY : a ? "1px solid #16A34A" : "1px solid #CBD5E1";
       var ring = c ? "; font-weight: 600" : "";
       return {
         n: i + 1,
         label: "Question " + (i + 1) + (a ? ", answered" : ", not answered") + (m ? ", marked for review" : ""),
-        both: both, onlyMarked: m && !a, noIcon: false,
+        both: m, onlyMarked: m && !a, noIcon: false,
         style: "position: relative; height: 48px; border-radius: 8px; padding: 0; font-size: 14px; font-weight: 500; background: " + bg + "; color: " + fg + "; border: " + bd + ring,
         go: () => this.go(i)
       };
