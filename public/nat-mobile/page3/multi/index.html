@@ -110,7 +110,7 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; align-items: flex-start; gap: 24px">
 <p style="flex: 1; min-width: 0; margin: 0; font-size: 18px; line-height: 26px; font-weight: 500; color: #0F172A">{{question}}</p>
-<span aria-label="Question {{qNum}} of 25" style="flex: none; display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 999px; background: #EFF6FF; border: 1px solid #BFDBFE; font-size: 14px; line-height: 20px; font-weight: 500; color: #1D4ED8; font-variant-numeric: tabular-nums; white-space: nowrap">{{qCount}}</span>
+<span aria-label="Question {{qNum}} of 25" style="flex: none; display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 999px; background: #F1F5F9; border: 1px solid #E2E8F0; font-size: 14px; line-height: 20px; font-weight: 500; color: #334155; font-variant-numeric: tabular-nums; white-space: nowrap">{{qCount}}</span>
 </div>
 <sc-if value="{{hasCode}}" hint-placeholder-val="{{ false }}">
 <div role="region" aria-label="Code" style="border: 1px solid #E2E8F0; border-radius: 12px; background: #F8FAFC; overflow: hidden">
@@ -145,10 +145,9 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 <button role="radio" aria-checked="{{o.checked}}" class="{{o.cls}}" disabled="{{o.dis}}" onClick="{{o.pick}}"><span class="letter"></span><span style="flex: 1; min-width: 0">{{o.label}}</span></button>
 </sc-for>
 </div>
-<div style="display: flex; align-items: center; gap: 16px; min-height: 28px">
-<sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button class="link" onClick="{{clearResp}}">{{clearLabel}}</button></sc-if>
-<div style="flex: 1"></div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 28px">
 <span class="{{statusCls}}" role="status" aria-live="polite"><sc-if value="{{statusSaved}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17L4 12"></path></svg></sc-if><sc-if value="{{statusLocked}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></sc-if>{{statusText}}</span>
+<sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 1px; height: 16px; background: #E2E8F0"></span><button class="link" onClick="{{clearResp}}">{{clearLabel}}</button></sc-if>
 </div>
 </div>
 <div style="flex: none; margin: 0 -24px; padding: 24px 24px 0; border-top: 1px solid #E2E8F0">
