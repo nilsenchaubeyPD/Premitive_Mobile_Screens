@@ -149,13 +149,12 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 </div>
 </div>
 <div style="flex: none; margin: 0 -24px; padding: 24px 24px 0; border-top: 1px solid #E2E8F0">
-<div style="display: flex; align-items: center; gap: 16px">
-<span class="nav-tip"><span class="tip" role="tooltip">Previous</span><button class="btn" onClick="{{prev}}" disabled="{{isFirst}}" aria-label="Previous question" style="width: 40px; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18L9 12L15 6"></path></svg></button></span>
-<span aria-label="Question {{qNum}} of 25" style="min-width: 64px; text-align: center; font-size: 14px; line-height: 20px; font-weight: 500; color: #334155; font-variant-numeric: tabular-nums; white-space: nowrap">{{qCount}}</span>
-<span class="nav-tip"><span class="tip" role="tooltip">{{goNextTip}}</span><button class="btn" onClick="{{goNext}}" disabled="{{isLastQ}}" aria-label="{{goNextLabel}}" style="width: 40px; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18L15 12L9 6"></path></svg></button></span>
+<div style="display: flex; align-items: center; gap: 12px">
+<span aria-label="Question {{qNum}} of 25" style="font-size: 14px; line-height: 20px; font-weight: 500; color: #334155; font-variant-numeric: tabular-nums; white-space: nowrap">{{qCount}}</span>
 <div style="flex: 1"></div>
-<button class="btn" style="{{markStyle}}" onClick="{{toggleMark}}" aria-pressed="{{isMarked}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="{{flagFill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21L12 16L5 21V5C5 3.9 5.9 3 7 3H17C18.1 3 19 3.9 19 5V21Z"></path></svg>{{markLabel}}</button>
-<span class="save-wrap"><sc-if value="{{saveDisabled}}" hint-placeholder-val="{{ false }}"><span class="save-tip" role="tooltip">{{saveTipText}}</span></sc-if><button class="btn btn-p" style="min-width: 120px" disabled="{{saveDisabled}}" onClick="{{doSave}}">Save</button></span>
+<span class="nav-tip"><span class="tip" role="tooltip">{{markLabel}}</span><button class="btn" style="{{markStyle}}" onClick="{{toggleMark}}" aria-pressed="{{isMarked}}" aria-label="{{markLabel}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{flagFill}}" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M19 21V7.8C19 6.12 19 5.28 18.673 4.638C18.385 4.074 17.926 3.615 17.362 3.327C16.72 3 15.88 3 14.2 3H9.8C8.12 3 7.28 3 6.638 3.327C6.074 3.615 5.615 4.074 5.327 4.638C5 5.28 5 6.12 5 7.8V21L12 17L19 21Z"></path></svg></button></span>
+<button class="btn" onClick="{{prev}}" disabled="{{isFirst}}" aria-label="Previous question" style="padding: 0 16px 0 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M15 18L9 12L15 6"></path></svg>Previous</button>
+<button class="btn btn-p" onClick="{{goNext}}" disabled="{{isLastQ}}" aria-label="Next question" style="min-width: 120px; padding: 0 12px 0 16px">Next<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M9 18L15 12L9 6"></path></svg></button>
 </div>
 </div>
 </div>
@@ -260,7 +259,7 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 <div style="display: flex; gap: 12px; padding: 16px; border-radius: 12px; background: #FEF2F2; color: #991B1B; font-size: 15px; line-height: 24px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="10"></circle><path d="M12 8V12M12 16H12.01"></path></svg><span><strong style="font-weight: 500">Stay on this tab.</strong> Switching tabs will end your test.</span></div>
 <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 24px; color: #0F172A">
 <li>No negative marking.</li>
-<li>Only Save &amp; Next saves an answer. Change it any time until you submit the section.</li>
+<li>Your answer saves as soon as you pick an option. Change it any time until you submit the section.</li>
 <li>Not sure? Mark for Review and come back to it later.</li>
 </ul>
 <div style="display: flex; justify-content: flex-end"><button class="btn" onClick="{{closeModal}}">Back to question</button></div>
@@ -317,7 +316,7 @@ var QS = [
 ];
 var SCALE = ["Totally disagree", "Somewhat disagree", "Somewhat agree", "Totally agree"];
 var LETTERS = ["A", "B", "C", "D", "E", "F"];
-var NUDGES = { 1200: "20 min left. You're on track, keep going!", 600: "10 min left. Time to check your marked questions.", 300: "5 min left. Save your answers now.", 60: "1 min left. Final check, then submit." };
+var NUDGES = { 1200: "20 min left. You're on track, keep going!", 600: "10 min left. Time to check your marked questions.", 300: "5 min left. Review your answers now.", 60: "1 min left. Final check, then submit." };
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -390,7 +389,7 @@ class Component extends DCLogic {
     };
     var inFilter = (i) => { var k = stateOf(i); return st.filter === "all" || (st.filter === "na" && (k === "na" || k === "marked")) || (st.filter === "mk" && (k === "marked" || k === "both")); };
     var tiles = []; for (var j = 0; j < N; j++) if (inFilter(j)) tiles.push(tileFor(j, true));
-    var options = (Q.options || SCALE).map((label, k) => ({ label: label, letter: LETTERS[k], checked: shown === k ? "true" : "false", cls: "opt" + (shown === k ? " on" : "") + (locked ? " lock" : ""), dis: locked, pick: () => { if (locked) return; if (this.keepOn() && this.state.marked[cur] && saved === undefined) { var pp = Object.assign({}, this.state.pending); pp[cur] = k; this.setState({ draft: k, pending: pp }); } else this.setState({ draft: k }); } }));
+    var options = (Q.options || SCALE).map((label, k) => ({ label: label, letter: LETTERS[k], checked: shown === k ? "true" : "false", cls: "opt" + (shown === k ? " on" : "") + (locked ? " lock" : ""), dis: locked, pick: () => { if (locked) return; var a = Object.assign({}, this.state.ans); a[cur] = k; this.setState({ ans: a, draft: null }); } }));
     var kept = this.keepOn() && !!st.marked[cur] && saved === undefined && st.draft !== null;
     var keptCount = 0; for (var kq = 0; kq < N; kq++) if (this.keptPick(kq)) keptCount++;
     var status = kept ? ["Marked, will be submitted", "chip chip-unsaved", false] : dirty ? ["Not saved", "chip chip-unsaved", false] : saved !== undefined ? ["Answered", "chip chip-saved", !locked] : ["Not answered", "chip chip-na", false];
@@ -402,20 +401,20 @@ class Component extends DCLogic {
       hasCode: !!Q.code, codeLang: Q.lang || "Code", codeLines: (Q.code || []).map((t, n) => ({ n: n + 1, t: t })),
       hasImage: !!Q.image, imageAlt: Q.alt || "", zoomed: !!st.zoom, toggleZoom: () => this.setState({ zoom: !this.state.zoom }),
       options: options, statusText: status[0], statusCls: status[1], statusSaved: status[2], statusLocked: locked, statusUnsaved: dirty,
-      canClear: !locked && (saved === undefined ? (shown !== undefined && shown !== null) : dirty), clearLabel: saved !== undefined ? "Discard changes" : "Clear answer",
-      clearResp: () => { var p = Object.assign({}, this.state.pending); delete p[cur]; this.setState({ draft: null, pending: p }); },
+      canClear: !locked && saved !== undefined, clearLabel: "Clear answer",
+      clearResp: () => { var a = Object.assign({}, this.state.ans), p = Object.assign({}, this.state.pending); delete a[cur]; delete p[cur]; this.setState({ ans: a, draft: null, pending: p }); },
       timeText: (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss,
       timerIcon: urgent ? "#DC2626" : warn ? "#D97706" : "#16A34A",
       showNudge: !!st.nudge, nudgeText: st.nudge || "",
       closeNudge: () => { clearTimeout(this.nt); this.setState({ nudge: null }); },
-      tapTimer: () => this.state.nudge ? this.setState({ nudge: null }) : this.showNudge(urgent ? mm + " min left. Save your answers and wrap up." : warn ? mm + " min left. Keep a steady pace." : mm + " min left. Plenty of time, stay focused."),
+      tapTimer: () => this.state.nudge ? this.setState({ nudge: null }) : this.showNudge(urgent ? mm + " min left. Review your answers and wrap up." : warn ? mm + " min left. Keep a steady pace." : mm + " min left. Plenty of time, stay focused."),
       savedCount: cnt.saved + cnt.both, cSaved: cnt.saved, cMarked: cnt.marked, cBoth: cnt.both, cNa: cnt.na, unattemptedCount: N - cnt.saved - cnt.both - keptCount, keptCount: keptCount, keepMode: this.keepOn(), statGridStyle: "display: grid; grid-template-columns: repeat(" + (this.keepOn() ? 3 : 2) + ", minmax(0, 1fr)); border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden", showKeptNote: keptCount > 0, keptNote: keptCount + (keptCount === 1 ? " marked question with a picked option will also be submitted." : " marked questions with a picked option will also be submitted."), submittedCount: (cnt.saved + cnt.both + keptCount) + "/" + N, timeUpNote: keptCount > 0 ? "Includes " + keptCount + (keptCount === 1 ? " marked question" : " marked questions") + " with a picked option." : "", showTimeUpNote: keptCount > 0, timerTip: this.keepOn() ? "When time runs out, saved answers and marked questions with a picked option are submitted." : "When time runs out, only saved answers are submitted.", closeTimeUp: () => this.setState({ modal: null }), showTimeUp: st.modal === "timeUp", cMarkedAll: cnt.marked + cnt.both,
       tiles: tiles, tilesEmpty: tiles.length === 0,
       fAll: segCls("all"), fNa: segCls("na"), fMk: segCls("mk"),
       filterAll: () => this.setState({ filter: "all" }), filterNa: () => this.setState({ filter: "na" }), filterMk: () => this.setState({ filter: "mk" }),
       isFirst: cur === 0, isMarked: isMarked ? "true" : "false",
-      markLabel: isMarked ? "Marked for Review" : "Mark for Review", flagFill: isMarked ? "currentColor" : "none",
-      markStyle: isMarked ? "background: #FFFBEB; border-color: #F59E0B; color: #92400E" : "",
+      markLabel: isMarked ? "Marked for review" : "Mark for review", flagFill: isMarked ? "#F59E0B" : "none",
+      markStyle: "width: 40px; padding: 0;" + (isMarked ? " color: #F59E0B" : ""),
       nextLabel: dirty ? (isLast ? "Save & Review" : "Save & Next") : (isLast ? "Review" : "Next"),
       prev: () => this.go(cur - 1),
       next: () => {
