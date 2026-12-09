@@ -453,7 +453,7 @@ class Component extends DCLogic {
     var options = (Q.options || SCALE).map((label, k) => ({ label: label, letter: LETTERS[k], checked: shown === k ? "true" : "false", cls: "opt" + (shown === k ? " on" : "") + (locked ? " lock" : ""), dis: locked, pick: () => { if (locked) return; if (lockOn) { this.setState({ draft: k }); return; } var a = Object.assign({}, this.state.ans); a[cur] = k; var up = { ans: a, draft: null }; if (lockOn) { var mk = Object.assign({}, this.state.marked); delete mk[cur]; up.marked = mk; } this.setState(up); } }));
     var kept = this.keepOn() && !!st.marked[cur] && saved === undefined && st.draft !== null;
     var keptCount = 0; for (var kq = 0; kq < N; kq++) if (this.keptPick(kq)) keptCount++;
-    var status = kept ? ["Marked, will be submitted", "chip chip-unsaved", false] : dirty ? [lockOn ? "Saves when you move on" : "Not saved", "chip chip-unsaved", false] : saved !== undefined ? ["Answered", "chip chip-saved", !locked] : ["Not answered", "chip chip-na", false];
+    var status = kept ? ["Marked, will be submitted", "chip chip-unsaved", false] : dirty ? ["Not saved yet", "chip chip-unsaved", false] : saved !== undefined ? ["Answered", "chip chip-saved", !locked] : ["Not answered", "chip chip-na", false];
     var segCls = (k) => "seg" + (st.filter === k ? " on" : "");
     var toastMark = !!st.toast && st.toast.kind === "mark";
     return {
