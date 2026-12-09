@@ -42,11 +42,11 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 .opt.on{border:2px solid #2563EB;padding:11px;background:#EFF6FF}
 .opt.lock{cursor:default;background:#F8FAFC;color:#475569}
 .opt.lock:hover{border-color:#E2E8F0}
-.opt.on.lock{background:#F0FDF4;border:2px solid #16A34A;color:#0F172A}
-.opt.on.lock:hover{border-color:#16A34A}
+.opt.on.lock{background:#EFF6FF;border:2px solid #2563EB;color:#0F172A}
+.opt.on.lock:hover{border-color:#2563EB}
 .letter{flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;border:1.5px solid #CBD5E1;background:#FFFFFF;box-sizing:border-box}
 .opt.on .letter{border:6px solid #2563EB}
-.opt.on.lock .letter{border-color:#16A34A}
+.opt.on.lock .letter{border-color:#2563EB}
 .tile{position:relative;height:44px;border-radius:8px;padding:0;font-size:14px;font-weight:500;border:1px solid #CBD5E1;background:#FFFFFF;color:#334155}
 .tile.saved{background:#F0FDF4;border-color:#16A34A;color:#166534}
 .tile.marked{background:#FFFBEB;border-color:#F59E0B;color:#92400E}
@@ -414,6 +414,7 @@ class Component extends DCLogic {
   go(i) {
     var st = this.state;
     if (i === st.cur) return;
+    if (this.lockOnNow && this.dirty()) { this.goNow(i, this.save()); return; }
     if (this.dirty()) { this.setState({ modal: "leave", leaveTo: i }); return; }
     this.goNow(i);
   }
@@ -450,10 +451,10 @@ class Component extends DCLogic {
     };
     var inFilter = (i) => { var k = stateOf(i); return st.filter === "all" || (st.filter === "na" && (k === "na" || k === "marked")) || (st.filter === "mk" && (k === "marked" || k === "both")); };
     var tiles = []; for (var j = 0; j < N; j++) if (inFilter(j)) tiles.push(tileFor(j, true));
-    var options = (Q.options || SCALE).map((label, k) => ({ label: label, letter: LETTERS[k], checked: shown === k ? "true" : "false", cls: "opt" + (shown === k ? " on" : "") + (locked ? " lock" : ""), dis: locked, pick: () => { if (locked) return; var a = Object.assign({}, this.state.ans); a[cur] = k; var up = { ans: a, draft: null }; if (lockOn) { var mk = Object.assign({}, this.state.marked); delete mk[cur]; up.marked = mk; } this.setState(up); } }));
+    var options = (Q.options || SCALE).map((label, k) => ({ label: label, letter: LETTERS[k], checked: shown === k ? "true" : "false", cls: "opt" + (shown === k ? " on" : "") + (locked ? " lock" : ""), dis: locked, pick: () => { if (locked) return; if (lockOn) { this.setState({ draft: k }); return; } var a = Object.assign({}, this.state.ans); a[cur] = k; var up = { ans: a, draft: null }; if (lockOn) { var mk = Object.assign({}, this.state.marked); delete mk[cur]; up.marked = mk; } this.setState(up); } }));
     var kept = this.keepOn() && !!st.marked[cur] && saved === undefined && st.draft !== null;
     var keptCount = 0; for (var kq = 0; kq < N; kq++) if (this.keptPick(kq)) keptCount++;
-    var status = kept ? ["Marked, will be submitted", "chip chip-unsaved", false] : dirty ? ["Not saved", "chip chip-unsaved", false] : saved !== undefined ? ["Answered", "chip chip-saved", !locked] : ["Not answered", "chip chip-na", false];
+    var status = kept ? ["Marked, will be submitted", "chip chip-unsaved", false] : dirty ? [lockOn ? "Saves when you move on" : "Not saved", "chip chip-unsaved", false] : saved !== undefined ? ["Answered", "chip chip-saved", !locked] : ["Not answered", "chip chip-na", false];
     var segCls = (k) => "seg" + (st.filter === k ? " on" : "");
     var toastMark = !!st.toast && st.toast.kind === "mark";
     return {
@@ -462,7 +463,7 @@ class Component extends DCLogic {
       hasCode: !!Q.code, codeLang: Q.lang || "Code", codeLines: (Q.code || []).map((t, n) => ({ n: n + 1, t: t })),
       hasImage: !!Q.image, imageAlt: Q.alt || "", zoomed: !!st.zoom, toggleZoom: () => this.setState({ zoom: !this.state.zoom }),
       options: options, statusText: status[0], statusCls: status[1], statusSaved: status[2], statusLocked: locked, statusUnsaved: dirty,
-      canClear: !locked && saved !== undefined, clearLabel: "Clear answer",
+      canClear: !locked && (lockOn ? st.draft !== null : saved !== undefined), clearLabel: "Clear answer",
       clearResp: () => { var a = Object.assign({}, this.state.ans), p = Object.assign({}, this.state.pending); delete a[cur]; delete p[cur]; this.setState({ ans: a, draft: null, pending: p }); },
       timeText: (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss,
       timerIcon: urgent ? "#DC2626" : warn ? "#D97706" : "#16A34A",
@@ -503,9 +504,9 @@ class Component extends DCLogic {
       showModal: !!st.modal, showLeave: st.modal === "leave", showReview: st.modal === "review", showInfo: st.modal === "info",
       leaveAnyway: () => this.goNow(this.state.leaveTo),
       saveAndGo: () => { var sv = this.save(); this.flash("Q" + (cur + 1) + saveMsg, "save"); this.goNow(this.state.leaveTo, sv); },
-      openReview: () => this.setState({ modal: "review", submitTip: false }),
+      openReview: () => { if (lockOn && dirty) this.setState(Object.assign(this.save(), { draft: null, modal: "review", submitTip: false })); else this.setState({ modal: "review", submitTip: false }); },
       showAllDone: st.modal === "allDone", allDoneCanReview: true,
-      instrSaveLine: lockOn ? "Your answer saves as soon as you pick an option, and it’s final. You can’t change it later." : "Your answer saves as soon as you pick an option. Change it any time until you submit the section.",
+      instrSaveLine: lockOn ? "Pick an option, then move to another question to save it. Once saved, it’s final." : "Your answer saves as soon as you pick an option. Change it any time until you submit the section.",
       allDoneBody: lockOn ? "You can review your answers, or end the section." : "You can review and modify your answers, or end the section.",
       reviewAnswers: () => { this.setState({ modal: null }); clearTimeout(this.rtt); this.rtt = setTimeout(() => { if (!this.state.modal) this.setState({ submitTip: true }); }, 4000); },
       endSection: () => { clearTimeout(this.rtt); this.setState({ modal: null, submitTip: false }); },
