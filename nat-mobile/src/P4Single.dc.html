@@ -414,7 +414,7 @@ class Component extends DCLogic {
       fAll: segCls("all"), fNa: segCls("na"), fMk: segCls("mk"),
       filterAll: () => this.setState({ filter: "all" }), filterNa: () => this.setState({ filter: "na" }), filterMk: () => this.setState({ filter: "mk" }),
       isFirst: cur === 0, isMarked: isMarked ? "true" : "false",
-      markDisabled: locked, markLabel: locked ? "Answer is final" : isMarked ? "Marked for review" : "Mark for review", flagFill: isMarked ? "#F59E0B" : "none",
+      markDisabled: locked, markLabel: locked ? "Answer already submitted" : isMarked ? "Marked for review" : "Mark for review", flagFill: isMarked ? "#F59E0B" : "none",
       markStyle: "width: 40px; padding: 0;" + (isMarked ? " color: #F59E0B" : ""),
       nextLabel: dirty ? (isLast ? "Save & Review" : "Save & Next") : (isLast ? "Review" : "Next"),
       prev: () => this.go(cur - 1),
