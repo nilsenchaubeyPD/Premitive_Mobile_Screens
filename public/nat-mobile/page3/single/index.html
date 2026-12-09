@@ -488,10 +488,10 @@ class Component extends DCLogic {
       saveDisabled: !dirty,
       saveTipText: locked ? "Your answer is saved and can’t be changed." : saved !== undefined ? "Already saved. Pick another option to change it." : "Please select an option to save.",
       doSave: () => { var sv = this.save(); if (isLast) this.setState(Object.assign(sv, { draft: null })); else this.goNow(cur + 1, sv); },
-      goNextLabel: lockOn ? (isLast ? "Save answer" : "Save and go to next question") : "Next question", goNextTip: "Next",
+      goNextLabel: lockOn ? (isLast ? "Save answer" : (this.state.ans[cur] !== undefined ? "Next question" : "Save and go to next question")) : "Next question", goNextTip: "Next",
       isLastQ: isLast,
       goNext: () => { if (isLast) { if (lockOn && dirty) { var sv = this.save(); this.flash("Q" + (cur + 1) + saveMsg, "save"); this.setState(Object.assign(sv, { draft: null })); clearTimeout(this.adt); this.adt = setTimeout(() => this.setState({ modal: "allDone", submitTip: false }), 3000); } return; } if (lockOn && dirty) { var sv2 = this.save(); this.flash("Q" + (cur + 1) + saveMsg, "save"); this.goNow(cur + 1, sv2); return; } this.go(cur + 1); },
-      nextOff: isLast && !(lockOn && dirty), lastSave: isLast && lockOn, notLastSave: !(isLast && lockOn), nxtText: lockOn ? (isLast ? "Save" : "Save & Next") : "Next", allDoneTitle: (N - cnt.saved - cnt.both) === 0 ? "You’ve submitted all questions" : "You’ve reached the last question", nextBtnStyle: "min-width: 120px; " + (isLast && lockOn ? "padding: 0 16px; justify-content: center" : "padding: 0 12px 0 16px"),
+      nextOff: isLast && !(lockOn && dirty), lastSave: isLast && lockOn, notLastSave: !(isLast && lockOn), nxtText: lockOn ? (isLast ? "Save" : (this.state.ans[cur] !== undefined ? "Next" : "Save & Next")) : "Next", allDoneTitle: (N - cnt.saved - cnt.both) === 0 ? "You’ve submitted all questions" : "You’ve reached the last question", nextBtnStyle: "min-width: 120px; " + (isLast && lockOn ? "padding: 0 16px; justify-content: center" : "padding: 0 12px 0 16px"),
       toggleMark: () => {
         var m = Object.assign({}, this.state.marked); m[cur] = !m[cur];
         var pp = Object.assign({}, this.state.pending);
