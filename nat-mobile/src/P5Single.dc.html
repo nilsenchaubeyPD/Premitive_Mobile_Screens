@@ -220,7 +220,7 @@ button[role=radio]{transition:background-color .15s,border-color .15s,box-shadow
 <div role="alertdialog" aria-labelledby="ad-t" aria-describedby="ad-d" style="background: #FFFFFF; border-radius: 16px 20px 0 0; padding: 28px 20px 32px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
 <span style="width: 56px; height: 56px; border-radius: 50%; background: #DCFCE7; color: #16A34A; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M20 6L9 17L4 12"></path></svg></span>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<span id="ad-t" style="font-size: 20px; line-height: 28px; font-weight: 500; color: #0F172A">You’ve submitted all questions</span>
+<span id="ad-t" style="font-size: 20px; line-height: 28px; font-weight: 500; color: #0F172A">{{allDoneTitle}}</span>
 <span id="ad-d" style="font-size: 14px; line-height: 20px; color: #475569">{{allDoneBody}}</span>
 </div>
 <div style="align-self: stretch; display: flex; flex-direction: column; gap: 12px">
@@ -322,8 +322,7 @@ class Component extends DCLogic {
   go(i, extra, pend) {
     var st0 = this.state;
     if (!pend && i !== st0.cur && st0.draft !== null && st0.draft !== st0.ans[st0.cur]) {
-      if (this.lockOnNow) { var la = Object.assign({}, st0.ans); la[st0.cur] = st0.draft; var lm = Object.assign({}, st0.marked); delete lm[st0.cur]; extra = Object.assign({}, extra || {}, { ans: la, marked: lm }); pend = this.park(); }
-      else { this.setState({ sheet: "leave", leaveTo: i }); return; }
+      this.setState({ sheet: "leave", leaveTo: i }); return;
     }
     var to = Math.max(0, Math.min(24, i)), p = pend || this.park();
     var d = p[to] !== undefined ? p[to] : null;
@@ -447,7 +446,7 @@ class Component extends DCLogic {
       openInfo: () => this.setState({ sheet: "info" }),
       openReview: () => { if (lockOn && dirty) { var ra = this.commit(), rm = Object.assign({}, this.state.marked); delete rm[cur]; this.setState({ ans: ra, marked: rm, draft: null, sheet: "review", submitTip: false }); } else this.setState({ sheet: "review", submitTip: false }); },
       showAllDone: st.sheet === "allDone", allDoneCanReview: true,
-      allDoneBody: lockOn ? "You can review your answers, or end the section." : "You can review and modify your answers, or end the section.",
+      allDoneBody: Object.keys(ans).length < 25 ? (25 - Object.keys(ans).length) + " questions are not answered yet. You can go back to them, or end the section." : lockOn ? "You can review your answers, or end the section." : "You can review and modify your answers, or end the section.",
       reviewAnswers: () => { this.setState({ sheet: null }); clearTimeout(this.rtt); this.rtt = setTimeout(() => { if (!this.state.sheet) this.setState({ submitTip: true }); }, 4000); },
       endSection: () => { clearTimeout(this.rtt); this.setState({ sheet: null, submitTip: false }); },
       showSubmitTip: !!st.submitTip, closeSubmitTip: () => this.setState({ submitTip: false }),
@@ -464,10 +463,10 @@ class Component extends DCLogic {
       closeSaveTip: () => this.closeTip(),
       saveStyle: "flex: 1; min-width: 0; height: 44px; border-radius: 8px; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 500; " + (dirty ? "border: 1px solid #2563EB; background: #2563EB; color: #FFFFFF; box-shadow: inset 0 -1px 0 rgba(0,0,0,0.2), 0 1px 0 rgba(0,0,0,0.08)" : "border: 1px solid #BFDBFE; background: #BFDBFE; color: #FFFFFF"),
       doSave: () => { var a = this.commit(), p = Object.assign({}, this.state.pending || {}); delete p[cur]; var mk = Object.assign({}, this.state.marked); if (lockOn) delete mk[cur]; if (isLast) this.setState({ ans: a, draft: null, pending: p, marked: mk }); else this.go(cur + 1, { ans: a, marked: mk }, p); },
-      goNextLabel: isLast && lockOn ? "Save answer" : "Next question",
+      goNextLabel: lockOn ? (isLast ? "Save answer" : "Save and go to next question") : "Next question",
       isLastQ: isLast,
-      goNext: () => { if (isLast) { if (lockOn && dirty) { var a = this.commit(), p = Object.assign({}, this.state.pending || {}); delete p[cur]; var mk = Object.assign({}, this.state.marked); delete mk[cur]; this.setState({ ans: a, draft: null, pending: p, marked: mk }); this.flash("Q" + (cur + 1) + " saved and locked", "", "save"); } return; } this.go(cur + 1); },
-      nextOff: isLast && !(lockOn && dirty), lastSave: isLast && lockOn, notLastSave: !(isLast && lockOn), nxtText: isLast && lockOn ? "Save" : "Next",
+      goNext: () => { if (isLast) { if (lockOn && dirty) { var a = this.commit(), p = Object.assign({}, this.state.pending || {}); delete p[cur]; var mk = Object.assign({}, this.state.marked); delete mk[cur]; this.setState({ ans: a, draft: null, pending: p, marked: mk }); this.flash("Q" + (cur + 1) + " saved and locked", "", "save"); clearTimeout(this.adt); this.adt = setTimeout(() => this.setState({ sheet: "allDone", submitTip: false }), 3000); } return; } if (lockOn && dirty) { var a2 = this.commit(), p2 = Object.assign({}, this.state.pending || {}); delete p2[cur]; var mk2 = Object.assign({}, this.state.marked); delete mk2[cur]; this.flash("Q" + (cur + 1) + " saved and locked", "", "save"); this.go(cur + 1, { ans: a2, marked: mk2 }, p2); return; } this.go(cur + 1); },
+      nextOff: isLast && !(lockOn && dirty), lastSave: isLast && lockOn, notLastSave: !(isLast && lockOn), nxtText: lockOn ? (isLast ? "Save" : "Save & Next") : "Next", allDoneTitle: Object.keys(ans).length >= 25 ? "You’ve submitted all questions" : "You’ve reached the last question",
       nextIconStyle: (isLast ? "opacity: 0.4; cursor: not-allowed; " : "") + "flex: none; width: 44px; height: 44px; padding: 0; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.08); color: #334155",
       closeAll: () => this.setState({ sheet: null }),
       showLeave: st.sheet === "leave",

@@ -208,7 +208,7 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 <div role="alertdialog" aria-modal="true" aria-labelledby="ad-t" aria-describedby="ad-d" style="width: 100%; max-width: 480px; background: #FFFFFF; border-radius: 16px; padding: 32px 28px 28px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); animation: pop .18s">
 <span style="width: 56px; height: 56px; border-radius: 50%; background: #DCFCE7; color: #16A34A; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M20 6L9 17L4 12"></path></svg></span>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<span id="ad-t" style="font-size: 18px; line-height: 28px; font-weight: 500; color: #0F172A">You’ve submitted all questions</span>
+<span id="ad-t" style="font-size: 18px; line-height: 28px; font-weight: 500; color: #0F172A">{{allDoneTitle}}</span>
 <span id="ad-d" style="font-size: 16px; line-height: 24px; color: #475569">{{allDoneBody}}</span>
 </div>
 <div style="align-self: stretch; display: flex; gap: 12px; justify-content: center">
@@ -352,7 +352,6 @@ class Component extends DCLogic {
   go(i) {
     var st = this.state;
     if (i === st.cur) return;
-    if (this.lockOnNow && this.dirty()) { this.goNow(i, this.save()); return; }
     if (this.dirty()) { this.setState({ modal: "leave", leaveTo: i }); return; }
     this.goNow(i);
   }
@@ -427,10 +426,10 @@ class Component extends DCLogic {
       saveDisabled: !dirty,
       saveTipText: locked ? "Your answer is saved and can’t be changed." : saved !== undefined ? "Already saved. Pick another option to change it." : "Please select an option to save.",
       doSave: () => { var sv = this.save(); if (isLast) this.setState(Object.assign(sv, { draft: null })); else this.goNow(cur + 1, sv); },
-      goNextLabel: isLast && lockOn ? "Save answer" : "Next question", goNextTip: "Next",
+      goNextLabel: lockOn ? (isLast ? "Save answer" : "Save and go to next question") : "Next question", goNextTip: "Next",
       isLastQ: isLast,
-      goNext: () => { if (isLast) { if (lockOn && dirty) { var sv = this.save(); this.flash("Q" + (cur + 1) + saveMsg, "save"); this.setState(Object.assign(sv, { draft: null })); } return; } this.go(cur + 1); },
-      nextOff: isLast && !(lockOn && dirty), lastSave: isLast && lockOn, notLastSave: !(isLast && lockOn), nxtText: isLast && lockOn ? "Save" : "Next", nextBtnStyle: "min-width: 120px; " + (isLast && lockOn ? "padding: 0 16px; justify-content: center" : "padding: 0 12px 0 16px"),
+      goNext: () => { if (isLast) { if (lockOn && dirty) { var sv = this.save(); this.flash("Q" + (cur + 1) + saveMsg, "save"); this.setState(Object.assign(sv, { draft: null })); clearTimeout(this.adt); this.adt = setTimeout(() => this.setState({ modal: "allDone", submitTip: false }), 3000); } return; } if (lockOn && dirty) { var sv2 = this.save(); this.flash("Q" + (cur + 1) + saveMsg, "save"); this.goNow(cur + 1, sv2); return; } this.go(cur + 1); },
+      nextOff: isLast && !(lockOn && dirty), lastSave: isLast && lockOn, notLastSave: !(isLast && lockOn), nxtText: lockOn ? (isLast ? "Save" : "Save & Next") : "Next", allDoneTitle: (N - cnt.saved - cnt.both) === 0 ? "You’ve submitted all questions" : "You’ve reached the last question", nextBtnStyle: "min-width: 120px; " + (isLast && lockOn ? "padding: 0 16px; justify-content: center" : "padding: 0 12px 0 16px"),
       toggleMark: () => {
         var m = Object.assign({}, this.state.marked); m[cur] = !m[cur];
         var pp = Object.assign({}, this.state.pending);
@@ -447,7 +446,7 @@ class Component extends DCLogic {
       openReview: () => { if (lockOn && dirty) this.setState(Object.assign(this.save(), { draft: null, modal: "review", submitTip: false })); else this.setState({ modal: "review", submitTip: false }); },
       showAllDone: st.modal === "allDone", allDoneCanReview: true,
       instrSaveLine: lockOn ? "Pick an option, then move to another question to save it. Once saved, it’s final." : "Your answer saves as soon as you pick an option. Change it any time until you submit the section.",
-      allDoneBody: lockOn ? "You can review your answers, or end the section." : "You can review and modify your answers, or end the section.",
+      allDoneBody: (N - cnt.saved - cnt.both) > 0 ? (N - cnt.saved - cnt.both) + " questions are not answered yet. You can go back to them, or end the section." : lockOn ? "You can review your answers, or end the section." : "You can review and modify your answers, or end the section.",
       reviewAnswers: () => { this.setState({ modal: null }); clearTimeout(this.rtt); this.rtt = setTimeout(() => { if (!this.state.modal) this.setState({ submitTip: true }); }, 4000); },
       endSection: () => { clearTimeout(this.rtt); this.setState({ modal: null, submitTip: false }); },
       showSubmitTip: !!st.submitTip, closeSubmitTip: () => this.setState({ submitTip: false }),
