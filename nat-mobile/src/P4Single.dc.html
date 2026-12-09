@@ -151,7 +151,7 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 <div style="flex: 1"></div>
 <span class="nav-tip"><span class="tip" role="tooltip">{{markLabel}}</span><button class="btn" style="{{markStyle}}" onClick="{{toggleMark}}" disabled="{{markDisabled}}" aria-pressed="{{isMarked}}" aria-label="{{markLabel}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{flagFill}}" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M19 21V7.8C19 6.12 19 5.28 18.673 4.638C18.385 4.074 17.926 3.615 17.362 3.327C16.72 3 15.88 3 14.2 3H9.8C8.12 3 7.28 3 6.638 3.327C6.074 3.615 5.615 4.074 5.327 4.638C5 5.28 5 6.12 5 7.8V21L12 17L19 21Z"></path></svg></button></span>
 <button class="btn" onClick="{{prev}}" disabled="{{isFirst}}" aria-label="Previous question" style="padding: 0 16px 0 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M15 18L9 12L15 6"></path></svg>Previous</button>
-<button class="btn btn-p" onClick="{{goNext}}" disabled="{{isLastQ}}" aria-label="Next question" style="min-width: 120px; padding: 0 12px 0 16px">Next<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M9 18L15 12L9 6"></path></svg></button>
+<button class="btn btn-p" onClick="{{goNext}}" disabled="{{nextOff}}" aria-label="{{goNextLabel}}" style="min-width: 120px; padding: 0 12px 0 16px">{{nxtText}}<sc-if value="{{lastSave}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M20 6L9 17L4 12"></path></svg></sc-if><sc-if value="{{notLastSave}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M9 18L15 12L9 6"></path></svg></sc-if></button>
 </div>
 </div>
 </div>
@@ -427,9 +427,10 @@ class Component extends DCLogic {
       saveDisabled: !dirty,
       saveTipText: locked ? "Your answer is saved and can’t be changed." : saved !== undefined ? "Already saved. Pick another option to change it." : "Please select an option to save.",
       doSave: () => { var sv = this.save(); if (isLast) this.setState(Object.assign(sv, { draft: null })); else this.goNow(cur + 1, sv); },
-      goNextLabel: "Next question", goNextTip: "Next",
+      goNextLabel: isLast && lockOn ? "Save answer" : "Next question", goNextTip: "Next",
       isLastQ: isLast,
-      goNext: () => { if (!isLast) this.go(cur + 1); },
+      goNext: () => { if (isLast) { if (lockOn && dirty) { var sv = this.save(); this.flash("Q" + (cur + 1) + saveMsg, "save"); this.setState(Object.assign(sv, { draft: null })); } return; } this.go(cur + 1); },
+      nextOff: isLast && !(lockOn && dirty), lastSave: isLast && lockOn, notLastSave: !(isLast && lockOn), nxtText: isLast && lockOn ? (!dirty && this.state.ans[cur] !== undefined ? "Saved" : "Save") : "Next",
       toggleMark: () => {
         var m = Object.assign({}, this.state.marked); m[cur] = !m[cur];
         var pp = Object.assign({}, this.state.pending);
