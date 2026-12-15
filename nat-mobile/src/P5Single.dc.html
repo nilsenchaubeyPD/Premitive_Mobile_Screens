@@ -447,7 +447,7 @@ class Component extends DCLogic {
       openReview: () => { if (lockOn && dirty) { var ra = this.commit(), rm = Object.assign({}, this.state.marked); delete rm[cur]; this.setState({ ans: ra, marked: rm, draft: null, sheet: "review", submitTip: false }); } else this.setState({ sheet: "review", submitTip: false }); },
       showAllDone: st.sheet === "allDone", allDoneCanReview: true,
       allDoneBody: Object.keys(ans).length < 25 ? (25 - Object.keys(ans).length) + " questions are not answered yet. You can go back to them, or end the section." : lockOn ? "You can review your answers, or end the section." : "You can review and modify your answers, or end the section.",
-      reviewAnswers: () => { this.setState({ sheet: null }); clearTimeout(this.rtt); this.rtt = setTimeout(() => { if (!this.state.sheet) this.setState({ submitTip: true }); }, 4000); },
+      reviewAnswers: () => { this.setState({ sheet: null }); clearTimeout(this.rtt); this.rtt = setTimeout(() => { if (!this.state.sheet && Object.keys(this.state.ans).length >= 25) this.setState({ submitTip: true }); }, 4000); },
       endSection: () => { clearTimeout(this.rtt); this.setState({ sheet: null, submitTip: false }); },
       showSubmitTip: !!st.submitTip, closeSubmitTip: () => this.setState({ submitTip: false }),
 
