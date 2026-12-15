@@ -436,6 +436,7 @@ class Component extends DCLogic {
     return "width: 140px; height: 40px; box-sizing: border-box; padding: 0 10px; margin: 0 4px; border-radius: 8px; vertical-align: middle; font-family: inherit; font-size: 16px; font-weight: 500; color: #0F172A; background: " + (locked ? "#F8FAFC" : val ? "#EFF6FF" : "#FFFFFF") + "; border: 1.5px " + (val ? "solid #2563EB" : "dashed #94A3B8") + "; outline-color: #2563EB";
   }
   maybeHowTo() {
+    return;
     var key = "nat-howto-" + (this.lockOnNow ? "single" : "multi") + "-" + (this.props.sectionName ?? "Written Communication");
     try { if (localStorage.getItem(key)) return; localStorage.setItem(key, "1"); } catch (e) { if (this.howToSeen) return; }
     this.howToSeen = true;
@@ -516,7 +517,7 @@ class Component extends DCLogic {
       on1: (e) => this.setBlank(0, e.target.value, saved), on2: (e) => this.setBlank(1, e.target.value, saved),
       in1: this.blankStyle(Q.type === "blank" && typeof shown === "string" ? shown.split("\u0001")[0] : "", locked), in2: this.blankStyle(Q.type === "blank" && typeof shown === "string" ? (shown.split("\u0001")[1] || "") : "", locked),
       options: options, statusText: status[0], statusCls: status[1], statusSaved: status[2], statusLocked: locked, statusUnsaved: dirty,
-      canClear: !locked && (st.draft !== null || saved !== undefined), clearLabel: saved !== undefined && dirty ? "Discard changes" : "Clear response",
+      canClear: false, clearLabel: saved !== undefined && dirty ? "Discard changes" : "Clear response",
       clearResp: () => { if (saved !== undefined && dirty) { this.setState({ draft: null }); return; } if (saved === undefined) { this.setState({ draft: null }); return; } var a = Object.assign({}, this.state.ans), p = Object.assign({}, this.state.pending); delete a[cur]; delete p[cur]; this.setState({ ans: a, draft: null, pending: p }); },
       showBoth: !lockOn, autoSoon: st.secs <= 300 && st.secs > 0,
       timeText: (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss,
