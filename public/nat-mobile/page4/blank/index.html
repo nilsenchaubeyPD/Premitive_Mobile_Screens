@@ -205,6 +205,13 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 <div style="display: flex; gap: 12px"><button class="btn" style="flex: 1; min-width: 0" onClick="{{leaveAnyway}}">{{leaveLabel}}</button><button class="btn btn-p" style="flex: 1; min-width: 0" onClick="{{saveAndGo}}">{{saveLabel}}</button></div>
 </div>
 </sc-if>
+<sc-if value="{{showErase}}" hint-placeholder-val="{{ false }}">
+<div role="alertdialog" aria-modal="true" aria-labelledby="er-t" aria-describedby="er-d" style="width: 100%; max-width: 480px; background: #FFFFFF; border-radius: 16px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; text-align: left; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); animation: pop .22s cubic-bezier(.2,.8,.2,1)">
+<span aria-hidden="true" style="margin-bottom: -8px; width: 48px; height: 48px; border-radius: 50%; background: #FFFBEB; color: #D97706; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M12 8V12M12 16H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 8px"><span id="er-t" style="font-size: 18px; line-height: 28px; font-weight: 500; color: #0F172A">Remove your saved answer?</span><span id="er-d" style="font-size: 16px; line-height: 24px; color: #475569">You cleared your saved answer. If you continue, this question will be marked as not answered.</span></div>
+<div style="display: flex; gap: 12px"><button class="btn" style="flex: 1; min-width: 0" onClick="{{removeAnswer}}">Remove Answer</button><button class="btn btn-p" style="flex: 1; min-width: 0" onClick="{{restoreAnswer}}">Restore Answer</button></div>
+</div>
+</sc-if>
 <sc-if value="{{showAllDone}}" hint-placeholder-val="{{ false }}">
 <div role="alertdialog" aria-modal="true" aria-labelledby="ad-t" aria-describedby="ad-d" style="width: 100%; max-width: 480px; background: #FFFFFF; border-radius: 16px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; text-align: left; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); animation: pop .22s cubic-bezier(.2,.8,.2,1)">
 <span aria-hidden="true" style="margin-bottom: -8px; width: 48px; height: 48px; border-radius: 50%; background: #F0FDF4; color: #16A34A; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M20 6L9 17L4 12"></path></svg></span>
@@ -548,6 +555,7 @@ class Component extends DCLogic {
     return "width: 140px; height: 40px; box-sizing: border-box; padding: 0 10px; margin: 0 4px; border-radius: 8px; vertical-align: middle; font-family: inherit; font-size: 16px; font-weight: 500; color: #0F172A; background: " + (locked ? "#F8FAFC" : val ? "#EFF6FF" : "#FFFFFF") + "; border: 1.5px " + (val ? "solid #2563EB" : "dashed #94A3B8") + "; outline-color: #2563EB";
   }
   maybeHowTo() {
+    return;
     var key = "nat-howto-" + (this.lockOnNow ? "single" : "multi") + "-" + (this.props.sectionName ?? "Technical Fill in the Blanks");
     try { if (localStorage.getItem(key)) return; localStorage.setItem(key, "1"); } catch (e) { if (this.howToSeen) return; }
     this.howToSeen = true;
@@ -559,6 +567,7 @@ class Component extends DCLogic {
   keptPick(i) { var st = this.state; return this.keepOn() && !!st.marked[i] && st.ans[i] === undefined && st.pending[i] !== undefined; }
   doneCount() { var st = this.state, n = 0; for (var i = 0; i < QS.length; i++) if (st.ans[i] !== undefined || this.keptPick(i)) n++; return n; }
   dirty() { var st = this.state; if (st.draft === null || st.draft === st.ans[st.cur]) return false; if (this.keepOn() && st.marked[st.cur] && st.ans[st.cur] === undefined && st.pending[st.cur] === st.draft) return false; return true; }
+  erased() { var st = this.state; return st.draft !== null && String(st.draft).replace(/\u0001/g, "").trim() === "" && st.ans[st.cur] !== undefined; }
   goNow(i, extra) {
     var st = this.state, p;
     if (extra && extra.pending) p = Object.assign({}, extra.pending);
@@ -569,6 +578,7 @@ class Component extends DCLogic {
   go(i) {
     var st = this.state;
     if (i === st.cur) return;
+    if (this.erased()) { this.setState({ modal: "erase", leaveTo: i }); return; }
     if (!this.lockOnNow && this.dirty()) { var svm = this.save(); this.flash("Q" + (st.cur + 1) + " answered and saved", "save"); this.goNow(i, svm); return; }
     if (this.dirty()) { this.setState({ modal: "leave", leaveTo: i }); return; }
     this.goNow(i);
@@ -628,8 +638,8 @@ class Component extends DCLogic {
       on1: (e) => this.setBlank(0, e.target.value, saved), on2: (e) => this.setBlank(1, e.target.value, saved),
       in1: this.blankStyle(Q.type === "blank" && typeof shown === "string" ? shown.split("\u0001")[0] : "", locked), in2: this.blankStyle(Q.type === "blank" && typeof shown === "string" ? (shown.split("\u0001")[1] || "") : "", locked),
       options: options, statusText: status[0], statusCls: status[1], statusSaved: status[2], statusLocked: locked, statusUnsaved: dirty,
-      canClear: !locked && (st.draft !== null || saved !== undefined), clearLabel: saved !== undefined && dirty ? "Discard changes" : "Clear response",
-      clearResp: () => { if (saved !== undefined && dirty) { this.setState({ draft: null }); return; } if (saved === undefined) { this.setState({ draft: null }); return; } var a = Object.assign({}, this.state.ans), p = Object.assign({}, this.state.pending); delete a[cur]; delete p[cur]; this.setState({ ans: a, draft: null, pending: p }); },
+      canClear: this.erased(), clearLabel: "Restore saved answer", clearResp: () => this.setState({ draft: null }), clearLabelOld: saved !== undefined && dirty ? "Discard changes" : "Clear response",
+      clearRespOld: () => { if (saved !== undefined && dirty) { this.setState({ draft: null }); return; } if (saved === undefined) { this.setState({ draft: null }); return; } var a = Object.assign({}, this.state.ans), p = Object.assign({}, this.state.pending); delete a[cur]; delete p[cur]; this.setState({ ans: a, draft: null, pending: p }); },
       showBoth: !lockOn, autoSoon: st.secs <= 300 && st.secs > 0,
       timeText: (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss,
       timerIcon: urgent ? "#DC2626" : warn ? "#D97706" : "#16A34A",
@@ -656,7 +666,7 @@ class Component extends DCLogic {
       doSave: () => { var sv = this.save(); if (isLast) this.setState(Object.assign(sv, { draft: null })); else this.goNow(cur + 1, sv); },
       goNextLabel: isLast ? "Save answer" : (lockOn && dirty ? "Save and go to next question" : "Next question"), goNextTip: "Next",
       isLastQ: isLast,
-      goNext: () => { if (isLast) { if (dirty) { var sv = this.save(); this.flash("Q" + (cur + 1) + saveMsg, "save"); this.setState(Object.assign(sv, { draft: null })); clearTimeout(this.adt); this.adt = setTimeout(() => this.setState({ modal: "allDone", submitTip: false }), 3000); } return; } if (lockOn && dirty) { var sv2 = this.save(); this.flash("Q" + (cur + 1) + saveMsg, "save"); this.goNow(cur + 1, sv2); return; } this.go(cur + 1); },
+      goNext: () => { if (isLast) { if (this.erased()) { this.setState({ modal: "erase", leaveTo: cur }); return; } if (dirty) { var sv = this.save(); this.flash("Q" + (cur + 1) + saveMsg, "save"); this.setState(Object.assign(sv, { draft: null })); clearTimeout(this.adt); this.adt = setTimeout(() => this.setState({ modal: "allDone", submitTip: false }), 3000); } return; } if (lockOn && dirty) { var sv2 = this.save(); this.flash("Q" + (cur + 1) + saveMsg, "save"); this.goNow(cur + 1, sv2); return; } this.go(cur + 1); },
       nextOff: isLast && !dirty, lastSave: isLast, notLastSave: !isLast, nxtText: isLast ? "Save" : (lockOn && dirty ? "Save & Next" : "Next"), allDoneTitle: (N - cnt.saved - cnt.both) === 0 ? "You’ve submitted all questions" : "You’ve reached the last question", nextBtnStyle: "min-width: 0; " + (isLast ? "padding: 0 16px" : "padding: 0 12px 0 16px"),
       toggleMark: () => {
         var m = Object.assign({}, this.state.marked); m[cur] = !m[cur];
@@ -669,10 +679,10 @@ class Component extends DCLogic {
       toastIconStyle: "flex: none; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: " + (toastMark ? "#F59E0B" : "#16A34A"),
       pickLetter: st.draft !== null ? LETTERS[st.draft] : "", pickText: st.draft !== null ? (Q.options || SCALE)[st.draft] : "", leaveCopy: "You haven\u2019t saved your answer yet. If you leave now, it won\u2019t be recorded.", leaveLabel: "Leave Without Saving", saveLabel: "Save & Continue", pickLabel: "Your answer for Q" + (cur + 1),
       showHowTo: st.modal === "howTo", howToTitle: "How your answers are saved", howToBody: lockOn ? "Pick an option, then tap Save & Next to save it. Answers can’t be changed once they’re saved." : "Pick an option and go to the next question to save it. You can come back and change it anytime before you submit.", closeHowTo: () => this.setState({ modal: null }),
-      showModal: !!st.modal, showLeave: st.modal === "leave", showReview: st.modal === "review", showInfo: st.modal === "info",
+      showModal: !!st.modal, showLeave: st.modal === "leave", showErase: st.modal === "erase", restoreAnswer: () => this.setState({ draft: null, modal: null }), removeAnswer: () => { var sv = this.save(); sv.draft = null; this.flash("Q" + (cur + 1) + " answer removed", "save"); if (this.state.leaveTo === cur) this.setState(Object.assign(sv, { modal: null })); else this.goNow(this.state.leaveTo, sv); }, showReview: st.modal === "review", showInfo: st.modal === "info",
       leaveAnyway: () => this.goNow(this.state.leaveTo),
       saveAndGo: () => { var sv = this.save(); this.flash("Q" + (cur + 1) + saveMsg, "save"); this.goNow(this.state.leaveTo, sv); },
-      openReview: () => { if (lockOn && dirty) this.setState(Object.assign(this.save(), { draft: null, modal: "review", submitTip: false })); else this.setState({ modal: "review", submitTip: false }); },
+      openReview: () => { if (this.erased()) { this.setState({ draft: null, modal: "review", submitTip: false }); return; } if (lockOn && dirty) this.setState(Object.assign(this.save(), { draft: null, modal: "review", submitTip: false })); else this.setState({ modal: "review", submitTip: false }); },
       showAllDone: st.modal === "allDone", allDoneCanReview: true,
       instrSaveLine: lockOn ? "Pick an option, then tap Save & Next. After saving, the answer is locked." : "Pick an option and go to the next question to save it. You can come back and change it before you submit.",
       allDoneBody: (N - cnt.saved - cnt.both) > 0 ? (N - cnt.saved - cnt.both) + " questions are not answered yet. You can go back to them, or end the section." : lockOn ? "You can review your answers, or end the section." : "You can review and modify your answers, or end the section.",
