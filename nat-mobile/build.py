@@ -29,7 +29,7 @@ function expand(node,scope,outArr){
   if(one){var v=look(one[1],scope);
    if(BOOL[n.toLowerCase()]){if(v)el.setAttribute(n,'');else el.removeAttribute(n);return;}
    if(v==null||v===false&&n.indexOf('aria-')!==0){el.removeAttribute(n);return;}
-   el.setAttribute(n,String(v));if(n==='value')el.__val=String(v);return;}
+   el.setAttribute(n,String(v));if(n==='value'){el.__val=String(v);if(/^textarea$/i.test(tag))el.textContent=String(v);}return;}
   el.setAttribute(n,a.value.replace(HOLE,function(_,k){var v=look(k,scope);return v==null?'':String(v)}));
  });
  var c=[];kids(node,scope,c);c.forEach(function(x){el.appendChild(x)});outArr.push(el);

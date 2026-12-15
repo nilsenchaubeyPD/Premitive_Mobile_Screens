@@ -137,11 +137,17 @@ a{color:#2563EB}a:hover{color:#1D4ED8}
 </figure>
 </sc-if>
 </div>
-<div role="radiogroup" aria-label="Your answer" style="display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{isMcq}}" hint-placeholder-val="{{ true }}"><div role="radiogroup" aria-label="Your answer" style="display: flex; flex-direction: column; gap: 12px">
 <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
 <button role="radio" aria-checked="{{o.checked}}" class="{{o.cls}}" disabled="{{o.dis}}" onClick="{{o.pick}}"><span class="letter"></span><span style="flex: 1; min-width: 0">{{o.label}}</span></button>
 </sc-for>
-</div>
+</div></sc-if>
+<sc-if value="{{isText}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px">
+<label for="ans-text" style="font-size: 14px; line-height: 20px; font-weight: 500; color: #0F172A">Your answer</label>
+<textarea id="ans-text" value="{{textVal}}" onChange="{{onType}}" disabled="{{locked}}" placeholder="Start typing your answer…" style="{{textStyle}}"></textarea>
+<div style="display: flex; justify-content: flex-end"><span style="{{wordStyle}}">{{wordText}}</span></div>
+</div></sc-if>
+<sc-if value="{{isBlank}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 18px; line-height: 48px; font-weight: 500; color: #0F172A">{{pa}} <input aria-label="Blank 1" value="{{v1}}" onChange="{{on1}}" disabled="{{locked}}" placeholder="1" style="{{in1}}"> {{pb}} <input aria-label="Blank 2" value="{{v2}}" onChange="{{on2}}" disabled="{{locked}}" placeholder="2" style="{{in2}}">{{pc}}</p></sc-if>
 <div style="display: flex; align-items: center; gap: 12px; min-height: 28px">
 <sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button class="link" onClick="{{clearResp}}">{{clearLabel}}</button></sc-if>
 </div>
@@ -275,8 +281,8 @@ var QS = [
   { q: "How is a subquery different from a JOIN in SQL?", options: ["Subqueries are used to combine rows from two or more tables based on a related column.", "JOINs are used to perform operations on multiple tables, while subqueries are used to retrieve data for a condition from one table.", "Subqueries and JOINs are interchangeable terms.", "JOINs are only used in SELECT statements, while subqueries can be used in various SQL statements."] },
   { q: "What will this code print?", lang: "Python", code: ["nums = [1, 2, 3, 4, 5, 6]", "total = 0", "for n in nums:", "    if n % 2 == 0:", "        total += n", "print(total)"], options: ["9", "12", "21", "Error"] },
   { q: "Which shape comes next in the pattern?", image: "pattern", alt: "A row of shapes: circle, square, triangle, circle, square, then a question mark.", options: ["Circle", "Square", "Triangle", "Star"] },
-  "I get along easily with people I have just met.",
-  "I double-check my work before I hand it in.",
+  { q: "Describe a time you solved a difficult problem. What did you learn from it?", type: "text", limit: 150 },
+  { q: "Fill in the blanks.", type: "blank", a: "To underline text in HTML, use the CSS", b: "property with the value", c: "." },
   "I feel comfortable speaking up in a group.",
   "I keep trying when my first attempt fails.",
   "I enjoy solving puzzles and logic problems.",
@@ -319,6 +325,16 @@ class Component extends DCLogic {
     }, 1000);
   }
   componentWillUnmount() { clearInterval(this.adi); clearTimeout(this.adt); clearTimeout(this.rtt); clearInterval(this.timer); clearTimeout(this.tt); clearTimeout(this.nt); }
+  setBlank(k, v, saved) {
+    var st = this.state, base = st.draft !== null ? st.draft : (saved !== undefined ? saved : "\u0001");
+    var parts = base.split("\u0001"); while (parts.length < 2) parts.push(""); parts[k] = v;
+    var d = parts.join("\u0001");
+    this.setState({ draft: d === "\u0001" && saved === undefined ? null : d });
+    if (v.trim()) this.maybeHowTo();
+  }
+  blankStyle(val, locked) {
+    return "width: 140px; height: 40px; box-sizing: border-box; padding: 0 10px; margin: 0 4px; border-radius: 8px; vertical-align: middle; font-family: inherit; font-size: 16px; font-weight: 500; color: #0F172A; background: " + (locked ? "#F8FAFC" : val ? "#EFF6FF" : "#FFFFFF") + "; border: 1.5px " + (val ? "solid #2563EB" : "dashed #94A3B8") + "; outline-color: #2563EB";
+  }
   maybeHowTo() {
     var key = "nat-howto-" + (this.lockOnNow ? "single" : "multi") + "-" + (this.props.sectionName ?? "Logical and Analytical Reasoning");
     try { if (localStorage.getItem(key)) return; localStorage.setItem(key, "1"); } catch (e) { if (this.howToSeen) return; }
@@ -347,7 +363,7 @@ class Component extends DCLogic {
   }
   save() {
     var st = this.state, a = Object.assign({}, st.ans), p = Object.assign({}, st.pending);
-    if (st.draft !== null) a[st.cur] = st.draft;
+    if (st.draft !== null) { if (st.draft === "" || st.draft === "\u0001") delete a[st.cur]; else a[st.cur] = st.draft; }
     delete p[st.cur];
     var out = { ans: a, pending: p };
     if (this.lockOnNow && st.draft !== null) { var m = Object.assign({}, st.marked); delete m[st.cur]; out.marked = m; }
@@ -389,6 +405,16 @@ class Component extends DCLogic {
       qNum: cur + 1, qCount: (cur + 1) + " of 25", question: Q.q,
       hasCode: !!Q.code, codeLang: Q.lang || "Code", codeLines: (Q.code || []).map((t, n) => ({ n: n + 1, t: t })),
       hasImage: !!Q.image, imageAlt: Q.alt || "", zoomed: !!st.zoom, toggleZoom: () => this.setState({ zoom: !this.state.zoom }),
+      isMcq: !Q.type, isText: Q.type === "text", isBlank: Q.type === "blank", locked: locked,
+      textVal: Q.type === "text" ? (shown === undefined || shown === null ? "" : shown) : "",
+      onType: (e) => { var v = e.target.value; this.setState({ draft: v.trim() === "" && saved === undefined ? null : v }); if (v.trim()) this.maybeHowTo(); },
+      textStyle: "width: 100%; box-sizing: border-box; height: 240px; resize: none; padding: 12px 14px; border-radius: 8px; border: 1px solid " + (dirty ? "#2563EB" : "#CBD5E1") + "; box-shadow: 0 1px 2px rgba(0,0,0,0.05); font-family: inherit; font-size: 16px; line-height: 24px; color: #0F172A; background: " + (locked ? "#F8FAFC" : "#FFFFFF") + "; outline-color: #2563EB",
+      wordText: (function () { var t = Q.type === "text" && typeof shown === "string" ? shown.trim() : ""; return (t ? t.split(/\s+/).length : 0) + " / " + (Q.limit || 150) + " words"; })(),
+      wordStyle: (function () { var t = Q.type === "text" && typeof shown === "string" ? shown.trim() : ""; var w = t ? t.split(/\s+/).length : 0; return "font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; color: " + (w > (Q.limit || 150) ? "#DC2626" : "#475569"); })(),
+      pa: Q.a || "", pb: Q.b || "", pc: Q.c || "",
+      v1: Q.type === "blank" && typeof shown === "string" ? shown.split("\u0001")[0] : "", v2: Q.type === "blank" && typeof shown === "string" ? (shown.split("\u0001")[1] || "") : "",
+      on1: (e) => this.setBlank(0, e.target.value, saved), on2: (e) => this.setBlank(1, e.target.value, saved),
+      in1: this.blankStyle(Q.type === "blank" && typeof shown === "string" ? shown.split("\u0001")[0] : "", locked), in2: this.blankStyle(Q.type === "blank" && typeof shown === "string" ? (shown.split("\u0001")[1] || "") : "", locked),
       options: options, statusText: status[0], statusCls: status[1], statusSaved: status[2], statusLocked: locked, statusUnsaved: dirty,
       canClear: !locked && (st.draft !== null || saved !== undefined), clearLabel: saved !== undefined && dirty ? "Discard changes" : "Clear response",
       clearResp: () => { if (saved !== undefined && dirty) { this.setState({ draft: null }); return; } if (saved === undefined) { this.setState({ draft: null }); return; } var a = Object.assign({}, this.state.ans), p = Object.assign({}, this.state.pending); delete a[cur]; delete p[cur]; this.setState({ ans: a, draft: null, pending: p }); },
